@@ -139,6 +139,7 @@
 
 /* Trailing 24px icon, same geometry as the ZAC "Download" buttons */
 .z23w .z23w-btn--icon { padding-inline-end: 50px; }
+.z23w .z23w-performance__cta { margin: 28px 0 0; }
 .z23w .z23w-btn__icon {
 	position: absolute;
 	top: 50%;
