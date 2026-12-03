@@ -45,7 +45,7 @@ hl=[
 ("Interface &amp; Audio",["21 programmable LCD-labeled keys","4 context-sensitive soft keys","2.8″ 320 × 240 pixel color display","Handsfree speakerphone","Hearing Aid Compatible (HAC) handset","Display of caller and called line information"]),
 ("Call Management",["Call forward, call transfer, and call waiting","One-touch call transfer and conference","One-touch call record button with look-back capabilities","Call park and pickup","Call log and redial","Missed call notification"]),
 ("Collaboration &amp; Directories",["Full call control via ZAC","Local 6-way conference","Personal, MX system, and LDAP contact directories","Paging and intercom auto-answer capabilities","Log into Call Groups from the phone","Dedicated headset port with EHS support"]),
-("Connectivity &amp; Deployment",["Built-in Bluetooth","Built-in Wi-Fi support (2.4G/5G Wi-Fi 6)","VLAN, DSCP, and QoS support","SIP open standard","802.3af Power over Ethernet","Wall mountable (optional bracket required)"]),
+("Connectivity &amp; Deployment",["Built-in Bluetooth","Built-in Wi-Fi support (2.4G/5G Wi-Fi 6)","Dual Gigabit Ethernet ports","VLAN, DSCP, and QoS support","SIP open standard","802.3af Power over Ethernet","Wall mountable (optional bracket required)"]),
 ]
 H=[]
 for i,(title,items) in enumerate(hl):
