@@ -27,7 +27,7 @@ Check data: `python3 tools/validate_bundles_data.py <classic.pdf> <enhanced.pdf>
 ## Behaviour
 
 - `CLASSIC | ENHANCED` is an ARIA tablist (arrow keys, Home, End). One table shows at a time; both are in the HTML. The choice is written to the URL as `?bundle=`.
-- Each category is a `<tbody>` with a button row. Phone System opens by default. Opening or closing a group applies to both tables, so switching bundles keeps the same groups open. Feature counts are computed from the data.
+- Each category is a `<tbody>` with a button row. Phone System opens by default. Opening or closing a group applies to both tables, so switching bundles keeps the same groups open. 
 - The package header row sticks to the top of the window from 768px up. Below 768px the table scrolls sideways inside its frame with the feature names pinned left.
 - Footnotes live inside each panel, so Classic shows one note and Enhanced three. Markers in the table link to them.
 

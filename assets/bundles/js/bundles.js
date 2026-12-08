@@ -63,7 +63,8 @@
 			g.classList.toggle('zbun-rows-in', open && !was);
 		});
 		var all = catIds.every(isOpen);
-		expandAll.textContent = all ? 'Collapse all' : 'Expand all';
+		$('[data-zbun-expand-label]', expandAll).textContent = all ? 'Collapse all' : 'Expand all';
+		expandAll.classList.toggle('is-all-open', all);
 	}
 	groups.forEach(function (g) {
 		$('[data-zbun-cat-toggle]', g).addEventListener('click', function () {

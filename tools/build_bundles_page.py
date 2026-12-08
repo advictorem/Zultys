@@ -96,13 +96,12 @@ def table(family, first):
            '<thead><tr><th scope="col" class="zbun-th-feature">Features</th>'
            + "".join(f'<th scope="col">{esc(p)}</th>' for p in family["packages"]) + "</tr></thead>"]
     for i, cat in enumerate(family["categories"]):
-        n = len(cat["features"])
         collapsed = "" if i == 0 else " data-zbun-collapsed"
         out.append(f'<tbody data-zbun-cat="{cat["id"]}"{collapsed}>')
         out.append(f'<tr class="zbun-cat"><th colspan="4" scope="colgroup"><button class="zbun-cat__btn" type="button" '
                    f'aria-expanded="{"true" if i == 0 else "false"}" data-zbun-cat-toggle>'
                    f'<span class="zbun-cat__name">{esc(cat["name"])}</span>'
-                   f'<span class="zbun-cat__count">{n} feature{"" if n == 1 else "s"}</span>{CHEVRON}</button></th></tr>')
+                   f'{CHEVRON}</button></th></tr>')
         for f in cat["features"]:
             note = note_link(family, f["note"]) if f["note"] else ""
             out.append(f'<tr class="zbun-row"><th scope="row">{esc(f["name"])}{note}</th>'
@@ -184,7 +183,7 @@ def build():
 	<div class="z23w-container">
 		<div class="zbun-toolbar">
 			<ul class="zbun-legend" aria-label="Key">{legend}</ul>
-			<button class="zbun-expand" type="button" data-zbun-expand-all>Expand all</button>
+			<button class="zbun-expand" type="button" data-zbun-expand-all><svg class="zbun-expand__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l4 4 4-4M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-zbun-expand-label>Expand all</span></button>
 		</div>
 		<p class="zbun-swipe" aria-hidden="true">Swipe sideways to compare all three bundles</p>
 {panels}
@@ -195,13 +194,15 @@ def build():
      3: CLOSING CALL TO ACTION
      ===================================================================== -->
 <section class="zbun-cta" aria-labelledby="zbun-cta-title">
-	<div class="z23w-container">
-		<h2 class="z23w-type-card zbun-cta__title" id="zbun-cta-title">Find the Right Bundle for Your Business</h2>
-		<p class="zbun-cta__lead">Our team can help you explore the options and choose the communications capabilities that fit your organization.</p>
-		<p class="zbun-cta__actions">
-			<a class="z23w-btn z23w-btn--gradient" href="{QUOTE}">Get a Quote</a>
-			<a class="z23w-btn z23w-btn--outline-light" href="{DEMO}">Book Demo</a>
-		</p>
+	<div class="z23w-container z23w-container--wide">
+		<div class="zbun-cta__card">
+			<h2 class="z23w-type-section zbun-cta__title" id="zbun-cta-title">Find the Right Bundle for Your Business</h2>
+			<p class="zbun-cta__lead">Our team can help you explore the options and choose the communications capabilities that fit your organization.</p>
+			<p class="zbun-cta__actions">
+				<a class="z23w-btn z23w-btn--gradient" href="{QUOTE}">Get a Quote</a>
+				<a class="z23w-btn z23w-btn--outline-dark" href="{DEMO}">Book Demo</a>
+			</p>
+		</div>
 	</div>
 </section>
 
