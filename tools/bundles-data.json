@@ -1,0 +1,1051 @@
+{
+ "_about": "Zultys user bundle matrices. Source of truth: the two Sep 2026 proposal PDFs. Cell values keep the source markers: '•' included, '$' dollar marker, '' blank; trailing asterisks are footnote markers. Check with tools/validate_bundles_data.py.",
+ "families": [
+  {
+   "id": "classic",
+   "label": "Classic",
+   "source": "User-Bundles-Page-4-Classic-Proposal-Sep-2026.pdf",
+   "packages": [
+    "Standard User",
+    "Premium User",
+    "Contact Center User"
+   ],
+   "categories": [
+    {
+     "id": "phone-system",
+     "name": "Phone System",
+     "features": [
+      {
+       "name": "Operator Group",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Hunt or ACD Group",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Customizable Call Distribution",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Paging Group",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Auto Attendant (Dial-based)",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Internal 911 Call Notifications",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Voicemail",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Voicemail Escalations",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Voicemail to Email",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Voicemail Transcription Integration",
+       "note": "*",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Forwarding",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Queue",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Music on Hold",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Queue Announcements – 64 sources",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Conferencing – 3 Party",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "LDAP",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Basic Reporting - Scheduled",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Recording (Automatic)",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Recording (On Demand)",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "MX Report Call Detail Records",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "•"
+       ]
+      },
+      {
+       "name": "MX Report – Contact Center Edition",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "•"
+       ]
+      },
+      {
+       "name": "SMS and MMS Messaging",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      },
+      {
+       "name": "Outbound Dialer",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      },
+      {
+       "name": "Interactive Voice Response",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      },
+      {
+       "name": "Archiving with Zultys Data Connect",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "unified-communications",
+     "name": "Unified Communications",
+     "features": [
+      {
+       "name": "Mobile ZAC for iPhone/Android",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Personal Call Handling Rules",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Presence with Custom Note Field",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "ZAC Conferencing",
+       "note": "",
+       "cells": [
+        "$",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "ZAC (Zultys Advanced Communicator)",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Instant Messaging",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Invite Outside Contacts to IM",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Binding – Work from anywhere",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Native Softphone",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Attached Data",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "FAX",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Screensharing",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Invite External Contacts to Group Chats",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "File Sharing",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Webchat",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Video",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Contact Center Agent Functionality",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•"
+       ]
+      },
+      {
+       "name": "Contact Center Supervisor Functionality",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•"
+       ]
+      },
+      {
+       "name": "Customizable Wallboard",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•"
+       ]
+      },
+      {
+       "name": "Supervisor Call Log Access",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ai-capabilities",
+     "name": "AI Capabilities",
+     "features": [
+      {
+       "name": "Zultys AI Receptionist",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "integrations",
+     "name": "Integrations",
+     "features": [
+      {
+       "name": "Outlook Integration & Outlook Scheduling",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "ZAC for Teams",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Zultys Flex",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Zultys Flex Plus",
+       "note": "",
+       "cells": [
+        "",
+        "$",
+        "$"
+       ]
+      },
+      {
+       "name": "Salesforce Integration",
+       "note": "",
+       "cells": [
+        "",
+        "$",
+        "$"
+       ]
+      }
+     ]
+    }
+   ],
+   "footnotes": [
+    {
+     "mark": "*",
+     "text": "Transcription service providers offer pricing tiers based on usage."
+    }
+   ]
+  },
+  {
+   "id": "enhanced",
+   "label": "Enhanced",
+   "source": "User-Bundles-Page-4-Enhanced-Proposal-Sep-2026.pdf",
+   "packages": [
+    "Essential User",
+    "Enterprise User",
+    "Interactive Contact Center User"
+   ],
+   "categories": [
+    {
+     "id": "phone-system",
+     "name": "Phone System",
+     "features": [
+      {
+       "name": "Operator Group",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Hunt or ACD Group",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Customizable Call Distribution",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Paging Group",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Auto Attendant (Dial-based)",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Internal 911 Call Notifications",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Voicemail",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Voicemail Escalations",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Voicemail to Email",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Voicemail Transcription Integration",
+       "note": "*",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Forwarding",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Queue",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Music on Hold",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Queue Announcements – 64 sources",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Conferencing – 3 Party",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "LDAP",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Basic Reporting - Scheduled",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Recording (Automatic)",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Recording (On Demand)",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "MX Report Call Detail Records",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "•"
+       ]
+      },
+      {
+       "name": "MX Report – Contact Center Edition",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "•"
+       ]
+      },
+      {
+       "name": "SMS and MMS Messaging",
+       "note": "",
+       "cells": [
+        "•**",
+        "•**",
+        "•**"
+       ]
+      },
+      {
+       "name": "Outbound Dialer",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      },
+      {
+       "name": "Interactive Voice Response",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      },
+      {
+       "name": "Archiving with Zultys Data Connect",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "unified-communications",
+     "name": "Unified Communications",
+     "features": [
+      {
+       "name": "Mobile ZAC for iPhone/Android",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Personal Call Handling Rules",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Presence with Custom Note Field",
+       "note": "",
+       "cells": [
+        "•",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "ZAC Conferencing",
+       "note": "",
+       "cells": [
+        "$",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "ZAC (Zultys Advanced Communicator)",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Instant Messaging",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Invite Outside Contacts to IM",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Binding – Work from anywhere",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Native Softphone",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Call Attached Data",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "FAX",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Screensharing",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Invite External Contacts to Group Chats",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "File Sharing",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Webchat",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Video",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Contact Center Agent Functionality",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•"
+       ]
+      },
+      {
+       "name": "Contact Center Supervisor Functionality",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•"
+       ]
+      },
+      {
+       "name": "Customizable Wallboard",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•"
+       ]
+      },
+      {
+       "name": "Supervisor Call Log Access",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ai-capabilities",
+     "name": "AI Capabilities",
+     "features": [
+      {
+       "name": "AI Meeting Transcription",
+       "note": "",
+       "cells": [
+        "",
+        "•***",
+        "•***"
+       ]
+      },
+      {
+       "name": "AI Live Closed Captions",
+       "note": "",
+       "cells": [
+        "",
+        "•***",
+        "•***"
+       ]
+      },
+      {
+       "name": "AI Sentiment Analysis",
+       "note": "",
+       "cells": [
+        "",
+        "",
+        "•***"
+       ]
+      },
+      {
+       "name": "Zultys AI Auto Attendant (Speech-enabled)",
+       "note": "",
+       "cells": [
+        "•***",
+        "•***",
+        "•***"
+       ]
+      },
+      {
+       "name": "Zultys AI Receptionist",
+       "note": "",
+       "cells": [
+        "$",
+        "$",
+        "$"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "integrations",
+     "name": "Integrations",
+     "features": [
+      {
+       "name": "Outlook Integration & Outlook Scheduling",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "ZAC for Teams",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Zultys Flex",
+       "note": "",
+       "cells": [
+        "",
+        "•",
+        "•"
+       ]
+      },
+      {
+       "name": "Zultys Flex Plus",
+       "note": "",
+       "cells": [
+        "",
+        "$",
+        "$"
+       ]
+      },
+      {
+       "name": "Salesforce Integration",
+       "note": "",
+       "cells": [
+        "",
+        "$",
+        "$"
+       ]
+      }
+     ]
+    }
+   ],
+   "footnotes": [
+    {
+     "mark": "*",
+     "text": "Transcription service providers offer pricing tiers based on usage."
+    },
+    {
+     "mark": "**",
+     "text": "Charges may apply, based on deployment model and SMPP support."
+    },
+    {
+     "mark": "***",
+     "text": "Charges may apply, based on deployment model and use of Zultys AI Services."
+    }
+   ]
+  }
+ ]
+}

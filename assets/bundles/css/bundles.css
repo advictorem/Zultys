@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Zultys User Bundles page (/bundles)
+   --------------------------------------------------------------------------
+   Loads after z23w.css and reuses its tokens (--z26-*, --z23w-*), type
+   roles, container and buttons. Everything here is scoped to .zbun, so the
+   Z 23W page and the global theme are unaffected.
+
+   Sections: tokens, light header variant, 1 toggle + intro, 2 comparison
+   (toolbar, table, groups, rows, status marks, footnotes), 3 CTA, responsive.
+   ========================================================================== */
+
+.zbun {
+	--zbun-muted: #566076;
+	--zbun-line: #e4e8ee;
+	--zbun-surface: #f5f7fa;
+	--zbun-hover: #f8fafd;
+	--zbun-green: #23874a;
+	--zbun-link: #205da6;
+	--zbun-radius: 16px;
+}
+.zbun [hidden] { display: none !important; }
+.zbun :where(table, caption, tbody, thead, tr, th, td, sup) { margin: 0; padding: 0; border: 0; font: inherit; }
+.zbun :where(a, button, [tabindex]):focus-visible { outline: 2px solid var(--z26-color-blue); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Light header variant (this page only) ----------
+   Same markup, layout and behaviour as the shared header; only the colours
+   are reversed for a white page. */
+.zbun .zbun-header--light { padding-bottom: 18px; background: #fff; color: var(--z26-color-navy); }
+.zbun .zbun-header--light .z23w-announcement { border-color: #dde2ea; background: var(--zbun-surface); color: var(--z26-color-navy); }
+.zbun .zbun-header--light .z23w-announcement a { color: var(--zbun-link); }
+.zbun .zbun-header--light .z23w-brand img { width: 136px; height: auto; }
+.zbun .zbun-header--light .z23w-shell-nav a,
+.zbun .zbun-header--light .z23w-sales-phone { color: var(--z26-color-navy); }
+.zbun .zbun-header--light .z23w-shell-nav a:hover { color: var(--zbun-link); }
+.zbun .zbun-header--light .z23w-btn--outline-dark { border-color: var(--z26-color-navy); color: var(--z26-color-navy); }
+.zbun .zbun-header--light .z23w-menu-toggle { border-color: rgba(0, 6, 64, .4); }
+.zbun .zbun-header--light .z23w-menu-toggle span { background: var(--z26-color-navy); }
+.zbun .zbun-header--light .z23w-mobile-menu:not([hidden]) { border: 1px solid var(--zbun-line); box-shadow: 0 16px 40px rgba(0, 6, 64, .12); }
+
+/* ==========================================================================
+   1: Toggle + introduction
+   ========================================================================== */
+.zbun .zbun-intro { padding: 44px 0 52px; text-align: center; }
+
+.zbun .zbun-toggle {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	width: min(520px, 100%);
+	margin: 0 auto;
+	padding: 6px;
+	border-radius: 999px;
+	background: #eceff3;
+}
+/* The white pill that marks the active option */
+.zbun .zbun-toggle::before {
+	position: absolute;
+	top: 6px; bottom: 6px; left: 6px;
+	width: calc(50% - 6px);
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 6, 64, .1), 0 4px 12px rgba(0, 6, 64, .1);
+	content: "";
+	transition: translate 220ms var(--z23w-ease);
+}
+html[data-zbun-bundle="enhanced"] .zbun .zbun-toggle::before { translate: 100% 0; }
+.zbun .zbun-toggle__tab {
+	position: relative;
+	height: 56px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--zbun-muted);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: color 160ms ease;
+}
+.zbun .zbun-toggle__tab:hover { color: var(--z26-color-navy); }
+html:not([data-zbun-bundle="enhanced"]) .zbun .zbun-toggle__tab[data-zbun-tab="classic"],
+html[data-zbun-bundle="enhanced"] .zbun .zbun-toggle__tab[data-zbun-tab="enhanced"] { color: var(--z26-color-navy); }
+.zbun .zbun-toggle__tab:focus-visible { border-radius: 999px; }
+
+.zbun .zbun-intro__title { margin-top: 48px; }
+.zbun .zbun-intro__lead { max-width: 660px; margin: 18px auto 0; color: var(--zbun-muted); font-size: 18px; line-height: 27px; letter-spacing: -.01em; text-wrap: pretty; }
+
+/* ==========================================================================
+   2: Comparison
+   ========================================================================== */
+.zbun .zbun-compare { padding-bottom: clamp(64px, 8vw, 104px); }
+
+.zbun .zbun-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 14px; }
+.zbun .zbun-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--zbun-muted); font-size: 14px; line-height: 20px; letter-spacing: 0; }
+.zbun .zbun-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.zbun .zbun-expand {
+	min-height: 44px;
+	padding: 0 2px;
+	border: 0;
+	background: none;
+	color: var(--zbun-link);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-underline-offset: 3px;
+	cursor: pointer;
+	transition: text-decoration-color 160ms ease;
+}
+.zbun .zbun-expand:hover { text-decoration-color: currentColor; }
+.zbun .zbun-swipe { display: none; }
+
+/* One table per family; the html attribute picks which one shows, so a deep
+   link is right before scripts run. */
+.zbun .zbun-panel { animation: zbun-fade 180ms ease both; }
+html[data-zbun-bundle="enhanced"] .zbun #zbun-panel-classic,
+html:not([data-zbun-bundle="enhanced"]) .zbun #zbun-panel-enhanced { display: none !important; }
+html[data-zbun-bundle="enhanced"] .zbun #zbun-panel-enhanced { display: block !important; }
+@keyframes zbun-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.zbun .zbun-scroll { position: relative; border: 1px solid var(--zbun-line); border-radius: var(--zbun-radius); }
+.zbun .zbun-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; letter-spacing: 0; }
+.zbun .zbun-col-feature { width: 40%; }
+
+/* Header row: sticks to the top of the window while the table scrolls */
+.zbun .zbun-table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	padding: 20px 16px;
+	border-bottom: 1px solid var(--zbun-line);
+	background: var(--zbun-surface);
+	color: var(--z26-color-navy);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 20px;
+	text-align: center;
+	vertical-align: middle;
+	text-wrap: balance;
+}
+.zbun .zbun-table thead th:first-child { border-top-left-radius: calc(var(--zbun-radius) - 1px); }
+.zbun .zbun-table thead th:last-child { border-top-right-radius: calc(var(--zbun-radius) - 1px); }
+.zbun .zbun-table thead .zbun-th-feature { padding-left: 28px; color: var(--zbun-muted); font-size: 13px; letter-spacing: .09em; text-align: left; text-transform: uppercase; }
+
+/* Group header (accordion control) */
+.zbun .zbun-cat th { border-bottom: 1px solid var(--zbun-line); background: #fff; }
+.zbun .zbun-table tbody:last-of-type[data-zbun-collapsed] .zbun-cat th { border-bottom: 0; border-radius: 0 0 calc(var(--zbun-radius) - 1px) calc(var(--zbun-radius) - 1px); }
+.zbun .zbun-cat__btn {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	min-height: 68px;
+	padding: 12px 28px;
+	border: 0;
+	background: none;
+	color: var(--z26-color-navy);
+	font-family: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 160ms ease;
+}
+.zbun .zbun-cat__btn:hover { background: var(--zbun-hover); }
+.zbun .zbun-cat__btn:focus-visible { outline-offset: -3px; border-radius: 8px; }
+.zbun .zbun-cat__name { font-size: 20px; font-weight: 700; line-height: 24px; letter-spacing: -.02em; }
+.zbun .zbun-cat__count { color: var(--zbun-muted); font-size: 14px; font-weight: 400; line-height: 20px; }
+.zbun .zbun-chevron { flex: none; width: 13px; height: 8px; margin-left: auto; color: var(--z26-color-navy); rotate: 180deg; transition: rotate 200ms var(--z23w-ease); }
+.zbun [data-zbun-collapsed] .zbun-chevron { rotate: 0deg; }
+
+/* Feature rows */
+.zbun-js .zbun [data-zbun-collapsed] .zbun-row { display: none; }
+.zbun .zbun-row th,
+.zbun .zbun-row td { border-bottom: 1px solid var(--zbun-line); background: #fff; vertical-align: middle; transition: background-color 120ms ease; }
+.zbun .zbun-row th { padding: 15px 16px 15px 28px; color: var(--z26-color-navy); font-size: 16px; font-weight: 400; line-height: 22px; text-align: left; }
+.zbun .zbun-row td { padding: 12px 16px; text-align: center; }
+.zbun .zbun-row:hover th,
+.zbun .zbun-row:hover td { background: var(--zbun-hover); }
+.zbun .zbun-table tbody:last-of-type .zbun-row:last-child :is(th, td) { border-bottom: 0; }
+.zbun .zbun-table tbody:last-of-type .zbun-row:last-child th { border-bottom-left-radius: calc(var(--zbun-radius) - 1px); }
+.zbun .zbun-table tbody:last-of-type .zbun-row:last-child td:last-child { border-bottom-right-radius: calc(var(--zbun-radius) - 1px); }
+.zbun .zbun-rows-in .zbun-row { animation: zbun-rows 220ms var(--z23w-ease) both; }
+@keyframes zbun-rows { from { opacity: 0; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }
+
+/* Status marks: check = included, $ = dollar marker, dash = blank in source */
+.zbun .zbun-status { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 22px; min-height: 22px; font-size: 17px; line-height: 22px; vertical-align: middle; }
+.zbun .zbun-check { width: 22px; height: 22px; }
+.zbun .zbun-status--yes { color: var(--zbun-green); }
+.zbun .zbun-status--usd { color: var(--z26-color-navy); font-weight: 700; }
+.zbun .zbun-status--no { color: #8690a2; }
+.zbun .zbun-mark { font-size: 13px; line-height: 1; vertical-align: super; }
+.zbun .zbun-mark a { padding: 4px 2px; color: var(--zbun-link); font-weight: 700; text-decoration: none; }
+.zbun .zbun-mark a:hover { text-decoration: underline; }
+.zbun .zbun-status .zbun-mark { position: absolute; top: -3px; left: calc(100% + 1px); }
+
+/* Footnotes (inside each panel, so they change with the toggle) */
+.zbun .zbun-notes { margin-top: 22px; padding: 18px 28px; border-radius: 12px; background: var(--zbun-surface); color: var(--zbun-muted); font-size: 14px; line-height: 22px; letter-spacing: 0; }
+.zbun .zbun-notes li + li { margin-top: 4px; }
+.zbun .zbun-notes li:target { color: var(--z26-color-navy); }
+.zbun .zbun-notes__mark { display: inline-block; min-width: 24px; color: var(--z26-color-navy); font-weight: 700; }
+
+/* ==========================================================================
+   3: Closing call to action
+   ========================================================================== */
+.zbun .zbun-cta { padding: clamp(60px, 7vw, 88px) 0; background: #f3f8fd; text-align: center; }
+.zbun .zbun-cta__title { font-size: 38px; line-height: 42px; }
+.zbun .zbun-cta__lead { max-width: 560px; margin: 16px auto 0; color: var(--zbun-muted); font-size: 18px; line-height: 27px; letter-spacing: -.01em; text-wrap: pretty; }
+.zbun .zbun-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.zbun .zbun-cta__actions .z23w-btn { min-width: 132px; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1100px) {
+	.zbun .zbun-table thead th { padding-inline: 12px; font-size: 15px; }
+	.zbun .zbun-col-feature { width: 37%; }
+}
+
+/* Phones and small tablets: the table scrolls sideways inside its frame,
+   with the feature names pinned to the left edge. */
+@media (max-width: 767px) {
+	.zbun .zbun-intro { padding: 30px 0 36px; }
+	.zbun .zbun-toggle__tab { height: 48px; font-size: 14px; }
+	.zbun .zbun-intro__title { margin-top: 34px; }
+	.zbun .zbun-intro__lead { font-size: 17px; line-height: 25px; }
+
+	.zbun .zbun-toolbar { margin-bottom: 6px; }
+	.zbun .zbun-legend { gap: 4px 16px; font-size: 13px; }
+	.zbun .zbun-swipe { display: block; margin-bottom: 10px; color: var(--zbun-muted); font-size: 13px; line-height: 18px; letter-spacing: 0; }
+	.zbun .zbun-swipe::after { content: " →"; }
+
+	.zbun .zbun-scroll { --zbun-frame: calc(100vw - var(--z23w-gutter) * 2 - 2px); }
+	.zbun .zbun-scroll__inner { overflow-x: auto; overscroll-behavior-x: contain; border-radius: calc(var(--zbun-radius) - 1px); -webkit-overflow-scrolling: touch; }
+	.zbun .zbun-scroll__inner:focus-visible { outline-offset: -2px; border-radius: var(--zbun-radius); }
+	/* Fade at the right edge until the last column is reached */
+	.zbun .zbun-scroll::after {
+		position: absolute;
+		top: 1px; right: 0; bottom: 1px;
+		z-index: 4;
+		width: 34px;
+		border-radius: 0 var(--zbun-radius) var(--zbun-radius) 0;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(0, 6, 64, .09));
+		content: "";
+		pointer-events: none;
+		transition: opacity 160ms ease;
+	}
+	.zbun .zbun-scroll.is-end::after { opacity: 0; }
+
+	.zbun .zbun-table { width: max(458px, 100%); }
+	.zbun .zbun-col-feature { width: 146px; }
+	.zbun .zbun-table thead th { position: static; padding: 14px 6px; font-size: 13px; line-height: 17px; }
+	.zbun .zbun-table thead .zbun-th-feature,
+	.zbun .zbun-row th { position: sticky; left: 0; z-index: 2; box-shadow: 1px 0 0 var(--zbun-line); }
+	.zbun .zbun-table thead .zbun-th-feature { padding-left: 16px; font-size: 12px; }
+	.zbun .zbun-row th { padding: 13px 10px 13px 16px; font-size: 14.5px; line-height: 19px; overflow-wrap: anywhere; }
+	.zbun .zbun-row td { padding: 10px 6px; }
+	/* Group headers stay in view while the columns scroll */
+	.zbun .zbun-cat__btn { position: sticky; left: 0; width: var(--zbun-frame); min-height: 60px; padding: 10px 16px; gap: 10px; }
+	.zbun .zbun-cat__name { font-size: 18px; line-height: 22px; }
+	.zbun .zbun-cat__count { font-size: 13px; }
+	.zbun .zbun-notes { padding: 16px; font-size: 13px; line-height: 20px; }
+	.zbun .zbun-cta__title { font-size: 30px; line-height: 34px; }
+	.zbun .zbun-cta__lead { font-size: 17px; line-height: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zbun .zbun-toggle::before, .zbun .zbun-panel, .zbun .zbun-rows-in .zbun-row { animation: none !important; transition: none !important; }
+}
