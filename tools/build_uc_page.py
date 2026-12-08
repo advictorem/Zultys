@@ -76,7 +76,7 @@ AI_POINTS = [
     ("Empower Reps", "Support teams with real-time captions and transcripts, sentiment analysis, and customer-specific information."),
     ("Learn from Calls", "Use centralized call logs and semantic searches to uncover actionable insights."),
     ("24/7 AI Receptionist", "Use natural language to answer questions, route calls, filter spam, and connect with supported CRM workflows."),
-    ("Integrations Without Limits", "Connect Zultys-enhanced capabilities with supported integrations and AI APIs, including Microsoft Teams, Zapier, and other approved services."),
+    ("Integrations Without Limits", "Connect Zultys-enhanced capabilities with supported integrations and AI APIs, including Microsoft Teams, Zapier, and others."),
 ]
 
 CARDS = [
@@ -173,7 +173,7 @@ def build():
     features = "\n".join(
         f'\t\t\t\t\t<li class="zuc-feature">{icon(k)}<div><h3>{t}</h3><p>{d}</p></div></li>' for k, t, d in FEATURES)
     ai = "\n".join(
-        f'\t\t\t<li class="zuc-ai__item" data-zuc-reveal style="--d:{i * 80}ms"><span class="zuc-ai__num" aria-hidden="true">{i + 1:02d}</span>'
+        f'\t\t\t<li class="zuc-ai__item" data-zuc-reveal style="--d:{i * 80}ms"><img class="zuc-ai__icon" src="{A}/img/ai-sparkle.svg" width="21" height="21" alt="">'
         f'<div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(AI_POINTS))
     cards = "\n".join(
         f'''\t\t\t<article class="zuc-card" data-zuc-reveal style="--d:{i * 110}ms">

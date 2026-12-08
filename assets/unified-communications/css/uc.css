@@ -42,14 +42,13 @@
 }
 .zuc .zuc-hero__copy { max-width: 450px; padding-bottom: 64px; animation: zuc-fade 700ms var(--zuc-ease-out) both; }
 .zuc .zuc-hero__subtitle { margin-top: 12px; font-size: 26px; line-height: 30px; }
-.zuc .zuc-hero__copy .z23w-btn--icon .z23w-btn__icon { color: #fff; }
 .zuc .zuc-hero__media {
 	/* Oversized: bleeds past the content column on wide screens and hangs
 	   below the gradient into the white section, as on the ZAC and Z 23W pages. */
 	--zuc-bleed: clamp(0px, calc((100vw - var(--z23w-content)) / 2 - 24px), 150px);
 	position: relative;
 	align-self: end;
-	margin: 0 calc(var(--zuc-bleed) * -1) -120px 3%;
+	margin: 0 calc(var(--zuc-bleed) * -1) -8px 3%;
 	pointer-events: none;
 }
 .zuc .zuc-hero__media img { display: block; height: auto; }
@@ -67,7 +66,7 @@
 /* ==========================================================================
    2: Flexible deployment
    ========================================================================== */
-.zuc .zuc-deploy { padding: calc(120px + var(--z23w-section-space) * .75) 0 var(--z23w-section-space); }
+.zuc .zuc-deploy { padding: calc(40px + var(--z23w-section-space) * .75) 0 var(--z23w-section-space); }
 .zuc .zuc-deploy__inner { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); align-items: center; gap: 40px 72px; }
 .zuc .zuc-deploy__list { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--zuc-line); }
 .zuc .zuc-deploy__item {
@@ -227,13 +226,22 @@
    5: AI-enhanced call experience
    ========================================================================== */
 .zuc .zuc-ai { padding-bottom: var(--z23w-section-space); }
-.zuc .zuc-ai__head { max-width: 860px; margin-inline: auto; text-align: center; }
+.zuc .zuc-ai__head { margin-inline: auto; text-align: center; }
 .zuc .zuc-ai__head h2 { max-width: none; }
 .zuc .zuc-nowrap { white-space: nowrap; }
 .zuc .zuc-ai__lead { max-width: 640px; margin: 16px auto 0; font-size: 21px; line-height: 27px; text-wrap: balance; }
+@media (min-width: 1000px) {
+	.zuc .zuc-ai__head h2, .zuc .zuc-ai__lead { max-width: none; white-space: nowrap; }
+}
 .zuc .zuc-ai__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin-top: 52px; }
-.zuc .zuc-ai__item { padding-top: 18px; border-top: 2px solid var(--zuc-line); }
-.zuc .zuc-ai__num { display: block; margin-bottom: 10px; color: var(--z26-color-blue); font-size: 15px; font-weight: 800; line-height: 18px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.zuc .zuc-ai__item { position: relative; padding-top: 26px; }
+/* Gradient bars, same set as the Z 23W Feature Highlights */
+.zuc .zuc-ai__item::before { position: absolute; top: 0; left: 0; width: 100%; height: 4px; border-radius: 4px; background: var(--z23w-gradient-action); content: ""; }
+.zuc .zuc-ai__item:nth-child(2)::before { background: linear-gradient(67.42deg, var(--z26-color-blue), var(--z26-color-sky)); }
+.zuc .zuc-ai__item:nth-child(3)::before { background: linear-gradient(67.42deg, var(--z26-color-lavender), var(--z26-color-panel-blue)); }
+.zuc .zuc-ai__item:nth-child(4)::before { background: linear-gradient(67.42deg, var(--z26-color-green), var(--z26-color-sky)); }
+.zuc .zuc-ai__item:nth-child(5)::before { background: linear-gradient(67.42deg, var(--z26-color-sky), var(--z26-color-lavender)); }
+.zuc .zuc-ai__icon { display: block; width: 22px; height: 22px; margin-bottom: 12px; }
 .zuc .zuc-ai__item h3 { font-size: 19px; font-weight: 700; line-height: 23px; letter-spacing: -.02em; }
 .zuc .zuc-ai__item p { margin-top: 8px; color: var(--zuc-muted); font-size: 15.5px; line-height: 22px; letter-spacing: -.005em; }
 .zuc .zuc-ai .zuc-actions { margin-top: 44px; }
@@ -345,8 +353,8 @@
 @media (max-width: 1100px) {
 	.zuc .zuc-hero__inner { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: 520px; }
 	.zuc .zuc-hero__copy { padding-bottom: 60px; }
-	.zuc .zuc-hero__media { margin-bottom: -96px; }
-	.zuc .zuc-deploy { padding-top: calc(96px + var(--z23w-section-space) * .75); }
+	.zuc .zuc-hero__media { margin-bottom: -8px; }
+	.zuc .zuc-deploy { padding-top: calc(40px + var(--z23w-section-space) * .75); }
 	.zuc .zuc-deploy__inner { gap: 40px 44px; }
 	.zuc .zuc-platform__panel { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 24px; padding-left: 26px; }
 	.zuc .zuc-platform__title { font-size: 26px; line-height: 29px; }
@@ -403,7 +411,7 @@
 	.zuc .zuc-case__title { font-size: 28px; line-height: 31px; }
 	.zuc .zuc-case__logo { width: 120px; }
 	.zuc .zuc-ai__list { grid-template-columns: 1fr; gap: 0; margin-top: 36px; }
-	.zuc .zuc-ai__item { padding: 18px 0; border-top-width: 1px; }
+	.zuc .zuc-ai__item { padding: 24px 0 20px; }
 	.zuc .zuc-ai__lead { font-size: 18px; line-height: 24px; }
 	.zuc .zuc-ai__media { margin-top: 32px; }
 	.zuc .zuc-card__app { width: 36px; height: 36px; border-radius: 9px; }
