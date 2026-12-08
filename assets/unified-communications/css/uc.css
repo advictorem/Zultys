@@ -297,6 +297,9 @@
    ========================================================================== */
 .zuc .zuc-products { padding: var(--z23w-section-space) 0; }
 .zuc .zuc-products__title { max-width: 800px; margin-inline: auto; text-align: center; }
+@media (min-width: 1000px) {
+	.zuc .zuc-products__title { max-width: none; white-space: nowrap; }
+}
 .zuc .zuc-products__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 52px; }
 .zuc .zuc-card { display: flex; flex-direction: column; }
 .zuc .zuc-card__media {
