@@ -216,16 +216,17 @@ def build():
 
 	<div class="z23w-container zuc-hero__inner">
 		<div class="z23w-hero__copy zuc-hero__copy">
+			<img class="zuc-hero__app" src="{A}/img/zac-app-icon-160.webp" width="160" height="160" alt="ZAC app">
 			<h1 class="z23w-type-hero">One Unified Communications Platform</h1>
 			<p class="z23w-type-card z23w-hero__subtitle zuc-hero__subtitle">New Capabilities &amp; Improved Experiences for Teams, and Your Customers</p>
-			<p class="z23w-hero__body">Zultys AI-enabled solution brings business calling and texting, team chat, conferencing, Integrated Contact Center, and more. Give your teams the tools they need to work together and improve how they respond to customers from anywhere they work.</p>
+			<p class="z23w-hero__body">Calling, texting, team chat, conferencing, and Integrated Contact Center in one AI-enabled platform, so your teams can serve customers from anywhere.</p>
 			<div class="z23w-hero__actions zuc-actions">
 				<a class="z23w-btn z23w-btn--gradient" href="{DEMO}">Schedule Demo</a>
 				<a class="z23w-btn z23w-btn--outline-dark z23w-btn--icon" href="{BROCHURE}" target="_blank" rel="noopener">Review UC Brochure<span class="z23w-visually-hidden"> (PDF, opens in a new tab)</span><span class="z23w-btn__icon z23w-btn__icon--pdf" aria-hidden="true"></span></a>
 			</div>
 		</div>
-		<div class="zuc-hero__media" role="img" aria-label="ZAC on a laptop, with the call log, contacts and dial pad, beside Mobile ZAC on a phone showing scheduled conferences">
-			<img class="zuc-hero__laptop" src="{A}/img/hero-laptop-1600.webp" srcset="{A}/img/hero-laptop-900.webp 900w, {A}/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 767px) 110vw, 760px" width="1600" height="919" alt="" fetchpriority="high" decoding="async">
+		<div class="zuc-hero__media" role="img" aria-label="ZAC on a blue laptop, with the call log, contacts and dial pad, beside Mobile ZAC on a phone showing scheduled conferences">
+			<img class="zuc-hero__laptop" src="{A}/img/hero-laptop-1600.webp" srcset="{A}/img/hero-laptop-900.webp 900w, {A}/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 767px) 110vw, 760px" width="1600" height="925" alt="" fetchpriority="high" decoding="async">
 			<img class="zuc-hero__phone" src="{A}/img/hero-phone-379.webp" srcset="{A}/img/hero-phone-300.webp 300w, {A}/img/hero-phone-379.webp 379w" sizes="(max-width: 767px) 30vw, 190px" width="379" height="770" alt="" decoding="async">
 		</div>
 	</div>
@@ -274,11 +275,15 @@ def build():
 	<div class="z23w-container z23w-container--wide">
 		<div class="zuc-platform__panel">
 			<div class="zuc-platform__copy">
+				<div class="zuc-platform__copy-inner">
 				<h2 class="z23w-type-card zuc-platform__title" id="zuc-platform-title">One Platform Team Collaboration &amp; Customer Engagement</h2>
 				<p class="zuc-body">Zultys brings the tools your teams need into one AI-enabled communications solution. Across desktop, web and mobile, ZAC keeps employees connected and ready to respond to customers wherever they work.</p>
-				<ul class="zuc-features">
+				<div class="zuc-features-wrap">
+					<ul class="zuc-features" tabindex="0" aria-label="Platform capabilities (scrollable list)">
 {features}
-				</ul>
+					</ul>
+				</div>
+				</div>
 			</div>
 			<div class="zuc-showcase">
 				<div class="zuc-stage" style="--ratio:{ratio};--portrait:1 / {PORTRAIT_HEIGHT}" data-zuc-stage role="img" aria-label="ZAC across devices: a desktop text conversation with a customer, a video call on Mobile ZAC, a team presence list showing who is available, notices that call recording and transcription have started, and call, chat, voicemail and fax icons">
@@ -293,7 +298,7 @@ def build():
      MODULE 5: AI-ENHANCED CALL EXPERIENCE
      ===================================================================== -->
 <section class="zuc-ai" aria-labelledby="zuc-ai-title">
-	<div class="z23w-container zuc-ai__inner">
+	<div class="z23w-container z23w-container--wide zuc-ai__inner">
 		<div class="zuc-ai__copy">
 			<div data-zuc-reveal>
 				<h2 class="z23w-type-section" id="zuc-ai-title">Unlock Your AI-Enhanced Call Experience</h2>
@@ -307,7 +312,8 @@ def build():
 			</div>
 		</div>
 		<figure class="zuc-ai__media" data-zuc-reveal style="--d:120ms">
-			<img src="{A}/img/ai-call-573.webp" srcset="{A}/img/ai-call-360.webp 360w, {A}/img/ai-call-573.webp 573w" sizes="(max-width: 767px) 56vw, 290px" width="573" height="1165" alt="A call in Mobile ZAC with call attached data and a live caption of what the agent is saying" loading="lazy" decoding="async">
+			<img class="zuc-ai__photo" src="{A}/img/ai-photo-1300.webp" srcset="{A}/img/ai-photo-760.webp 760w, {A}/img/ai-photo-1300.webp 1300w" sizes="(max-width: 900px) 100vw, 560px" width="1300" height="867" alt="A smiling professional working on a laptop at his desk" loading="lazy" decoding="async">
+			<img class="zuc-ai__panel" src="{A}/img/ai-voicemail-panel-480.webp" srcset="{A}/img/ai-voicemail-panel-300.webp 300w, {A}/img/ai-voicemail-panel-480.webp 480w" sizes="(max-width: 767px) 34vw, 200px" width="480" height="950" alt="ZAC voicemail list with the filter menu open" loading="lazy" decoding="async">
 		</figure>
 	</div>
 </section>
@@ -317,10 +323,20 @@ def build():
      ===================================================================== -->
 <section class="zuc-case" aria-labelledby="zuc-case-title">
 	<div class="z23w-container zuc-case__inner">
-		<figure class="zuc-case__photo" data-zuc-reveal>
-			<img src="{A}/img/case-study-1340.webp" srcset="{A}/img/case-study-700.webp 700w, {A}/img/case-study-1340.webp 1340w" sizes="(max-width: 767px) 100vw, 520px" width="1340" height="1064" alt="A healthcare professional in scrubs working at a laptop in a bright office" loading="lazy" decoding="async">
+		<figure class="zuc-case__media" data-zuc-reveal>
+			<!-- Phones get the still photo; wider screens get the looping clip from
+			     Princeton Orthopaedic Associates (muted, 11 s, 618 KB, loaded only there). -->
+			<img class="zuc-case__photo" src="{A}/img/poa-doctor-760.webp" srcset="{A}/img/poa-doctor-760.webp 760w, {A}/img/poa-doctor-1400.webp 1400w" sizes="(max-width: 767px) 100vw, 560px" width="1400" height="933" alt="A Princeton Orthopaedic Associates physician smiling as she examines a patient’s wrist" loading="lazy" decoding="async">
+			<div class="zuc-case__video" data-zuc-video hidden>
+				<video muted loop playsinline preload="none" poster="{A}/img/poa-video-poster.webp" data-src="{A}/video/poa-technology.mp4" aria-label="Imaging equipment at a Princeton Orthopaedic Associates office (silent video)"></video>
+				<button class="zuc-video-toggle" type="button" aria-label="Pause video" data-zuc-video-toggle>
+					<svg class="zuc-video-toggle__pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg>
+					<svg class="zuc-video-toggle__play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>
+				</button>
+			</div>
 		</figure>
 		<div class="zuc-case__copy" data-zuc-reveal style="--d:100ms">
+			<img class="zuc-case__logo" src="{A}/img/poa-logo.png" width="400" height="144" alt="Princeton Orthopaedic Associates" loading="lazy" decoding="async">
 			<p class="zuc-eyebrow">Customer Story</p>
 			<h2 class="z23w-type-card zuc-case__title" id="zuc-case-title">Healthcare Case Study: Zultys Unified Communications in Action</h2>
 			<p class="z23w-type-lead z23w-text-blue">Unifying Six Locations and Improving Customer Service</p>

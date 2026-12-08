@@ -48,6 +48,72 @@
 		}
 	}
 
+	/* ---------------- Module 4: scroll hint on the feature list ---------------- */
+	var list = $('.zuc-features');
+	if (list) {
+		var wrap = list.parentNode;
+		var syncList = function () {
+			wrap.classList.toggle('is-end', list.scrollTop + list.clientHeight >= list.scrollHeight - 4);
+		};
+		list.addEventListener('scroll', syncList, { passive: true });
+		window.addEventListener('resize', syncList);
+		syncList();
+	}
+
+	/* ---------------- Module 6: case-study video ----------------
+	 * Wider screens get the muted looping clip; phones keep the still photo and
+	 * never download the video. It plays only while on screen, never with
+	 * reduced motion, and the small button pauses or resumes it (WCAG 2.2.2). */
+	(function caseVideo() {
+		var box = $('[data-zuc-video]');
+		if (!box) return;
+		var figure = box.parentNode;
+		var video = $('video', box);
+		var btn = $('[data-zuc-video-toggle]', box);
+		var wide = window.matchMedia('(min-width: 768px)');
+		var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+		var userPaused = still.matches, onScreen = false, started = false;
+
+		function paint() {
+			var paused = video.paused;
+			btn.classList.toggle('is-paused', paused);
+			btn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+		}
+		function sync() {
+			if (!started) return;
+			if (onScreen && !userPaused) {
+				var p = video.play();
+				if (p && p.catch) p.catch(function () { userPaused = true; paint(); });
+			} else {
+				video.pause();
+			}
+		}
+		function start() {
+			if (started || !wide.matches) return;
+			started = true;
+			video.src = video.getAttribute('data-src');
+			box.hidden = false;
+			figure.classList.add('has-video');
+			sync(); paint();
+		}
+		video.addEventListener('play', paint);
+		video.addEventListener('pause', paint);
+		btn.addEventListener('click', function () {
+			userPaused = !video.paused ? true : false;
+			sync(); paint();
+		});
+		if (hasIO) {
+			new IntersectionObserver(function (entries) {
+				onScreen = entries[0].isIntersecting;
+				if (onScreen) start();
+				sync();
+			}, { rootMargin: '200px 0px' }).observe(figure);
+		} else {
+			onScreen = true; start();
+		}
+		if (wide.addEventListener) wide.addEventListener('change', function () { if (onScreen) start(); });
+	})();
+
 	/* ---------------- Staging header ---------------- */
 	var dismiss = $('[data-z23w-dismiss]');
 	if (dismiss) dismiss.addEventListener('click', function () { dismiss.closest('[data-z23w-announcement]').hidden = true; });
