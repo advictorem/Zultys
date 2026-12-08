@@ -48,16 +48,33 @@
 		}
 	}
 
-	/* ---------------- Module 4: scroll hint on the feature list ---------------- */
+	/* ---------------- Module 4: feature list scroll cues ----------------
+	 * A drawn rail (native scrollbars are hidden on macOS until you scroll), a
+	 * fade at the bottom and a "Scroll for more" button that pages the list. */
 	var list = $('.zuc-features');
 	if (list) {
 		var wrap = list.parentNode;
+		var thumb = $('[data-zuc-thumb]', wrap);
+		var more = $('[data-zuc-more]', wrap);
 		var syncList = function () {
-			wrap.classList.toggle('is-end', list.scrollTop + list.clientHeight >= list.scrollHeight - 4);
+			var max = list.scrollHeight - list.clientHeight;
+			wrap.classList.toggle('is-scrollable', max > 4);
+			wrap.classList.toggle('is-end', max <= 4 || list.scrollTop >= max - 4);
+			if (max > 4 && thumb) {
+				var track = thumb.parentNode.clientHeight;
+				var h = Math.max(28, track * list.clientHeight / list.scrollHeight);
+				thumb.style.setProperty('--zuc-thumb-h', h + 'px');
+				thumb.style.setProperty('--zuc-thumb-top', ((track - h) * list.scrollTop / max) + 'px');
+			}
 		};
 		list.addEventListener('scroll', syncList, { passive: true });
 		window.addEventListener('resize', syncList);
+		if (more) more.addEventListener('click', function () {
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			list.scrollBy({ top: list.clientHeight * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+		});
 		syncList();
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncList);
 	}
 
 	/* ---------------- Module 6: case-study video ----------------
