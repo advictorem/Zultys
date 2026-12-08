@@ -109,9 +109,6 @@ GROUPS = {
 ORDER = ["desktop", "phone", "presence", "recording", "transcription", "call", "chat", "voicemail", "fax", "sparkles"]
 
 
-ZAC_ICON = f'<img class="zuc-card__app" src="{A}/img/zac-app-icon-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async">'
-
-
 def icon(name, cls="zuc-icon"):
     return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
@@ -178,7 +175,7 @@ def build():
     cards = "\n".join(
         f'''\t\t\t<article class="zuc-card" data-zuc-reveal style="--d:{i * 110}ms">
 				<div class="zuc-card__media"><img src="{A}/img/{img}-{s[0]}.webp" srcset="{A}/img/{img}-{s[0]}.webp {s[0]}w, {A}/img/{img}-{l[0]}.webp {l[0]}w" sizes="(max-width: 767px) 86vw, 330px" width="{s[0]}" height="{s[1]}" alt="{alt}" loading="lazy" decoding="async"></div>
-				<h3 class="zuc-card__title">{ZAC_ICON if img == "card-zac" else ""}{t}</h3>
+				<h3 class="zuc-card__title">{t}</h3>
 				<p class="zuc-card__text">{html.escape(body, quote=False)}</p>
 				<a class="zuc-link" href="{href}">{cta}{icon("arrow", "zuc-link__arrow")}</a>
 			</article>''' for i, (img, s, l, t, alt, body, cta, href) in enumerate(CARDS))

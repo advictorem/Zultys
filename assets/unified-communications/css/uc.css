@@ -310,8 +310,7 @@
 }
 .zuc .zuc-card__media img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 16px rgba(0, 6, 64, .16)); transition: scale 400ms var(--z23w-ease); }
 .zuc .zuc-card:hover .zuc-card__media img { scale: 1.025; }
-.zuc .zuc-card__title { display: flex; align-items: center; gap: 12px; min-height: 42px; margin-top: 22px; font-size: 26px; font-weight: 800; line-height: 30px; letter-spacing: -.03em; }
-.zuc .zuc-card__app { flex: none; width: 42px; height: 42px; border-radius: 11px; box-shadow: 0 4px 12px rgba(0, 6, 64, .16), 0 0 0 1px rgba(0, 6, 64, .06); }
+.zuc .zuc-card__title { margin-top: 24px; font-size: 26px; font-weight: 800; line-height: 30px; letter-spacing: -.03em; }
 .zuc .zuc-card__text { flex: 1; margin-top: 10px; color: var(--zuc-muted); font-size: 16px; line-height: 24px; letter-spacing: -.005em; }
 .zuc .zuc-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; margin-top: 12px; color: var(--zuc-link); font-size: 16px; font-weight: 700; letter-spacing: 0; text-decoration: none; }
 .zuc .zuc-link__arrow { width: 18px; height: 18px; transition: translate 200ms var(--z23w-ease); }
@@ -414,8 +413,7 @@
 	.zuc .zuc-ai__item { padding: 24px 0 20px; }
 	.zuc .zuc-ai__lead { font-size: 18px; line-height: 24px; }
 	.zuc .zuc-ai__media { margin-top: 32px; }
-	.zuc .zuc-card__app { width: 36px; height: 36px; border-radius: 9px; }
-	.zuc .zuc-ai__panel { border-radius: 12px; }
+		.zuc .zuc-ai__panel { border-radius: 12px; }
 	.zuc .zuc-case__inner { gap: 28px; }
 	.zuc .zuc-products__grid { margin-top: 36px; }
 	.zuc .zuc-cta__card { padding: 56px 22px; border-radius: 26px; }

@@ -39,7 +39,6 @@ Rebuild: `python3 tools/build_uc_page.py`. The source artwork is not kept in the
 | 4 | Ten layers | Supplied `Unified-Communications.png` |
 | 5 AI | Photo of a man at a laptop + ZAC voicemail panel | Supplied images (redesign asset `d03cb.webp` and the voicemail screen) |
 | 6 Case study | POA logo; doctor photo (phones); looping clip (768px and up) | Supplied `POA_horizontal-logo.png`, `Princeton-Orthopaedic-Associates-2026-Dr-Campell.jpg`, `POA-TECHNOLOGY.mp4` |
-| 7 Cards | ZAC app icon beside the ZAC card title | Redesign asset `e521e.png` (ZAC page) |
 | 7 Cards | ZAC laptop, Android + iPhone, Contact Center log on the blue-to-green panel gradient | Redesign assets `f0931.png`, `zac-android-ios-parity.webp`, `home-contact-center.webp` |
 
 **Case-study video.** `video/poa-technology.mp4`: the supplied clip trimmed to 10.75 s (the fade to black at the end removed so the loop is seamless), audio removed, 1280px H.264, 618 KB (was 2.1 MB). It is muted, loops, has a poster frame, and loads only on screens 768px and wider (phones show the doctor photo and never download it). It plays only while on screen, stays paused for visitors with reduced motion, and has a small pause/play button (WCAG 2.2.2).
