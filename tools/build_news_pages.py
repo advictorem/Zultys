@@ -28,7 +28,7 @@ SITE = "https://zultysredesdev.wpenginepowered.com"
 QUOTE, DEMO = SITE + "/get-a-quote/", SITE + "/request-demo/"
 OG_FALLBACK = "https://www.zultys.com/wp-content/uploads/2023/11/Logo_Tag.png"
 PAGE_SIZE = {"article": 9, "press": 10}
-TYPE = {"article": {"param": "articles", "label": "Authored Articles", "dir": "articles", "crumb": "Articles"},
+TYPE = {"article": {"param": "articles", "label": "Zultys Articles", "dir": "articles", "crumb": "Articles"},
         "press": {"param": "press", "label": "Press & Company News", "dir": "press", "crumb": "Press & Company News"}}
 
 I = lambda d, cls="znews-i": f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
@@ -181,7 +181,7 @@ def toolbar(kind, posts, topics):
 				</div>
 				<div class="znews-chips" role="group" aria-label="{'Topics' if kind == 'article' else 'News categories'}">{chips}</div>
 				<div class="znews-toolbar__status">
-					<p class="znews-count" role="status" aria-live="polite" data-znews-count></p>
+					<p class="znews-count z23w-visually-hidden" role="status" aria-live="polite" data-znews-count></p>
 					<button class="znews-clear" type="button" data-znews-clear hidden>Clear Filters</button>
 				</div>
 			</div>"""
@@ -212,7 +212,7 @@ def build_index(posts, tax):
 		<h1 class="z23w-type-section">Blog &amp; News</h1>
 		<p class="znews-intro__lead">Explore expert perspectives, practical insights, product innovations, and the latest news from Zultys.</p>
 		<div class="znews-tabs" role="tablist" aria-label="Content type" data-znews-tabs>
-			<button class="znews-tab" type="button" role="tab" id="znews-tab-articles" aria-controls="znews-panel-articles" aria-selected="true" data-znews-tab="articles">Authored Articles</button>
+			<button class="znews-tab" type="button" role="tab" id="znews-tab-articles" aria-controls="znews-panel-articles" aria-selected="true" data-znews-tab="articles">Zultys Articles</button>
 			<button class="znews-tab" type="button" role="tab" id="znews-tab-press" aria-controls="znews-panel-press" aria-selected="false" tabindex="-1" data-znews-tab="press">Press &amp; Company News</button>
 		</div>
 	</div>
@@ -270,17 +270,6 @@ def build_index(posts, tax):
      PRESS & COMPANY NEWS (text-first)
      ===================================================================== -->
 <div class="znews-panel" id="znews-panel-press" role="tabpanel" aria-labelledby="znews-tab-press" data-znews-panel="press" data-page-size="{PAGE_SIZE['press']}" hidden>
-	<section class="znews-topstory" aria-label="Latest announcement" data-znews-featured>
-		<div class="z23w-container">
-			<article class="znews-topstory__card">
-				<p class="znews-label">{esc(top["topic"])} <span aria-hidden="true">·</span> <time datetime="{top["date"][:10]}">{fdate(top["date"])}</time></p>
-				<h2 class="znews-topstory__title"><a href="{url(top)}">{esc(top["title"])}</a></h2>
-				<p class="znews-topstory__excerpt">{esc(top["excerpt"])}</p>
-				<a class="znews-more" href="{url(top)}" aria-label="Read more: {esc(top["title"])}">Read More{ICON["arrow"]}</a>
-			</article>
-		</div>
-	</section>
-
 	<section class="znews-results" aria-labelledby="znews-press-title">
 		<div class="z23w-container">
 			<h2 class="znews-h2" id="znews-press-title">Press &amp; Company News</h2>

@@ -92,7 +92,9 @@
 
 /* Results + toolbar */
 .znews .znews-results { padding: 56px 0 72px; border-top: 1px solid var(--zn-line); }
-.znews .znews-panel[data-znews-panel="press"] .znews-results { border-top: 0; padding-top: 48px; }
+.znews .znews-panel[data-znews-panel="press"] { background: var(--zn-surface); }
+.znews .znews-panel[data-znews-panel="press"] .znews-results { border-top: 0; padding-top: 56px; }
+.znews .znews-panel[data-znews-panel="press"] :is(.znews-list, .znews-row) { border-color: #d5dde8; }
 .znews .znews-toolbar { margin: 24px 0 30px; }
 .znews .znews-toolbar__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 16px; }
 .znews .znews-search { position: relative; flex: 1 1 320px; }
@@ -126,7 +128,7 @@
 .znews .znews-chip { min-height: 38px; padding: 0 16px; border: 1px solid #c9d2df; border-radius: 999px; background: #fff; color: var(--z26-color-navy); font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0; white-space: nowrap; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
 .znews .znews-chip:hover { border-color: var(--z26-color-blue); }
 .znews .znews-chip[aria-pressed="true"] { border-color: var(--z26-color-navy); background: var(--z26-color-navy); color: #fff; }
-.znews .znews-toolbar__status { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-top: 14px; }
+.znews .znews-toolbar__status { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 14px; }
 .znews .znews-count { color: var(--zn-muted); font-size: 14px; line-height: 20px; letter-spacing: 0; }
 .znews .znews-clear, .znews .znews-empty button { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--zn-link); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .znews .znews-empty { padding: 40px 24px; border-radius: var(--zn-radius); background: var(--zn-surface); color: var(--zn-muted); font-size: 17px; line-height: 26px; text-align: center; }
