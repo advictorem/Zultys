@@ -1,0 +1,88 @@
+{
+ "stage": {
+  "width": 1789,
+  "height": 1088
+ },
+ "layers": [
+  {
+   "name": "desktop",
+   "width": 1034,
+   "height": 971,
+   "left": 36.127,
+   "top": 9.112,
+   "w": 57.77
+  },
+  {
+   "name": "phone",
+   "width": 357,
+   "height": 724,
+   "left": 15.587,
+   "top": 25.521,
+   "w": 19.977
+  },
+  {
+   "name": "presence",
+   "width": 436,
+   "height": 245,
+   "left": 19.272,
+   "top": 2.973,
+   "w": 24.343
+  },
+  {
+   "name": "recording",
+   "width": 509,
+   "height": 87,
+   "left": 0.61,
+   "top": 29.498,
+   "w": 28.474
+  },
+  {
+   "name": "transcription",
+   "width": 509,
+   "height": 87,
+   "left": 0.61,
+   "top": 37.452,
+   "w": 28.474
+  },
+  {
+   "name": "call",
+   "width": 163,
+   "height": 165,
+   "left": 9.601,
+   "top": 45.367,
+   "w": 9.131
+  },
+  {
+   "name": "chat",
+   "width": 163,
+   "height": 173,
+   "left": 90.188,
+   "top": 20.232,
+   "w": 9.108
+  },
+  {
+   "name": "voicemail",
+   "width": 151,
+   "height": 117,
+   "left": 4.131,
+   "top": 62.239,
+   "w": 8.451
+  },
+  {
+   "name": "fax",
+   "width": 148,
+   "height": 108,
+   "left": 5.728,
+   "top": 72.973,
+   "w": 8.263
+  },
+  {
+   "name": "sparkles",
+   "width": 109,
+   "height": 111,
+   "left": 91.667,
+   "top": 1.197,
+   "w": 6.08
+  }
+ ]
+}

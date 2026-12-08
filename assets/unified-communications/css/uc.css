@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Zultys Unified Communications page (/unified-communications)
+   --------------------------------------------------------------------------
+   Loads after z23w.css and reuses its tokens (--z26-*, --z23w-*), type
+   roles, container, buttons and hero gradient. Everything here is scoped to
+   .zuc, so other pages and the global theme are unaffected.
+
+   Sections: base + reveal, 1 hero, 2 deployment, 3 statistics, 4 platform
+   (feature list + layered showcase), 5 AI, 6 case study, 7 products, 8 CTA,
+   responsive, reduced motion.
+   ========================================================================== */
+
+.zuc {
+	--zuc-muted: #4a546b;
+	--zuc-line: #e1e7ef;
+	--zuc-surface: #f5f7fa;
+	--zuc-link: #205da6;
+	--zuc-ease-out: cubic-bezier(.22, .61, .36, 1);
+}
+.zuc :where(ol, dl, dd, dt) { margin: 0; padding: 0; list-style: none; }
+.zuc :where(h3) { margin: 0; }
+.zuc .zuc-body { margin-top: 18px; color: var(--zuc-muted); font-size: 18px; line-height: 27px; letter-spacing: -.01em; text-wrap: pretty; }
+.zuc .zuc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.zuc .zuc-actions--center { justify-content: center; }
+.zuc .zuc-icon { flex: none; width: 28px; height: 28px; color: var(--z26-color-blue); }
+.zuc .zuc-eyebrow { margin-bottom: 14px; color: var(--zuc-link); font-size: 13px; font-weight: 700; line-height: 16px; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Scroll reveal: hidden only when scripts run (class set in <head>) */
+.zuc-js .zuc [data-zuc-reveal] { opacity: 0; translate: 0 22px; transition: opacity 650ms var(--zuc-ease-out) var(--d, 0ms), translate 750ms var(--zuc-ease-out) var(--d, 0ms); }
+.zuc-js .zuc [data-zuc-reveal].is-in { opacity: 1; translate: 0 0; }
+
+/* ==========================================================================
+   1: Hero
+   ========================================================================== */
+.zuc .zuc-hero__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+	align-items: center;
+	gap: 0 24px;
+	min-height: 600px;
+	padding-top: 44px;
+}
+.zuc .zuc-hero__copy { max-width: 440px; padding-bottom: 76px; animation: zuc-fade 700ms var(--zuc-ease-out) both; }
+.zuc .zuc-hero__subtitle { margin-top: 12px; font-size: 26px; line-height: 30px; }
+.zuc .zuc-hero__copy .z23w-btn--icon .z23w-btn__icon { color: #fff; }
+.zuc .zuc-hero__media {
+	/* Oversized: bleeds past the content column on wide screens and hangs
+	   below the gradient into the white section, as on the ZAC and Z 23W pages. */
+	--zuc-bleed: clamp(0px, calc((100vw - var(--z23w-content)) / 2 - 24px), 150px);
+	position: relative;
+	align-self: end;
+	margin: 0 calc(var(--zuc-bleed) * -1) -120px 3%;
+	pointer-events: none;
+}
+.zuc .zuc-hero__media img { display: block; height: auto; }
+.zuc .zuc-hero__laptop { width: 100%; filter: drop-shadow(0 34px 34px rgba(0, 6, 40, .32)); animation: zuc-rise 950ms var(--zuc-ease-out) 120ms both; }
+.zuc .zuc-hero__phone {
+	position: absolute;
+	left: -5%; bottom: -9%;
+	width: 21.5%;
+	filter: drop-shadow(0 22px 26px rgba(0, 6, 40, .38));
+	animation: zuc-rise 900ms var(--zuc-ease-out) 380ms both;
+}
+@keyframes zuc-fade { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes zuc-rise { from { opacity: 0; translate: 0 34px; } to { opacity: 1; translate: 0 0; } }
+
+/* ==========================================================================
+   2: Flexible deployment
+   ========================================================================== */
+.zuc .zuc-deploy { padding: calc(120px + var(--z23w-section-space) * .75) 0 var(--z23w-section-space); }
+.zuc .zuc-deploy__inner { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); align-items: center; gap: 40px 72px; }
+.zuc .zuc-deploy__list { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--zuc-line); }
+.zuc .zuc-deploy__item {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 30px 24px 30px 0;
+	border-bottom: 1px solid var(--zuc-line);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 24px;
+	letter-spacing: -.02em;
+}
+.zuc .zuc-deploy__item:nth-child(even) { padding-left: 28px; padding-right: 0; border-left: 1px solid var(--zuc-line); }
+.zuc .zuc-deploy__item .zuc-icon { width: 34px; height: 34px; }
+
+/* ==========================================================================
+   3: Reliability and support
+   ========================================================================== */
+.zuc .zuc-stats { padding: clamp(60px, 7vw, 92px) 0; background: var(--zuc-surface); text-align: center; }
+.zuc .zuc-stats__title { max-width: 760px; margin-inline: auto; font-size: 40px; line-height: 44px; }
+.zuc .zuc-stats__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; }
+.zuc .zuc-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 12px; padding: 6px 24px; }
+.zuc .zuc-stat + .zuc-stat { border-left: 1px solid #d5dde8; }
+.zuc .zuc-stat dd { color: var(--z26-color-navy); font-size: clamp(46px, 5.4vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -.035em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.zuc .zuc-stat dt { max-width: 240px; margin-inline: auto; color: var(--zuc-muted); font-size: 18px; font-weight: 600; line-height: 23px; letter-spacing: -.01em; text-wrap: balance; }
+
+/* ==========================================================================
+   4: One platform (fixed feature list + layered ZAC showcase)
+   ========================================================================== */
+.zuc .zuc-platform { padding: var(--z23w-section-space) 0; }
+.zuc .zuc-platform__panel {
+	display: grid;
+	grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+	gap: 36px;
+	padding: 20px 20px 20px 36px;
+	border: 1px solid var(--zuc-line);
+	border-radius: 32px;
+	background: #fff;
+	box-shadow: 0 10px 40px rgba(0, 6, 64, .06);
+}
+.zuc .zuc-platform__copy { padding: 22px 0 14px; }
+.zuc .zuc-platform__title { font-size: 34px; line-height: 37px; }
+.zuc .zuc-platform__copy .zuc-body { margin-top: 14px; font-size: 16px; line-height: 23px; }
+/* Static list: nothing here is a control */
+.zuc .zuc-features { margin-top: 22px; border-top: 1px solid var(--zuc-line); }
+.zuc .zuc-feature { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--zuc-line); }
+.zuc .zuc-feature:last-child { border-bottom: 0; padding-bottom: 0; }
+.zuc .zuc-feature .zuc-icon { width: 26px; height: 26px; margin-top: 1px; }
+.zuc .zuc-feature h3 { font-size: 16px; font-weight: 700; line-height: 20px; letter-spacing: -.015em; }
+.zuc .zuc-feature p { margin-top: 2px; color: var(--zuc-muted); font-size: 14.5px; line-height: 20px; letter-spacing: -.005em; }
+
+.zuc .zuc-showcase {
+	position: relative;
+	display: grid;
+	align-items: center;
+	overflow: hidden;
+	min-height: 520px;
+	padding: 28px 22px;
+	border-radius: 22px;
+	background:
+		radial-gradient(60% 55% at 62% 46%, rgba(64, 170, 255, .5), rgba(64, 170, 255, 0) 70%),
+		radial-gradient(90% 80% at 55% 50%, #1a5fc4 0%, #0d3a8c 46%, #061a4a 78%, #030d2a 100%);
+}
+/* Portrait arrangement by default (beside the list, and on phones); tablets
+   switch to the artwork's own landscape arrangement further down. */
+.zuc .zuc-stage { position: relative; width: min(100%, 660px); margin-inline: auto; aspect-ratio: var(--portrait); }
+.zuc .zuc-layer { position: absolute; left: var(--pl); top: var(--pt); width: var(--pw); height: auto; max-width: none; }
+/* Entrance: each layer fades up in turn, once, then stays where it is */
+.zuc-js .zuc .zuc-stage .zuc-layer {
+	opacity: 0;
+	translate: 0 24px;
+	transition: opacity 620ms var(--zuc-ease-out), translate 720ms var(--zuc-ease-out);
+	transition-delay: calc(var(--i) * 140ms + 80ms);
+}
+.zuc-js .zuc .zuc-stage[data-zuc-stage="in"] .zuc-layer { opacity: 1; translate: 0 0; }
+
+/* ==========================================================================
+   5: AI-enhanced call experience
+   ========================================================================== */
+.zuc .zuc-ai { padding-bottom: var(--z23w-section-space); }
+.zuc .zuc-ai__inner { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); align-items: center; gap: 40px 64px; }
+.zuc .zuc-ai__lead { margin-top: 14px; font-size: 20px; line-height: 25px; text-wrap: balance; }
+.zuc .zuc-ai__list { margin-top: 26px; border-top: 1px solid var(--zuc-line); }
+.zuc .zuc-ai__item { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--zuc-line); }
+.zuc .zuc-ai__num { flex: none; width: 30px; padding-top: 2px; color: var(--z26-color-blue); font-size: 14px; font-weight: 700; line-height: 20px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.zuc .zuc-ai__item h3 { font-size: 19px; font-weight: 700; line-height: 23px; letter-spacing: -.02em; }
+.zuc .zuc-ai__item p { margin-top: 4px; color: var(--zuc-muted); font-size: 16px; line-height: 23px; letter-spacing: -.005em; }
+.zuc .zuc-ai__media {
+	display: grid;
+	place-items: center;
+	min-height: 600px;
+	padding: 44px 24px;
+	border-radius: var(--z23w-radius-card);
+	background: var(--z23w-gradient-lavender);
+}
+.zuc .zuc-ai__media img { display: block; width: min(290px, 64%); height: auto; filter: drop-shadow(0 26px 30px rgba(0, 6, 64, .3)); }
+
+/* ==========================================================================
+   6: Healthcare case study
+   ========================================================================== */
+.zuc .zuc-case { padding: var(--z23w-section-space) 0; background: var(--zuc-surface); }
+.zuc .zuc-case__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px 64px; }
+.zuc .zuc-case__photo { overflow: hidden; border-radius: var(--z23w-radius-card); box-shadow: var(--z23w-shadow-card); }
+.zuc .zuc-case__photo img { display: block; width: 100%; height: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 62% 30%; }
+.zuc .zuc-case__title { font-size: 36px; line-height: 39px; }
+.zuc .zuc-case__copy .z23w-type-lead { margin-top: 14px; font-size: 20px; line-height: 25px; }
+
+/* ==========================================================================
+   7: Everything your team needs
+   ========================================================================== */
+.zuc .zuc-products { padding: var(--z23w-section-space) 0; }
+.zuc .zuc-products__title { max-width: 800px; margin-inline: auto; text-align: center; }
+.zuc .zuc-products__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 52px; }
+.zuc .zuc-card { display: flex; flex-direction: column; }
+.zuc .zuc-card__media {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 4 / 3;
+	padding: 26px;
+	border-radius: 22px;
+	background: linear-gradient(160deg, #eaf2fb 0%, #dde9f7 100%);
+	overflow: hidden;
+}
+.zuc .zuc-card:nth-child(2) .zuc-card__media { background: linear-gradient(160deg, #e9f6ee 0%, #dcebf6 100%); }
+.zuc .zuc-card:nth-child(3) .zuc-card__media { background: linear-gradient(160deg, #eeedf8 0%, #dfe8f7 100%); }
+.zuc .zuc-card__media img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 16px rgba(0, 6, 64, .16)); transition: scale 400ms var(--z23w-ease); }
+.zuc .zuc-card:hover .zuc-card__media img { scale: 1.025; }
+.zuc .zuc-card__title { margin-top: 24px; font-size: 26px; font-weight: 800; line-height: 30px; letter-spacing: -.03em; }
+.zuc .zuc-card__text { flex: 1; margin-top: 10px; color: var(--zuc-muted); font-size: 16px; line-height: 24px; letter-spacing: -.005em; }
+.zuc .zuc-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; margin-top: 12px; color: var(--zuc-link); font-size: 16px; font-weight: 700; letter-spacing: 0; text-decoration: none; }
+.zuc .zuc-link__arrow { width: 18px; height: 18px; transition: translate 200ms var(--z23w-ease); }
+.zuc .zuc-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.zuc .zuc-link:hover .zuc-link__arrow { translate: 4px 0; }
+.zuc .zuc-link:focus-visible { outline: 2px solid var(--z26-color-blue); outline-offset: 3px; border-radius: 4px; }
+
+/* ==========================================================================
+   8: Final call to action (same card as the ZAC and AI Receptionist pages)
+   ========================================================================== */
+.zuc .zuc-cta { padding-bottom: var(--z23w-section-space); }
+.zuc .zuc-cta__card {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding: 76px 48px;
+	border-radius: 32px;
+	background: var(--z23w-gradient-cta);
+	box-shadow: 0 20px 50px rgba(0, 6, 64, .28);
+	color: #fff;
+	text-align: center;
+}
+.zuc .zuc-cta__card::after {
+	position: absolute;
+	left: 0; bottom: 0;
+	z-index: -1;
+	width: min(620px, 70%);
+	aspect-ratio: 486 / 281;
+	background: url("../../z23w/icons/zultys-mark-outline.svg") left bottom / 100% auto no-repeat;
+	opacity: .12;
+	content: "";
+}
+.zuc .zuc-cta__title { max-width: 860px; margin-inline: auto; font-size: 44px; line-height: 47px; }
+.zuc .zuc-cta .zuc-actions { margin-top: 32px; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1100px) {
+	.zuc .zuc-hero__inner { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: 520px; }
+	.zuc .zuc-hero__copy { padding-bottom: 60px; }
+	.zuc .zuc-hero__media { margin-bottom: -96px; }
+	.zuc .zuc-deploy { padding-top: calc(96px + var(--z23w-section-space) * .75); }
+	.zuc .zuc-deploy__inner { gap: 40px 44px; }
+	.zuc .zuc-platform__panel { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 26px; padding-left: 26px; }
+	.zuc .zuc-platform__title { font-size: 29px; line-height: 32px; }
+	.zuc .zuc-ai__inner, .zuc .zuc-case__inner { gap: 36px 40px; }
+	.zuc .zuc-products__grid { gap: 22px; }
+	.zuc .zuc-cta__title { font-size: 38px; line-height: 41px; }
+}
+
+/* Tablets: the showcase moves under the list, which runs in two columns */
+@media (max-width: 900px) {
+	.zuc .zuc-deploy__inner { grid-template-columns: 1fr; }
+	.zuc .zuc-platform__panel { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px 20px; border-radius: 28px; }
+	.zuc .zuc-platform__copy { padding: 0 6px; }
+	.zuc .zuc-platform__title, .zuc .zuc-platform__copy .zuc-body { max-width: 620px; }
+	.zuc .zuc-features { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+	.zuc .zuc-feature:last-child { border-bottom: 1px solid var(--zuc-line); padding-bottom: 12px; }
+	.zuc .zuc-showcase { min-height: 0; padding: 34px 26px; }
+	.zuc .zuc-stage { width: 100%; aspect-ratio: var(--ratio); }
+	.zuc .zuc-layer { left: var(--l); top: var(--t); width: var(--w); }
+	.zuc .zuc-ai__inner { grid-template-columns: 1fr; }
+	.zuc .zuc-ai__media { min-height: 0; padding: 40px 24px; }
+	.zuc .zuc-ai__media img { width: min(250px, 50%); }
+	.zuc .zuc-products__grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; gap: 44px; }
+}
+
+@media (max-width: 767px) {
+	.zuc .zuc-body { font-size: 17px; line-height: 25px; }
+	.zuc .zuc-hero__inner { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-top: 34px; }
+	.zuc .zuc-hero__copy { max-width: 540px; padding-bottom: 0; }
+	.zuc .zuc-hero__subtitle { font-size: 22px; line-height: 26px; }
+	.zuc .zuc-hero__media { align-self: center; width: min(108%, 560px); margin: 34px -4% -64px 2%; }
+	.zuc .zuc-hero__phone { left: -2%; bottom: -7%; width: 24%; }
+	.zuc .zuc-deploy { padding-top: calc(64px + 56px); }
+	.zuc .zuc-deploy__item { padding: 22px 14px 22px 0; font-size: 18px; line-height: 22px; }
+	.zuc .zuc-deploy__item:nth-child(even) { padding-left: 18px; }
+	.zuc .zuc-stats__title { font-size: 31px; line-height: 35px; }
+	.zuc .zuc-stats__grid { grid-template-columns: 1fr; margin-top: 34px; }
+	.zuc .zuc-stat { padding: 26px 0; }
+	.zuc .zuc-stat + .zuc-stat { border-left: 0; border-top: 1px solid #d5dde8; }
+	.zuc .zuc-stat dd { font-size: 54px; }
+	.zuc .zuc-platform__panel { padding: 24px 14px 14px; border-radius: 24px; }
+	.zuc .zuc-features { display: block; }
+	.zuc .zuc-feature:last-child { border-bottom: 0; padding-bottom: 4px; }
+	/* Phones: back to the portrait arrangement, not the landscape one shrunk down */
+	.zuc .zuc-showcase { padding: 20px 10px; border-radius: 18px; }
+	.zuc .zuc-stage { aspect-ratio: var(--portrait); }
+	.zuc .zuc-layer { left: var(--pl); top: var(--pt); width: var(--pw); }
+	.zuc .zuc-ai__item h3 { font-size: 18px; }
+	.zuc .zuc-case__title { font-size: 28px; line-height: 31px; }
+	.zuc .zuc-case__inner { grid-template-columns: 1fr; gap: 28px; }
+	.zuc .zuc-products__grid { margin-top: 36px; }
+	.zuc .zuc-cta__card { padding: 56px 22px; border-radius: 26px; }
+	.zuc .zuc-cta__card::after { width: 110%; }
+	.zuc .zuc-cta__title { font-size: 29px; line-height: 33px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zuc .zuc-hero__copy, .zuc .zuc-hero__laptop, .zuc .zuc-hero__phone { animation: none !important; }
+	.zuc-js .zuc [data-zuc-reveal], .zuc-js .zuc .zuc-stage .zuc-layer { opacity: 1 !important; translate: none !important; transition: none !important; }
+	.zuc .zuc-card:hover .zuc-card__media img { scale: 1; }
+}
