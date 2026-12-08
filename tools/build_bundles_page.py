@@ -169,9 +169,9 @@ def build():
      ===================================================================== -->
 <section class="zbun-intro">
 	<div class="z23w-container">
-		<div class="zbun-toggle" role="tablist" aria-label="Bundle family" data-zbun-toggle>{tabs}</div>
 		<h1 class="z23w-type-section zbun-intro__title">Zultys User Bundles</h1>
 		<p class="zbun-intro__lead">{esc(INTRO)}</p>
+		<div class="zbun-toggle" role="tablist" aria-label="Bundle family" data-zbun-toggle>{tabs}</div>
 	</div>
 </section>
 

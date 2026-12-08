@@ -40,14 +40,14 @@
 /* ==========================================================================
    1: Toggle + introduction
    ========================================================================== */
-.zbun .zbun-intro { padding: 44px 0 52px; text-align: center; }
+.zbun .zbun-intro { padding: 56px 0 52px; text-align: center; }
 
 .zbun .zbun-toggle {
 	position: relative;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	width: min(520px, 100%);
-	margin: 0 auto;
+	margin: 40px auto 0;
 	padding: 6px;
 	border-radius: 999px;
 	background: #eceff3;
@@ -86,7 +86,7 @@ html:not([data-zbun-bundle="enhanced"]) .zbun .zbun-toggle__tab[data-zbun-tab="c
 html[data-zbun-bundle="enhanced"] .zbun .zbun-toggle__tab[data-zbun-tab="enhanced"] { color: var(--z26-color-navy); }
 .zbun .zbun-toggle__tab:focus-visible { border-radius: 999px; }
 
-.zbun .zbun-intro__title { margin-top: 48px; }
+.zbun .zbun-intro__title { margin: 0; }
 .zbun .zbun-intro__lead { max-width: 660px; margin: 18px auto 0; color: var(--zbun-muted); font-size: 18px; line-height: 27px; letter-spacing: -.01em; text-wrap: pretty; }
 
 /* ==========================================================================
@@ -251,9 +251,9 @@ html[data-zbun-bundle="enhanced"] .zbun #zbun-panel-enhanced { display: block !i
 /* Phones and small tablets: the table scrolls sideways inside its frame,
    with the feature names pinned to the left edge. */
 @media (max-width: 767px) {
-	.zbun .zbun-intro { padding: 30px 0 36px; }
+	.zbun .zbun-intro { padding: 36px 0 36px; }
+	.zbun .zbun-toggle { margin-top: 28px; }
 	.zbun .zbun-toggle__tab { height: 48px; font-size: 14px; }
-	.zbun .zbun-intro__title { margin-top: 34px; }
 	.zbun .zbun-intro__lead { font-size: 17px; line-height: 25px; }
 
 	.zbun .zbun-toolbar { margin-bottom: 6px; }
