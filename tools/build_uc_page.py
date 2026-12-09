@@ -26,8 +26,9 @@ CONTACT = "https://www.zultys.com/contact-us/"
 QUOTE = "https://zultysredesdev.wpenginepowered.com/get-a-quote/"
 BROCHURE = "https://www.zultys.com/wp-content/uploads/2026/11/96-35111-Zultys-Unified-Communication-Brochure-w45W.pdf"
 HAAS = "https://www.zultys.com/hardware-as-a-service/"
+PHONE_SYSTEMS = "https://www.zultys.com/business-phone-systems"
 AI = "https://www.zultys.com/zultys-ai-receptionist/"
-CASE_STUDY = "https://www.zultys.com/case-studies/princeton-orthopaedic-associates/"
+CASE_STUDY = "https://www.zultys.com/wp-content/uploads/2026/11/Zultys_CaseStudy_PrincetonOrthopaedic-Nov2026-revised.pdf"
 ZAC = "https://www.zultys.com/zac-and-mobile-zac"
 ICC = "https://www.zultys.com/integrated-contact-center"
 
@@ -224,8 +225,8 @@ def build():
 				<a class="z23w-btn z23w-btn--outline-dark z23w-btn--icon" href="{BROCHURE}" target="_blank" rel="noopener">Review UC Brochure<span class="z23w-visually-hidden"> (PDF, opens in a new tab)</span><span class="z23w-btn__icon z23w-btn__icon--pdf" aria-hidden="true"></span></a>
 			</div>
 		</div>
-		<div class="zuc-hero__media" role="img" aria-label="ZAC on a blue laptop, with the call log, contacts and dial pad, beside Mobile ZAC on a phone showing scheduled conferences">
-			<img class="zuc-hero__laptop" src="{A}/img/hero-laptop-1600.webp" srcset="{A}/img/hero-laptop-900.webp 900w, {A}/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 767px) 110vw, 760px" width="1600" height="925" alt="" fetchpriority="high" decoding="async">
+		<div class="zuc-hero__media" role="img" aria-label="ZAC on a laptop, showing a conference with its recording and transcript, beside Mobile ZAC on a phone showing scheduled conferences">
+			<img class="zuc-hero__laptop" src="{A}/img/hero-laptop-1600.webp" srcset="{A}/img/hero-laptop-900.webp 900w, {A}/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 767px) 110vw, 760px" width="1600" height="939" alt="" fetchpriority="high" decoding="async">
 			<img class="zuc-hero__phone" src="{A}/img/hero-phone-379.webp" srcset="{A}/img/hero-phone-300.webp 300w, {A}/img/hero-phone-379.webp 379w" sizes="(max-width: 767px) 30vw, 190px" width="379" height="770" alt="" decoding="async">
 		</div>
 	</div>
@@ -242,8 +243,7 @@ def build():
 			<h2 class="z23w-type-section" id="zuc-deploy-title">Always Flexible, Choose Your Deployment Approach</h2>
 			<p class="zuc-body">Enjoy the exact same product, interface, and user experience across your preferred deployment strategy — regardless of system type or customer size. Choose from on-premise, virtualized, hosted, or opt for Zultys’ true hybrid approach powered by our unique innovative Hardware as a Service (HaaS) model.</p>
 			<div class="zuc-actions">
-				<a class="z23w-btn z23w-btn--gradient" href="{CONTACT}">Talk to a Deployment Expert</a>
-				<a class="z23w-btn z23w-btn--outline-light" href="{HAAS}">Learn About HaaS</a>
+				<a class="z23w-btn z23w-btn--gradient" href="{PHONE_SYSTEMS}">Learn More</a>
 			</div>
 		</div>
 		<ul class="zuc-deploy__list" aria-label="Deployment approaches">
@@ -304,9 +304,9 @@ def build():
 			<h2 class="z23w-type-section" id="zuc-ai-title">Unlock Your <span class="zuc-nowrap">AI-Enhanced</span> Call Experience</h2>
 			<p class="z23w-type-lead z23w-text-blue zuc-ai__lead">Before the Call, On the Call, After the Call, and When Team Members Aren’t Available</p>
 		</div>
-		<figure class="zuc-ai__media" data-zuc-reveal style="--d:120ms">
-			<img class="zuc-ai__photo" src="{A}/img/ai-photo-1300.webp" srcset="{A}/img/ai-photo-760.webp 760w, {A}/img/ai-photo-1300.webp 1300w" sizes="(max-width: 1000px) 100vw, 960px" width="1300" height="867" alt="A smiling professional working on a laptop at his desk" loading="lazy" decoding="async">
-			<img class="zuc-ai__panel" src="{A}/img/ai-voicemail-panel-480.webp" srcset="{A}/img/ai-voicemail-panel-300.webp 300w, {A}/img/ai-voicemail-panel-480.webp 480w" sizes="(max-width: 767px) 30vw, 260px" width="480" height="950" alt="ZAC voicemail list with the filter menu open" loading="lazy" decoding="async">
+		<figure class="zuc-ai__media zuc-ai__media--abstract" data-zuc-reveal style="--d:120ms">
+			<!-- Product screenshot on an abstract brand background (no photo: the screenshot already shows people) -->
+			<img class="zuc-ai__shot" src="{A}/img/ai-conference-1600.webp" srcset="{A}/img/ai-conference-900.webp 900w, {A}/img/ai-conference-1600.webp 1600w" sizes="(max-width: 1000px) 92vw, 860px" width="1600" height="1018" alt="A ZAC video conference with twelve participants and a live AI transcript of the conversation alongside" loading="lazy" decoding="async">
 		</figure>
 		<ol class="zuc-ai__list">
 {ai}
@@ -318,7 +318,7 @@ def build():
 </section>
 
 <!-- =====================================================================
-     MODULE 6: HEALTHCARE CASE STUDY (six locations: final approved number)
+     MODULE 6: HEALTHCARE CASE STUDY (eight locations, per the Dec 2026 edits)
      ===================================================================== -->
 <section class="zuc-case" aria-labelledby="zuc-case-title">
 	<div class="z23w-container zuc-case__inner">
@@ -337,10 +337,10 @@ def build():
 		<div class="zuc-case__copy" data-zuc-reveal style="--d:100ms">
 			<img class="zuc-case__logo" src="{A}/img/poa-logo.png" width="400" height="144" alt="Princeton Orthopaedic Associates" loading="lazy" decoding="async">
 			<p class="zuc-eyebrow">Healthcare Case Study</p>
-			<h2 class="z23w-type-card zuc-case__title" id="zuc-case-title">Unifying Six Locations and Improving Customer Service</h2>
-			<p class="zuc-body">Princeton Orthopaedic Associates replaced its aging phone system with Zultys, seamlessly connecting six locations and improving communications to support exceptional patient care.</p>
+			<h2 class="z23w-type-card zuc-case__title" id="zuc-case-title">Unifying Eight Locations and Improving Customer Service</h2>
+			<p class="zuc-body">Princeton Orthopaedic Associates replaced its aging phone system with Zultys, seamlessly connecting eight locations and improving communications to support exceptional patient care.</p>
 			<div class="zuc-actions">
-				<a class="z23w-btn z23w-btn--gradient z23w-btn--icon" href="{CASE_STUDY}">Read Customer Story<span class="z23w-btn__icon z23w-btn__icon--arrow" aria-hidden="true"></span></a>
+				<a class="z23w-btn z23w-btn--gradient z23w-btn--icon" href="{CASE_STUDY}" target="_blank" rel="noopener">Read Customer Story<span class="z23w-visually-hidden"> (PDF, opens in a new tab)</span><span class="z23w-btn__icon z23w-btn__icon--arrow" aria-hidden="true"></span></a>
 			</div>
 		</div>
 	</div>
