@@ -620,7 +620,8 @@
 .z23w .z23w-field { display: flex; flex-direction: column; min-width: 0; }
 .z23w .z23w-field--full { grid-column: 1 / -1; }
 .z23w .z23w-field label { margin-bottom: 7px; font-size: 14px; font-weight: 700; line-height: 18px; letter-spacing: 0; }
-.z23w .z23w-field__req { margin-left: 3px; color: var(--z26-color-green); }
+/* Required marker: red on every form */
+.z23w .z23w-field__req { margin-left: 3px; color: #ff6b6b; }
 .z23w .z23w-field :is(input, select, textarea) {
 	width: 100%;
 	min-height: 46px;
