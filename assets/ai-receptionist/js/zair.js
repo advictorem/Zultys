@@ -185,6 +185,50 @@
 		});
 	})();
 
+	/* ------------------------------------------------------------------
+	 * Test drive: staging form. Validates like the live form but does not
+	 * submit anywhere. WordPress replaces this markup with Gravity Forms,
+	 * at which point this block simply finds nothing to bind to.
+	 * ------------------------------------------------------------------ */
+	(function quoteForm() {
+		var form = $('[data-zair-testdrive-form]');
+		if (!form) return;
+		var status = $('[data-zair-form-status]', form);
+
+		function message(field) {
+			var label = form.querySelector('label[for="' + field.id + '"]');
+			var name = label ? label.textContent.replace('*', '').trim() : 'This field';
+			if (name.length > 24) name = 'This field';
+			if (field.validity.valueMissing) return name + ' is required.';
+			if (field.validity.typeMismatch && field.type === 'email') return 'Enter a valid email address, like name@company.com.';
+			if (field.type === 'tel' && field.value.replace(/\D/g, '').length < 10) return 'Enter a phone number with at least 10 digits.';
+			return '';
+		}
+		function check(field) {
+			var msg = message(field);
+			var err = document.getElementById(field.id + '-error');
+			field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+			if (err) err.textContent = msg;
+			return !msg;
+		}
+		var fields = $$('input:not([type=radio]), select, textarea', form);
+		fields.forEach(function (field) {
+			field.addEventListener('blur', function () { if (field.value || field.getAttribute('aria-invalid') === 'true') check(field); });
+			field.addEventListener('input', function () { if (field.getAttribute('aria-invalid') === 'true') check(field); });
+		});
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var firstBad = null;
+			fields.forEach(function (field) { if (!check(field) && !firstBad) firstBad = field; });
+			if (firstBad) {
+				status.textContent = 'Please fix the highlighted fields.';
+				firstBad.focus();
+				return;
+			}
+			status.textContent = 'Looks good, but nothing was sent: this staging preview is not connected to the Zultys form system yet.';
+		});
+	})();
+
 	(function shell() {
 		var dismiss = $('[data-zair-dismiss]');
 		if (dismiss) dismiss.addEventListener('click', function () { dismiss.closest('[data-zair-announcement]').hidden = true; });

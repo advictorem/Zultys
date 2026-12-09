@@ -152,6 +152,7 @@ def voice_demo(d):
 def build():
     header = open(os.path.join(HERE, "ai-shell-header.html")).read()
     footer = open(os.path.join(HERE, "ai-shell-footer.html")).read()
+    form = open(os.path.join(HERE, "ai-test-drive-form.html")).read().strip()
 
     coverage = "\n".join(
         f'''			<article class="zair-proof-card" data-zair-reveal style="--zair-reveal-delay:{i * 90}ms">
@@ -461,16 +462,19 @@ def build():
 </section>
 
 <!-- =====================================================================
-     7: CLOSING CALL TO ACTION
+     7: TEST DRIVE FORM (same design as the Z 23W Request a Quote form; staging only, not connected)
      ===================================================================== -->
-<section class="zair-cta" aria-labelledby="zair-cta-title">
-	<div class="zair-container zair-container--wide">
-		<div class="zair-cta__card zair-on-dark" data-zair-reveal>
-			<h2 class="zair-type-section" id="zair-cta-title">Get started with smarter communications today.</h2>
-			<div class="zair-cta__actions">
-				<a class="zair-btn zair-btn--gradient" href="{REQUEST_DEMO}">Request Demo</a>
-				<a class="zair-btn zair-btn--outline-dark" href="{REQUEST_QUOTE}">Request Quote</a>
+<section class="zair-quote zair-on-dark" id="zair-test-drive" aria-labelledby="zair-quote-title">
+	<div class="zair-container">
+		<div class="zair-quote__inner">
+			<div class="zair-quote__head" data-zair-reveal>
+				<h2 class="zair-type-section" id="zair-quote-title">Test Drive Zultys AI Receptionist</h2>
+				<p class="zair-quote__lead">Experience industry-specific AI receptionist workflows tailored to real business scenarios.</p>
+				<p class="zair-quote__note">Fields marked with <span class="zair-field__req" aria-hidden="true">*</span><span class="zair-visually-hidden">an asterisk</span> are required.</p>
 			</div>
+
+			{form}
+
 		</div>
 	</div>
 </section>
