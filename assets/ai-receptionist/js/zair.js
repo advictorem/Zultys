@@ -186,14 +186,20 @@
 	})();
 
 	/* ------------------------------------------------------------------
-	 * Test drive: staging form. Validates like the live form but does not
-	 * submit anywhere. WordPress replaces this markup with Gravity Forms,
-	 * at which point this block simply finds nothing to bind to.
+	 * Test drive form: three steps with a progress bar. Staging only: it
+	 * validates like the live form but does not submit anywhere. Without
+	 * this script the steps simply show as one long form.
 	 * ------------------------------------------------------------------ */
-	(function quoteForm() {
+	(function testDriveForm() {
 		var form = $('[data-zair-testdrive-form]');
 		if (!form) return;
 		var status = $('[data-zair-form-status]', form);
+		var steps = $$('[data-zair-step]', form);
+		var progress = $('[data-zair-progress]', form);
+		var progressText = $('[data-zair-progress-text]', form);
+		var progressSteps = $$('[data-zair-progress-step]', form);
+		var submitZone = $('[data-zair-submit-zone]', form);
+		var current = 0;
 
 		function message(field) {
 			var label = form.querySelector('label[for="' + field.id + '"]');
@@ -203,8 +209,12 @@
 			if (field.validity.typeMismatch && field.type === 'email') return 'Enter a valid email address, like name@company.com.';
 			if (field.type === 'tel' && field.value.replace(/\D/g, '').length < 10) return 'Enter a phone number with at least 10 digits.';
 			if (field.type === 'number' && field.value && !field.validity.valid) return field.max ? name + ' must be between ' + field.min + ' and ' + field.max + '.' : name + ' must be ' + field.min + ' or more.';
-			if (field.type === 'date' && field.value && field.value < new Date().toISOString().slice(0, 10)) return 'Choose a date that is today or later.';
+			if (field.type === 'date' && field.value && field.value < today()) return 'Choose a date that is today or later.';
 			return '';
+		}
+		function today() {
+			var d = new Date();
+			return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
 		}
 		function check(field) {
 			var msg = message(field);
@@ -213,22 +223,97 @@
 			if (err) err.textContent = msg;
 			return !msg;
 		}
-		var fields = $$('input:not([type=radio]), select, textarea', form);
-		fields.forEach(function (field) {
+		function fieldsIn(ctx) { return $$('input:not([type=radio]), select, textarea', ctx); }
+		/* Checks steps 0..upTo; on a problem, opens that step and focuses the field. */
+		function validate(upTo) {
+			for (var i = 0; i <= upTo; i++) {
+				var firstBad = null;
+				fieldsIn(steps[i]).forEach(function (field) { if (!check(field) && !firstBad) firstBad = field; });
+				if (firstBad) {
+					if (i !== current) show(i, true);
+					status.textContent = 'Please fix the highlighted fields.';
+					firstBad.focus();
+					return false;
+				}
+			}
+			status.textContent = '';
+			return true;
+		}
+		function show(index, quiet) {
+			current = index;
+			steps.forEach(function (step, i) { step.hidden = i !== index; });
+			progressSteps.forEach(function (li, i) {
+				li.classList.toggle('is-done', i < index);
+				li.classList.toggle('is-current', i === index);
+				if (i === index) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+			});
+			progress.style.setProperty('--zair-progress', ((index + 1) / steps.length * 100) + '%');
+			progressText.textContent = 'Step ' + (index + 1) + ' of ' + steps.length;
+			/* The form can only be sent from step 2 onwards, so that is where the spam check sits. */
+			if (submitZone) submitZone.hidden = index === 0;
+			if (quiet) return;
+			status.textContent = '';
+			var title = $('.zair-step__title', steps[index]);
+			var top = form.getBoundingClientRect().top;
+			if (top < 0 || top > window.innerHeight * .6) window.scrollTo(0, window.pageYOffset + top - 110);
+			if (title) title.focus({ preventScroll: true });
+		}
+
+		fieldsIn(form).forEach(function (field) {
 			field.addEventListener('blur', function () { if (field.value || field.getAttribute('aria-invalid') === 'true') check(field); });
-			field.addEventListener('input', function () { if (field.getAttribute('aria-invalid') === 'true') check(field); });
+			field.addEventListener('input', function () {
+				if (field.getAttribute('aria-invalid') !== 'true') return;
+				check(field);
+				if (!$('[aria-invalid="true"]', form)) status.textContent = '';
+			});
 		});
+		$$('[data-zair-step-next]', form).forEach(function (btn) {
+			btn.addEventListener('click', function () { if (validate(current)) show(current + 1); });
+		});
+		$$('[data-zair-step-back]', form).forEach(function (btn) {
+			btn.addEventListener('click', function () { show(current - 1); });
+		});
+		/* Enter in a field moves on instead of submitting early. */
+		form.addEventListener('keydown', function (e) {
+			if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || current === steps.length - 1) return;
+			e.preventDefault();
+			if (validate(current)) show(current + 1);
+		});
+		/* "Submit" and "Skip and submit" both land here; the mandatory fields all live in steps 1 and 2. */
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
-			var firstBad = null;
-			fields.forEach(function (field) { if (!check(field) && !firstBad) firstBad = field; });
-			if (firstBad) {
-				status.textContent = 'Please fix the highlighted fields.';
-				firstBad.focus();
-				return;
-			}
+			if (!validate(steps.length - 1)) return;
 			status.textContent = 'Looks good, but nothing was sent: this staging preview is not connected to the Zultys form system yet.';
 		});
+
+		/* Optional questions open on request. */
+		$$('[data-zair-more]', form).forEach(function (wrap) {
+			var btn = $('.zair-more__btn', wrap), panel = $('.zair-more__panel', wrap);
+			btn.hidden = false; panel.hidden = true;
+			btn.addEventListener('click', function () {
+				var open = btn.getAttribute('aria-expanded') !== 'true';
+				btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+				panel.hidden = !open;
+				if (open) { var f = $('input, textarea', panel); if (f) f.focus(); }
+			});
+		});
+
+		/* Preselect the visitor's time zone when it is one of the four offered. */
+		try {
+			var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+			var guess = /Los_Angeles|Vancouver|Tijuana/.test(zone) ? 'Pacific' :
+				/Denver|Phoenix|Boise|Edmonton/.test(zone) ? 'Mountain' :
+				/Chicago|Winnipeg|Menominee|Indiana\/Knox|Indiana\/Tell_City|North_Dakota/.test(zone) ? 'Central' :
+				/New_York|Detroit|Toronto|Indiana|Kentucky/.test(zone) ? 'East Coast' : '';
+			var tz = document.getElementById('zair-demo-tz');
+			if (guess && tz) tz.value = guess;
+		} catch (err) { /* keep the default */ }
+		var date = document.getElementById('zair-demo-date');
+		if (date) date.min = today();
+
+		form.classList.add('is-stepped');
+		progress.hidden = false;
+		show(0, true);
 	})();
 
 	(function shell() {

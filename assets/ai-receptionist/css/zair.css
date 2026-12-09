@@ -1406,3 +1406,77 @@
 @media (max-width: 767px) {
 	.zair .zair-field--group, .zair .zair-field--choice { grid-column: 1 / -1; }
 }
+
+/* ==========================================================================
+   Test drive form in three steps
+   ========================================================================== */
+.zair .zair-step { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.zair .zair-step + .zair-step { padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .26); }
+.zair .zair-form.is-stepped .zair-step + .zair-step { padding-top: 0; border-top: 0; }
+.zair .zair-step__title { grid-column: 1 / -1; margin: 0; font-size: 24px; font-weight: 700; line-height: 28px; letter-spacing: -.02em; outline: none; }
+.zair .zair-step__title em { margin-left: 8px; color: #c9dbf0; font-size: 15px; font-style: normal; font-weight: 600; letter-spacing: 0; }
+.zair .zair-form .zair-field--full { grid-column: 1 / -1; }
+
+.zair .zair-progress { --zair-progress: 33.333%; }
+.zair .zair-progress__count { margin: 0 0 10px; color: #c9dbf0; font-size: 13px; font-weight: 700; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
+.zair .zair-progress__steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 14px 0 0; list-style: none; }
+.zair .zair-progress__steps::before, .zair .zair-progress__steps::after { position: absolute; top: 0; left: 0; height: 6px; border-radius: 999px; content: ""; }
+.zair .zair-progress__steps::before { width: 100%; background: rgba(255, 255, 255, .18); }
+.zair .zair-progress__steps::after { width: var(--zair-progress); background: var(--zair-gradient-action); transition: width 360ms var(--zair-ease); }
+.zair .zair-progress__steps li { color: rgba(255, 255, 255, .6); font-size: 14px; font-weight: 600; line-height: 18px; letter-spacing: 0; }
+.zair .zair-progress__steps li + li { text-align: center; }
+.zair .zair-progress__steps li:last-child { text-align: right; }
+.zair .zair-progress__steps li.is-current { color: #fff; font-weight: 700; }
+.zair .zair-progress__steps li.is-done { color: var(--z26-color-green); }
+.zair .zair-progress__steps em { font-style: normal; font-weight: 400; }
+
+.zair .zair-step__nav { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 6px; }
+.zair .zair-step__nav .zair-btn { min-width: 132px; margin-left: auto; }
+.zair .zair-btn--arrow { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.zair .zair-btn--arrow svg { width: 17px; height: 17px; transition: translate 200ms var(--zair-ease); }
+.zair .zair-btn--arrow:hover svg { translate: 3px 0; }
+.zair .zair-step__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }
+.zair .zair-step__back:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.zair .zair-step__back svg { width: 17px; height: 17px; }
+.zair .zair-step__skip { min-height: 44px; margin-left: auto; padding: 0 4px; border: 0; background: none; color: #fff; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.zair .zair-step__skip:hover { color: var(--z26-color-green); }
+.zair .zair-step__skip + .zair-btn { margin-left: 0; }
+
+/* Optional questions that open on request */
+.zair .zair-more__btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 10px 16px; border: 1px dashed rgba(255, 255, 255, .5); border-radius: 10px; background: rgba(255, 255, 255, .04); color: #fff; font: inherit; font-size: 15px; font-weight: 600; line-height: 20px; letter-spacing: 0; text-align: left; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }
+.zair .zair-more__btn:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.zair .zair-more__btn[aria-expanded="true"] { border-style: solid; }
+.zair .zair-more__icon { position: relative; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--zair-gradient-action); }
+.zair .zair-more__icon::before, .zair .zair-more__icon::after { position: absolute; top: 50%; left: 50%; width: 10px; height: 2px; margin: -1px 0 0 -5px; border-radius: 2px; background: var(--z26-color-navy); content: ""; transition: rotate 200ms var(--zair-ease); }
+.zair .zair-more__icon::after { rotate: 90deg; }
+.zair .zair-more__btn[aria-expanded="true"] .zair-more__icon::after { rotate: 0deg; }
+.zair .zair-more__panel { margin-top: 12px; }
+.zair .zair-more__panel .zair-field { grid-column: auto; }
+.zair .zair-form > .zair-form__status { margin: 0; }
+@media (max-width: 767px) {
+	.zair .zair-step { grid-template-columns: 1fr; gap: 16px; }
+	.zair .zair-progress__steps li { font-size: 12.5px; line-height: 16px; }
+	.zair .zair-step__nav .zair-btn { min-width: 0; }
+	.zair .zair-step__back span { display: none; }
+	.zair .zair-step__back { width: 44px; padding: 0; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.zair .zair-progress__steps::after, .zair .zair-btn--arrow svg, .zair .zair-more__icon::after { transition: none; }
+}
+
+.zair .zair-step[hidden] { display: none; }
+/* Step 2: date, time and time zone on one row */
+.zair .zair-step--time { grid-template-columns: minmax(150px, .95fr) minmax(0, 1.6fr) minmax(92px, .55fr); }
+.zair .zair-step--time .zair-field__time { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(74px, 1fr); gap: 6px; }
+.zair .zair-step--time .zair-field :is(input, select) { padding-inline: 12px; }
+.zair .zair-step--time .zair-field select { padding-right: 30px; background-position: right 11px center; }
+@media (max-width: 767px) {
+	.zair .zair-step--time { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+	.zair .zair-step--time .zair-field--group { grid-column: 1 / -1; grid-row: 3; }
+}
+.zair .zair-form [hidden] { display: none !important; }
+@media (max-width: 767px) {
+	.zair .zair-step__nav { gap: 10px; }
+	.zair .zair-step__nav .zair-btn { padding-inline: 16px; }
+	.zair .zair-step__skip { font-size: 14px; }
+}
