@@ -1506,3 +1506,12 @@
 .zair .zair-progress__bar i::after { position: absolute; inset: 0; border-radius: 999px; background: var(--zair-gradient-action); content: ""; transform: scaleX(0); transform-origin: left; transition: transform 360ms var(--zair-ease); }
 .zair .zair-progress__bar i.is-on::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .zair .zair-progress__bar i::after { transition: none; } }
+
+/* Results: the oversized logo mark is cropped by its own artwork on one side.
+   Mirror it and pin it to the section's right edge so that crop sits on the
+   edge of the section instead of showing as a cut behind the cards. */
+.zair .zair-results::after { right: 0; bottom: 0; width: min(620px, 52%); background-position: left bottom; transform: scaleX(-1); }
+
+/* Test drive form: centre the Partner / End-User and partner Yes / No questions */
+.zair .zair-form .zair-field--choice { justify-content: center; text-align: center; }
+.zair .zair-form .zair-field--choice legend { text-align: center; }
