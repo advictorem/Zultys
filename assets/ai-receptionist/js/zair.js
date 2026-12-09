@@ -243,7 +243,7 @@
 			current = index;
 			steps.forEach(function (step, i) { step.hidden = i !== index; });
 			if (backBtn) backBtn.hidden = index === 0;
-			progress.style.setProperty('--zair-progress', ((index + 1) / steps.length * 100) + '%');
+			$$('[data-zair-progress-seg]', progress).forEach(function (seg, i) { seg.classList.toggle('is-on', i <= index); });
 			progressText.textContent = 'Step ' + (index + 1) + ' of ' + steps.length;
 			/* The form can only be sent from step 2 onwards, so that is where the spam check sits. */
 			if (submitZone) submitZone.hidden = index === 0;

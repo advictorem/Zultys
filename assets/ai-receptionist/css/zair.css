@@ -1498,3 +1498,11 @@
 .zair .zair-proof-card__title .zair-icon { flex: none; }
 .zair .zair-proof-card__copy { margin-top: 14px; padding-bottom: 0; border-bottom: 0; color: #3d4560; font-size: 16px; line-height: 23px; letter-spacing: 0; }
 @media (max-width: 767px) { .zair .zair-proof-card { padding: 28px 22px 26px; } }
+
+/* Progress as three separate bars */
+.zair .zair-progress__bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: 6px; background: none; }
+.zair .zair-progress__bar::after { content: none; }
+.zair .zair-progress__bar i { position: relative; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .18); }
+.zair .zair-progress__bar i::after { position: absolute; inset: 0; border-radius: 999px; background: var(--zair-gradient-action); content: ""; transform: scaleX(0); transform-origin: left; transition: transform 360ms var(--zair-ease); }
+.zair .zair-progress__bar i.is-on::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .zair .zair-progress__bar i::after { transition: none; } }
