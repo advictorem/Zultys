@@ -469,10 +469,11 @@ def build():
 			<div class="zair-quote__head" data-zair-reveal>
 				<h2 class="zair-type-section" id="zair-quote-title">Test Drive Zultys AI Receptionist</h2>
 				<p class="zair-quote__lead">Experience industry-specific AI receptionist workflows tailored to real business scenarios.</p>
-				<p class="zair-quote__note">Fields marked with <span class="zair-field__req" aria-hidden="true">*</span><span class="zair-visually-hidden">an asterisk</span> are required.</p>
 			</div>
 
 			{form}
+
+			<p class="zair-quote__note zair-quote__note--below">Fields marked with <span class="zair-field__req" aria-hidden="true">*</span><span class="zair-visually-hidden">an asterisk</span> are required.</p>
 
 		</div>
 	</div>

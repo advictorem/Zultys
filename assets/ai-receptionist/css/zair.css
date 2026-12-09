@@ -1533,3 +1533,4 @@
 @media (max-width: 767px) { .zair .zair-hero__points { font-size: 17px; line-height: 23px; } }
 /* Phones: keep the coverage heading clear of the phone that hangs below the hero */
 @media (max-width: 767px) { .zair .zair-coverage { padding-top: calc(84px + 44px); } }
+.zair .zair-quote__note--below { margin-top: 18px; text-align: center; }
