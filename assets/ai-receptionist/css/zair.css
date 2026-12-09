@@ -1518,3 +1518,6 @@
 /* Question and its options on one line (wraps on narrow screens) */
 .zair .zair-form .zair-field--choice { gap: 6px 24px; }
 .zair .zair-form .zair-field--choice legend { width: auto; margin: 0; font-size: 16px; line-height: 22px; }
+/* Test drive subline on one line where there is room */
+.zair .zair-quote__lead { max-width: none; }
+@media (min-width: 900px) { .zair .zair-quote__lead { white-space: nowrap; } }
