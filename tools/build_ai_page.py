@@ -73,9 +73,9 @@ COVERAGE = [
 ORGS = [
     "Receive predictable, repetitive inbound calls (e.g., hours, directions, FAQs)",
     "Operate outside standard 9–5 business hours or need after-hours coverage",
-    "Manage multiple locations and want a unified receptionist experience that scales",
-    "Are leaner, cost-conscious operations and want to free up staff to focus on higher-value work",
-    "Require different levels of users managing the system",
+    "Manage multiple locations, with a unified receptionist experience that scales",
+    "Be lean, cost-conscious, and free up staff to focus on higher-value work",
+    "Implement different levels of users to manage the system",
 ]
 CALLS = [
     ("phone-approved-sources", "sources", "AI Receptionist answers questions based on approved information sources, ensuring consistent responses for your front-line customer service.",
@@ -244,7 +244,11 @@ def build():
 		<div class="zair-hero__copy">
 			<h1 class="zair-type-hero">Your Zultys AI Receptionist</h1>
 			<p class="zair-type-card zair-hero__subtitle">Answer Questions and Route Calls with Enterprise-Safe AI</p>
-			<p class="zair-hero__body">Gain a 24/7 conversational front line that answers questions, guides callers, and routes them to the right person when needed. Powered by natural language and uniquely configured to your business, it uses only approved sources; from your website and FAQs to documents and other references; ensuring accurate, consistent responses that nurture customer relations.</p>
+			<ul class="zair-hero__points">
+				<li><strong>Be Available 24/7:</strong> Answers questions, guides callers, and route to the right person</li>
+				<li><strong>Tailored to You:</strong> Uses natural language, configured specifically for your business</li>
+				<li><strong>Accurate &amp; Consistent:</strong> Draws only from approved sources, to always be on message.</li>
+			</ul>
 			<div class="zair-hero__actions">
 				<a class="zair-btn zair-btn--gradient" href="{DEMO}">Get a Demo</a>
 				<a class="zair-btn zair-btn--outline-dark zair-btn--icon" href="{FLYER}" target="_blank" rel="noopener">Product Flyer<span class="zair-visually-hidden"> (PDF, opens in a new tab)</span><span class="zair-btn__icon zair-btn__icon--pdf" aria-hidden="true"></span></a>
@@ -350,7 +354,7 @@ def build():
 </section>
 
 <!-- =====================================================================
-     3: ESPECIALLY IMPACTFUL FOR ORGANIZATIONS THAT...
+     3: THE ONE RECEPTIONIST THAT EMPOWERS YOUR TEAM
      ===================================================================== -->
 <section class="zair-orgs" aria-labelledby="zair-orgs-title">
 	<div class="zair-container zair-orgs__inner">
@@ -362,7 +366,7 @@ def build():
 			</picture>
 		</figure>
 		<div data-zair-reveal style="--zair-reveal-delay:90ms">
-			<h2 class="zair-type-section" id="zair-orgs-title">Zultys AI Receptionist Is Especially Impactful for Organizations That:</h2>
+			<h2 class="zair-type-section" id="zair-orgs-title">The One Receptionist That Empowers Your Team</h2>
 			<ul class="zair-checklist">
 {orgs}
 			</ul>

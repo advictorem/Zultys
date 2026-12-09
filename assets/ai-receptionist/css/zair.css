@@ -1523,3 +1523,11 @@
 @media (min-width: 900px) { .zair .zair-quote__lead { white-space: nowrap; } }
 /* Legend kept for screen readers only on the Partner / End-User choice */
 .zair .zair-form .zair-field--choice legend.zair-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Hero: three benefit bullets in place of the body paragraph */
+.zair .zair-hero__points { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; color: #e8f0fb; font-size: 18px; line-height: 24px; }
+.zair .zair-hero__points li { position: relative; padding-left: 30px; }
+.zair .zair-hero__points li::before { position: absolute; top: 3px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--zair-gradient-action); content: ""; }
+.zair .zair-hero__points li::after { position: absolute; top: 8px; left: 5px; width: 8px; height: 4.5px; border: solid var(--z26-color-navy); border-width: 0 0 2px 2px; rotate: -45deg; content: ""; }
+.zair .zair-hero__points strong { color: #fff; font-weight: 700; }
+@media (max-width: 767px) { .zair .zair-hero__points { font-size: 17px; line-height: 23px; } }
