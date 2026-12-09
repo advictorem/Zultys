@@ -464,16 +464,15 @@
 			<form class="zair-form zair-form--steps" data-zair-testdrive-form novalidate data-zair-reveal>
 				<!-- Progress: filled in by zair.js. Without scripts the three steps show as one long form. -->
 				<div class="zair-field--full zair-progress" data-zair-progress hidden>
-					<p class="zair-progress__count" aria-live="polite"><span data-zair-progress-text>Step 1 of 3</span></p>
-					<ol class="zair-progress__steps">
-						<li data-zair-progress-step><span>About you</span></li>
-						<li data-zair-progress-step><span>Demo time</span></li>
-						<li data-zair-progress-step><span>Details <em>(optional)</em></span></li>
-					</ol>
+					<div class="zair-progress__head">
+						<button class="zair-step__back" type="button" data-zair-step-back hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button>
+						<p class="zair-progress__count" aria-live="polite"><span data-zair-progress-text>Step 1 of 3</span></p>
+					</div>
+					<div class="zair-progress__bar" aria-hidden="true"></div>
 				</div>
 
 				<section class="zair-step" data-zair-step aria-labelledby="zair-step-1-title">
-					<h3 class="zair-step__title" id="zair-step-1-title" tabindex="-1">About you</h3>
+					<h3 class="zair-step__title" id="zair-step-1-title" tabindex="-1">About You</h3>
 				<fieldset class="zair-field zair-field--full zair-field--choice">
 					<legend>Are you a Zultys Partner or Prospective End-User?</legend>
 					<label class="zair-choice"><input type="radio" name="zair_role" value="Partner"><span>Partner</span></label>
@@ -507,7 +506,7 @@
 				</section>
 
 				<section class="zair-step zair-step--time" data-zair-step aria-labelledby="zair-step-2-title">
-					<h3 class="zair-step__title" id="zair-step-2-title" tabindex="-1">Pick a time for your demo</h3>
+					<h3 class="zair-step__title" id="zair-step-2-title" tabindex="-1">Schedule Demo</h3>
 				<div class="zair-field">
 					<label for="zair-demo-date">Requested Demo Date<span class="zair-field__req" aria-hidden="true">*</span></label>
 					<input id="zair-demo-date" name="zair_demo_date" type="date" required aria-describedby="zair-demo-date-error">
@@ -529,77 +528,24 @@
 					<select id="zair-demo-tz" name="zair_demo_tz" aria-label="Time zone of the demo"><option value="Pacific">PST</option><option value="Mountain">MST</option><option value="Central">CST</option><option value="East Coast">EST</option></select>
 				</div>
 				<div class="zair-field zair-field--full zair-step__nav">
-					<button class="zair-step__back" type="button" data-zair-step-back aria-label="Back to the previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button>
 					<button class="zair-step__skip" type="submit" data-zair-step-skip>Skip and submit</button>
-					<button class="zair-btn zair-btn--gradient zair-btn--arrow" type="button" data-zair-step-next>Add details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+					<button class="zair-btn zair-btn--gradient zair-btn--arrow" type="button" data-zair-step-next>Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 				</div>
 				</section>
 
 				<section class="zair-step" data-zair-step aria-labelledby="zair-step-3-title">
-					<h3 class="zair-step__title" id="zair-step-3-title" tabindex="-1">Anything else? <em>All optional</em></h3>
-				<div class="zair-field">
-					<label for="zair-website">Company Website</label>
-					<input id="zair-website" name="zair_website" type="text" aria-describedby="zair-website-error" autocomplete="url" inputmode="url">
-					<p class="zair-field__error" id="zair-website-error"></p>
-				</div>
-				<div class="zair-field">
-					<label for="zair-employees">Number of Employees</label>
-					<select id="zair-employees" name="zair_employees"><option value="">Select a range</option><option>1 – 20</option><option>20 – 100</option><option>101 – 500</option><option>501 – 1000</option><option>More than 1000</option></select>
-				</div>
-				<div class="zair-field">
-					<label for="zair-locations">Number of Locations / Sites</label>
-					<input id="zair-locations" name="zair_locations" type="number" aria-describedby="zair-locations-error" min="1" step="1" inputmode="numeric" data-name="Number of locations">
-					<p class="zair-field__error" id="zair-locations-error"></p>
-				</div>
-				<div class="zair-field">
-					<label for="zair-city">City</label>
-					<input id="zair-city" name="zair_city" type="text" aria-describedby="zair-city-error" autocomplete="address-level2">
-					<p class="zair-field__error" id="zair-city-error"></p>
-				</div>
-				<div class="zair-field">
-					<label for="zair-state">State or Province</label>
-					<select id="zair-state" name="zair_state" autocomplete="address-level1"><option value="">Select a state or province</option><option>Alabama</option><option>Alaska</option><option>Alberta</option><option>Arizona</option><option>Arkansas</option><option>British Columbia</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Manitoba</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Brunswick</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>Newfoundland and Labrador</option><option>North Carolina</option><option>North Dakota</option><option>Nova Scotia</option><option>Ohio</option><option>Oklahoma</option><option>Ontario</option><option>Oregon</option><option>Pennsylvania</option><option>Prince Edward Island</option><option>Quebec</option><option>Rhode Island</option><option>Saskatchewan</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Other</option></select>
-				</div>
-				<div class="zair-field zair-field--full zair-more" data-zair-more>
-					<button class="zair-more__btn" type="button" aria-expanded="false" aria-controls="zair-driver-wrap" hidden><span class="zair-more__icon" aria-hidden="true"></span><span>Want to tell us what is driving the purchase of Zultys AI Receptionist?</span></button>
-					<div class="zair-more__panel" id="zair-driver-wrap">
-	<div class="zair-field zair-field--full">
-						<label for="zair-driver">What is driving the purchase of Zultys AI Receptionist?</label>
-						<textarea id="zair-driver" name="zair_driver" rows="4"></textarea>
-					</div>
-					</div>
-				</div>
-				<div class="zair-field zair-field--full zair-more" data-zair-more>
-					<button class="zair-more__btn" type="button" aria-expanded="false" aria-controls="zair-attendees-wrap" hidden><span class="zair-more__icon" aria-hidden="true"></span><span>Want to list who will be attending the demo and their position?</span></button>
-					<div class="zair-more__panel" id="zair-attendees-wrap">
-	<div class="zair-field zair-field--full">
-						<label for="zair-attendees">List who will be attending the demo and their position.</label>
-						<textarea id="zair-attendees" name="zair_attendees" rows="4"></textarea>
-					</div>
-					</div>
-				</div>
-				<div class="zair-field zair-field--full zair-more" data-zair-more>
-					<button class="zair-more__btn" type="button" aria-expanded="false" aria-controls="zair-partner-wrap" hidden><span class="zair-more__icon" aria-hidden="true"></span><span>Do you have a Zultys Partner?</span></button>
-					<div class="zair-more__panel" id="zair-partner-wrap">
-	<div class="zair-field zair-field--full">
-						<label for="zair-partner">Do you have a Zultys Partner?</label>
-						<input id="zair-partner" name="zair_partner" type="text" aria-describedby="zair-partner-error">
-						<p class="zair-field__hint">If you have a Zultys Partner, please enter their name.</p>
-						<p class="zair-field__error" id="zair-partner-error"></p>
-					</div>
-					</div>
-				</div>
-				<div class="zair-field zair-field--full zair-more" data-zair-more>
-					<button class="zair-more__btn" type="button" aria-expanded="false" aria-controls="zair-notes-wrap" hidden><span class="zair-more__icon" aria-hidden="true"></span><span>Want to add any notes regarding your specific needs and preferences?</span></button>
-					<div class="zair-more__panel" id="zair-notes-wrap">
-	<div class="zair-field zair-field--full">
-						<label for="zair-notes">Please add any notes regarding your specific needs and preferences:</label>
-						<textarea id="zair-notes" name="zair_notes" rows="4"></textarea>
-					</div>
-					</div>
+					<h3 class="zair-step__title" id="zair-step-3-title" tabindex="-1">Anything Else?</h3>
+				<fieldset class="zair-field zair-field--full zair-field--choice">
+					<legend>Do you have a Zultys Partner?</legend>
+					<label class="zair-choice"><input type="radio" name="zair_has_partner" value="Yes" data-zair-partner-toggle><span>Yes</span></label>
+					<label class="zair-choice"><input type="radio" name="zair_has_partner" value="No" data-zair-partner-toggle><span>No</span></label>
+				</fieldset>
+				<div class="zair-field zair-field--full" data-zair-partner-name>
+					<label for="zair-partner">Zultys Partner name</label>
+					<input id="zair-partner" name="zair_partner" type="text" autocomplete="off">
+					<p class="zair-field__hint">If you have a Zultys Partner, please enter their name.</p>
 				</div>
 				<div class="zair-field zair-field--full zair-step__nav">
-					<button class="zair-step__back" type="button" data-zair-step-back aria-label="Back to the previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button>
 					<button class="zair-btn zair-btn--gradient" type="submit">Submit</button>
 				</div>
 				</section>

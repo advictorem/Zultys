@@ -197,7 +197,7 @@
 		var steps = $$('[data-zair-step]', form);
 		var progress = $('[data-zair-progress]', form);
 		var progressText = $('[data-zair-progress-text]', form);
-		var progressSteps = $$('[data-zair-progress-step]', form);
+		var backBtn = $('[data-zair-step-back]', form);
 		var submitZone = $('[data-zair-submit-zone]', form);
 		var current = 0;
 
@@ -242,11 +242,7 @@
 		function show(index, quiet) {
 			current = index;
 			steps.forEach(function (step, i) { step.hidden = i !== index; });
-			progressSteps.forEach(function (li, i) {
-				li.classList.toggle('is-done', i < index);
-				li.classList.toggle('is-current', i === index);
-				if (i === index) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-			});
+			if (backBtn) backBtn.hidden = index === 0;
 			progress.style.setProperty('--zair-progress', ((index + 1) / steps.length * 100) + '%');
 			progressText.textContent = 'Step ' + (index + 1) + ' of ' + steps.length;
 			/* The form can only be sent from step 2 onwards, so that is where the spam check sits. */
@@ -286,17 +282,18 @@
 			status.textContent = 'Looks good, but nothing was sent: this staging preview is not connected to the Zultys form system yet.';
 		});
 
-		/* Optional questions open on request. */
-		$$('[data-zair-more]', form).forEach(function (wrap) {
-			var btn = $('.zair-more__btn', wrap), panel = $('.zair-more__panel', wrap);
-			btn.hidden = false; panel.hidden = true;
-			btn.addEventListener('click', function () {
-				var open = btn.getAttribute('aria-expanded') !== 'true';
-				btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-				panel.hidden = !open;
-				if (open) { var f = $('input, textarea', panel); if (f) f.focus(); }
-			});
-		});
+		/* Partner name only shows after answering "Yes". */
+		var partnerName = $('[data-zair-partner-name]', form);
+		var partnerToggles = $$('[data-zair-partner-toggle]', form);
+		function syncPartner(focus) {
+			var yes = partnerToggles.some(function (r) { return r.checked && r.value === 'Yes'; });
+			partnerName.hidden = !yes;
+			if (yes && focus) $('input', partnerName).focus();
+		}
+		if (partnerName) {
+			partnerToggles.forEach(function (r) { r.addEventListener('change', function () { syncPartner(true); }); });
+			syncPartner(false);
+		}
 
 		/* Preselect the visitor's time zone when it is one of the four offered. */
 		try {

@@ -1480,3 +1480,14 @@
 	.zair .zair-step__nav .zair-btn { padding-inline: 16px; }
 	.zair .zair-step__skip { font-size: 14px; }
 }
+
+/* Step header: back link top left, step count centred, bar underneath */
+.zair .zair-progress__head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; }
+.zair .zair-progress__count { margin: 0; text-align: center; }
+.zair .zair-progress__bar { position: relative; height: 6px; margin-top: 6px; border-radius: 999px; background: rgba(255, 255, 255, .18); }
+.zair .zair-progress__bar::after { position: absolute; inset: 0 auto 0 0; width: var(--zair-progress); border-radius: 999px; background: var(--zair-gradient-action); content: ""; transition: width 360ms var(--zair-ease); }
+.zair .zair-step__title { text-align: center; font-size: 28px; line-height: 32px; }
+.zair .zair-form .zair-step__back { position: absolute; top: 0; left: 0; display: inline-flex; width: auto; padding: 0; border: 0; border-radius: 0; background: none; text-decoration: none; }
+.zair .zair-form .zair-step__back span { display: inline; }
+.zair .zair-form .zair-step__back:hover { border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .zair .zair-progress__bar::after { transition: none; } }
