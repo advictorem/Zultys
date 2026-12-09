@@ -1531,3 +1531,5 @@
 .zair .zair-hero__points li::after { position: absolute; top: 8px; left: 5px; width: 8px; height: 4.5px; border: solid var(--z26-color-navy); border-width: 0 0 2px 2px; rotate: -45deg; content: ""; }
 .zair .zair-hero__points strong { color: #fff; font-weight: 700; }
 @media (max-width: 767px) { .zair .zair-hero__points { font-size: 17px; line-height: 23px; } }
+/* Phones: keep the coverage heading clear of the phone that hangs below the hero */
+@media (max-width: 767px) { .zair .zair-coverage { padding-top: calc(84px + 44px); } }
