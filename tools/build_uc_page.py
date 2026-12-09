@@ -225,8 +225,9 @@ def build():
 				<a class="z23w-btn z23w-btn--outline-dark z23w-btn--icon" href="{BROCHURE}" target="_blank" rel="noopener">Review UC Brochure<span class="z23w-visually-hidden"> (PDF, opens in a new tab)</span><span class="z23w-btn__icon z23w-btn__icon--pdf" aria-hidden="true"></span></a>
 			</div>
 		</div>
-		<div class="zuc-hero__media" role="img" aria-label="ZAC on a laptop, showing a conference with its recording and transcript, beside Mobile ZAC on a phone showing scheduled conferences">
-			<img class="zuc-hero__laptop" src="{A}/img/hero-laptop-1600.webp" srcset="{A}/img/hero-laptop-900.webp 900w, {A}/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 767px) 110vw, 760px" width="1600" height="939" alt="" fetchpriority="high" decoding="async">
+		<div class="zuc-hero__media" role="img" aria-label="ZAC on a blue laptop, showing a conference with its recording and transcript, beside Mobile ZAC on a phone showing scheduled conferences">
+			<span class="zuc-hero__shadow" aria-hidden="true"></span>
+			<img class="zuc-hero__laptop" src="{A}/img/hero-laptop-1600.webp" srcset="{A}/img/hero-laptop-900.webp 900w, {A}/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 767px) 110vw, 760px" width="1600" height="938" alt="" fetchpriority="high" decoding="async">
 			<img class="zuc-hero__phone" src="{A}/img/hero-phone-379.webp" srcset="{A}/img/hero-phone-300.webp 300w, {A}/img/hero-phone-379.webp 379w" sizes="(max-width: 767px) 30vw, 190px" width="379" height="770" alt="" decoding="async">
 		</div>
 	</div>

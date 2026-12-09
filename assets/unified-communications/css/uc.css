@@ -464,3 +464,24 @@
 	border-radius: 14px;
 	filter: drop-shadow(0 24px 40px rgba(0, 6, 64, .3));
 }
+
+/* Hero laptop (Dec 2026): blue body with a long, soft, angled shadow that falls
+   beneath the laptop only. The phone sits above both. */
+.zuc .zuc-hero__laptop { position: relative; z-index: 1; filter: none; }
+.zuc .zuc-hero__phone { z-index: 2; }
+.zuc .zuc-hero__shadow {
+	position: absolute;
+	top: 92%; left: 2%;
+	z-index: 0;
+	width: 90%; height: 58%;
+	background: linear-gradient(180deg, rgba(0, 10, 54, .78) 0%, rgba(0, 10, 54, .42) 26%, rgba(0, 10, 54, .16) 60%, rgba(0, 10, 54, 0) 100%);
+	transform: skewX(-28deg);
+	transform-origin: top center;
+	filter: blur(13px);
+	-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+	mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+	animation: zuc-fade 1100ms var(--zuc-ease-out) 420ms both;
+	pointer-events: none;
+}
+@media (max-width: 767px) { .zuc .zuc-hero__shadow { height: 34%; filter: blur(10px); } }
+@media (prefers-reduced-motion: reduce) { .zuc .zuc-hero__shadow { animation: none !important; } }
