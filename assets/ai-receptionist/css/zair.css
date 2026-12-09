@@ -1332,7 +1332,8 @@
 .zair .zair-field { display: flex; flex-direction: column; min-width: 0; }
 .zair .zair-field--full { grid-column: 1 / -1; }
 .zair .zair-field label { margin-bottom: 7px; font-size: 14px; font-weight: 700; line-height: 18px; letter-spacing: 0; }
-.zair .zair-field__req { margin-left: 3px; color: var(--z26-color-green); }
+/* Required marker: red on every form */
+.zair .zair-field__req { margin-left: 3px; color: #ff6b6b; }
 .zair .zair-field :is(input, select, textarea) {
 	width: 100%;
 	min-height: 46px;
@@ -1389,4 +1390,19 @@
 	.zair .zair-form { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; padding: 22px 18px; }
 	.zair .zair-quote__head { text-align: left; }
 	.zair .zair-quote__lead { margin-inline: 0; }
+}
+
+/* Longer test drive form: grouped fields, section heading, hints */
+.zair .zair-field--group { margin: 0; padding: 0; border: 0; }
+.zair .zair-field--group legend { margin-bottom: 7px; padding: 0; font-size: 14px; font-weight: 700; line-height: 18px; letter-spacing: 0; }
+.zair .zair-field__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.zair .zair-field__time { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 8px; }
+.zair .zair-field__colon { padding-top: 10px; font-size: 18px; font-weight: 700; }
+.zair .zair-field__sub, .zair .zair-field__hint { display: block; margin-top: 5px; color: #c9dbf0; font-size: 13px; line-height: 17px; letter-spacing: 0; }
+.zair .zair-field textarea { min-height: 110px; }
+.zair .zair-form__section { margin-top: 10px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .26); }
+.zair .zair-form__section h3 { margin: 0; font-size: 22px; font-weight: 700; line-height: 26px; letter-spacing: -.02em; }
+.zair .zair-field input[type="date"] { -webkit-appearance: none; appearance: none; }
+@media (max-width: 767px) {
+	.zair .zair-field--group, .zair .zair-field--choice { grid-column: 1 / -1; }
 }

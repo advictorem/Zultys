@@ -197,16 +197,18 @@
 
 		function message(field) {
 			var label = form.querySelector('label[for="' + field.id + '"]');
-			var name = label ? label.textContent.replace('*', '').trim() : 'This field';
+			var name = field.getAttribute('data-name') || (label ? label.textContent.replace('*', '').trim() : 'This field');
 			if (name.length > 24) name = 'This field';
 			if (field.validity.valueMissing) return name + ' is required.';
 			if (field.validity.typeMismatch && field.type === 'email') return 'Enter a valid email address, like name@company.com.';
 			if (field.type === 'tel' && field.value.replace(/\D/g, '').length < 10) return 'Enter a phone number with at least 10 digits.';
+			if (field.type === 'number' && field.value && !field.validity.valid) return field.max ? name + ' must be between ' + field.min + ' and ' + field.max + '.' : name + ' must be ' + field.min + ' or more.';
+			if (field.type === 'date' && field.value && field.value < new Date().toISOString().slice(0, 10)) return 'Choose a date that is today or later.';
 			return '';
 		}
 		function check(field) {
 			var msg = message(field);
-			var err = document.getElementById(field.id + '-error');
+			var err = document.getElementById(field.getAttribute('aria-describedby') || field.id + '-error');
 			field.setAttribute('aria-invalid', msg ? 'true' : 'false');
 			if (err) err.textContent = msg;
 			return !msg;
