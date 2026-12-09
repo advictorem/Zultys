@@ -1515,3 +1515,6 @@
 /* Test drive form: centre the Partner / End-User and partner Yes / No questions */
 .zair .zair-form .zair-field--choice { justify-content: center; text-align: center; }
 .zair .zair-form .zair-field--choice legend { text-align: center; }
+/* Question and its options on one line (wraps on narrow screens) */
+.zair .zair-form .zair-field--choice { gap: 6px 24px; }
+.zair .zair-form .zair-field--choice legend { width: auto; margin: 0; font-size: 16px; line-height: 22px; }
