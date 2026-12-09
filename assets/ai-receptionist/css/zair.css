@@ -1222,3 +1222,59 @@
 @media (forced-colors: active) {
 	.zair .zair-btn { border-color: ButtonText; }
 }
+
+/* ==========================================================================
+   Dec 2026 edits: back-end UI image, anonymous case studies
+   ========================================================================== */
+/* Coverage is now the first section after the hero: keep the clearance the
+   logo strip used to give the phone that overhangs the hero. */
+.zair .zair-coverage { padding-top: calc(88px + 56px); }
+.zair .zair-backend { margin: 0; }
+.zair .zair-backend img { display: block; width: 100%; height: auto; }
+
+.zair .zair-cases { padding: var(--zair-section-space) 0 0; }
+.zair .zair-cases__lead { max-width: 720px; margin: 14px auto 0; color: #3d4560; font-size: 18px; line-height: 26px; }
+.zair .zair-cases__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
+.zair .zair-case {
+	position: relative;
+	display: flex;
+	isolation: isolate;
+	min-height: 600px;
+	overflow: hidden;
+	border-radius: var(--zair-radius-card);
+	background: #00063f;
+	color: #fff;
+	box-shadow: 0 18px 44px rgba(0, 6, 64, .18);
+}
+.zair .zair-case picture { display: contents; }
+.zair .zair-case__img { position: absolute; inset: auto 0 0 0; z-index: -2; width: 100%; height: 330px; object-fit: cover; }
+.zair .zair-case::before {
+	position: absolute; inset: auto 0 0 0; z-index: -1;
+	height: 332px;
+	background: linear-gradient(180deg, #00063f 0%, rgba(0, 6, 64, .72) 26%, rgba(0, 6, 64, .18) 62%, rgba(0, 6, 64, 0) 100%);
+	content: "";
+}
+.zair .zair-case__body { padding: 40px 40px 270px; }
+.zair .zair-case__label { margin: 0; color: var(--z26-color-sky); font-size: 13px; font-weight: 700; line-height: 16px; letter-spacing: .1em; text-transform: uppercase; }
+.zair .zair-case__title { margin: 10px 0 0; font-size: 30px; font-weight: 800; line-height: 34px; letter-spacing: -.03em; }
+.zair .zair-case__body p:not(.zair-case__label) { margin: 16px 0 0; color: rgba(255, 255, 255, .9); font-size: 16px; line-height: 24px; letter-spacing: -.01em; }
+@media (max-width: 1100px) {
+	.zair .zair-coverage { padding-top: calc(80px + 48px); }
+}
+@media (max-width: 900px) {
+	.zair .zair-cases__grid { grid-template-columns: 1fr; }
+	.zair .zair-case { min-height: 0; }
+	.zair .zair-backend { max-width: 620px; margin-inline: auto; }
+}
+@media (max-width: 767px) {
+	.zair .zair-coverage { padding-top: 56px; }
+	.zair .zair-cases__lead { margin-inline: 0; }
+	.zair .zair-case__body { padding: 28px 24px 220px; }
+	.zair .zair-case__img { height: 260px; }
+	.zair .zair-case::before { height: 262px; }
+	.zair .zair-case__title { font-size: 25px; line-height: 29px; }
+}
+@media (min-width: 901px) {
+	.zair .zair-orgs__inner { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
+	.zair .zair-backend { margin-left: -36px; }
+}

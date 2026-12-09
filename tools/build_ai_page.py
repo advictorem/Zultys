@@ -24,11 +24,11 @@ REQUEST_QUOTE = "https://www.zultys.com/get-a-quote/"
 # recordings before launch.
 VOICE_DEMOS = [
     {"key": "healthcare", "title": "Healthcare", "src": "",
-     "text": "Hear it greet patients, answer questions about hours and locations, and get callers to the right office."},
+     "text": "Hear Zultys AI greet patients, answer questions about hours and locations, and get callers to the right office faster."},
     {"key": "education", "title": "Education", "src": "",
-     "text": "Hear it help parents and students with schedules, events and contacts without tying up the front office."},
+     "text": "Hear Zultys AI help parents and students with schedules, events and contacts without tying up the front office staff."},
     {"key": "automotive", "title": "Automotive", "src": "",
-     "text": "Hear it share service hours, field scheduling questions and transfer complex requests to the service team."},
+     "text": "Hear Zultys AI share service hours, field scheduling questions and transfer complex requests to the service team."},
 ]
 
 # 24px grid. Blue line work uses currentColor; elements with class "a" are the green accent.
@@ -78,7 +78,7 @@ ORGS = [
     "Require different levels of users managing the system",
 ]
 CALLS = [
-    ("phone-approved-sources", "sources", "AI Receptionist answers questions based on only approved information sources.",
+    ("phone-approved-sources", "sources", "AI Receptionist answers questions based on approved information sources, ensuring consistent responses for your front-line customer service.",
      "Phone showing a call to Superior Care Automotive. Caller asks when the service department opens; AI Receptionist replies they are open 7 days a week from 9 AM to 6 PM."),
     ("phone-transfer", "transfer", "When AI Receptionist doesn’t have the information to answer the question, it will transfer the call to a department that can assist them.",
      "Phone showing a call to Superior Care Automotive. Caller asks about the cost of rebuilding an engine; AI Receptionist offers to connect them with the service department."),
@@ -90,40 +90,38 @@ RISK = [
      "AI Receptionist pulls only from explicitly approved data sources and can be configured to route callers to an expert who can help, rather than generating inaccurate responses when the information is unavailable."),
 ]
 RESULTS = [  # titles are new (short labels for the current page's bullets)
-    ("sentiment", "Continuous Improvement", "Call recordings and sentiment analysis indicators for continuous service improvement"),
-    ("nomiss", "No Missed Calls", "No missed calls or slow responses, reducing the number of lost leads and frustrated customers"),
-    ("frontdesk", "Always-On Front Desk", "A consistent, professional “front desk” experience that’s always available"),
-    ("overhead", "Lower Overhead", "Lower overhead to handle complex or customer-critical needs"),
+    ("sentiment", "Continuous Improvement", "Call recordings and sentiment analysis indicators for continuous service improvement."),
+    ("nomiss", "No Missed Calls", "No missed calls or slow responses, reducing the number of lost leads and frustrated customers."),
+    ("frontdesk", "Always-On Front Desk", "A consistent, professional “front desk” experience is always available to welcome your callers."),
+    ("overhead", "Lower Overhead", "Quicker common answers lowers overhead, while freeing up valuable staff to address complex or customer-critical needs."),
 ]
 
-LOGOS = [  # testimonial logos from the redesign homepage, see tools/process_logos.py
-    ("battle-creek-family-care", "Battle Creek Family Care", 352, 120),
-    ("brandywine-communities", "Brandywine Communities", 219, 120),
-    ("desert-senita", "Desert Senita Community Health Center", 288, 120),
-    ("encompass-church", "Encompass Church", 162, 120),
-    ("lawall-prosthetic-orthotic", "Lawall Prosthetics & Orthotics", 520, 110),
-    ("outdoor-lighting-perspectives", "Outdoor Lighting Perspectives", 520, 57),
-    ("prosper-isd", "Prosper ISD", 108, 120),
-    ("show-me-real-estate", "Show-Me Real Estate", 176, 120),
-    ("sports-and-imports-autos", "Sports and Imports Autos", 134, 120),
-    ("tate-law-group", "Tate Law Group", 304, 120),
-    ("wires-inc", "Wires, Inc.", 120, 120),
-    ("inett", "i-NETT", 350, 120),
-]
-
-FAQ = [  # PLACEHOLDER copy: to be replaced with approved answers
+FAQ = [  # approved copy, AI Receptionist Page Edits document
     ("What is Zultys AI Receptionist?",
-     "Placeholder answer. Zultys AI Receptionist is a 24/7 conversational front line that answers questions, guides callers, and routes them to the right person when needed."),
+     "Zultys AI Receptionist is a virtual front desk that answers your calls in natural conversation. It answers common questions, understands what callers need, and routes them to the right person."),
     ("Where does the AI get its answers?",
-     "Placeholder answer. It uses only approved sources, like your website, FAQs, and documents, that administrators choose and control."),
-    ("What happens when the AI can’t answer a question?",
-     "Placeholder answer. It transfers the call to a department that can assist, with context, so callers never repeat themselves."),
-    ("Does it work after business hours?",
-     "Placeholder answer. Yes. It answers every call instantly, around the clock, and captures after-hours leads."),
-    ("Can callers use the keypad instead of speaking?",
-     "Placeholder answer. Yes. Callers can use voice or DTMF digit entry."),
-    ("How do I get started?",
-     "Placeholder answer. Request a demo and the Zultys team will walk you through setup and configuration for your organization."),
+     "Zultys AI Receptionist only gets answers from sources you approve, such as your website, FAQs, and documents. Administrators control what the AI can access and how it responds, so it stays within your policies."),
+    ("What if the AI doesn’t know the answer?",
+     "Zultys AI Receptionist doesn’t guess. It will transfer the caller to a live expert plus, sends a conversation summary along with a caller sentiment analysis, so your team has the full picture right away."),
+    ("Can callers reach a live person?",
+     "Yes. Callers can press 0 at any time or simply ask for a person. They can also use their keypad instead of speaking."),
+    ("Does Zultys AI Receptionist work after hours?",
+     "Yes. You choose the hours and the AI picks up every call instantly. Nights, weekends, and holidays are covered, so you don’t miss leads or send callers to voicemail."),
+    ("What languages does the Zultys AI Receptionist speak?",
+     "Zultys AI Receptionist offers up to 10 language options. It detects the caller’s language automatically and switches mid-conversation, with no menus to navigate, or added frustration."),
+    ("What integrations are available?",
+     "Zultys AI Receptionist works alongside your existing phone system. Optional integrations are available with your CRM, calendar, scheduling platform, and other business tools; letting Zultys AI Receptionist look up customer details and book appointments in real time. These integrations have a one-time setup fee."),
+    ("Is Zultys AI Receptionist secure and HIPAA compliant?",
+     "Zultys AI Receptionist can be configured to meet HIPAA requirements, so healthcare organizations can handle patient calls securely."),
+]
+
+CASES = [  # anonymous case studies: no logos or company names
+    ("case-orthopedic", 1400, 933, "Orthopedic Surgery Clinic",
+     ["A healthcare clinic wanted to migrate from its premise-based communications system to the cloud without sacrificing reliability or functionality. At the same time, the organization sought to enhance patient experience by introducing AI-powered capabilities.",
+      "The clinic migrated to Zultys Cloud Services, deployed 23 new Zultys IP desktop phones, and implemented Zultys AI Receptionist with plans to automate appointment scheduling. The practice is now able to automate routine scheduling tasks, while freeing staff to focus on delivering exceptional patient care."]),
+    ("case-hvac", 1400, 933, "HVAC and Plumbing Provider",
+     ["A growing HVAC and plumbing business with 13 locations needed to improve customer experience without disrupting existing operations. Staff were frequently pulled away from in-store customers to handle inbound calls with routine questions.",
+      "The customer implemented Zultys AI Receptionist to automate high-volume, repetitive inquiries. Customers can now receive real-time answers, place and check orders, schedule pickups, and be routed to the appropriate location without staff intervention. The business improved operational efficiency, while delivering faster, more consistent service across all locations."]),
 ]
 
 
@@ -161,11 +159,18 @@ def build():
 				<h3 class="zair-proof-card__title">{t}</h3>
 				<p class="zair-proof-card__copy">{d}</p>
 			</article>''' for i, (ic, t, d) in enumerate(COVERAGE))
-    logo_items = "\n".join(
-        f'\t\t\t\t\t<li><img src="{A}/img/logos/{slug}.png" width="{round(w / 2)}" height="{round(h / 2)}" alt="{name}" loading="lazy" decoding="async"></li>'
-        for slug, name, w, h in LOGOS)
-    logo_dupes = logo_items.replace('<li><img', '<li aria-hidden="true"><img').replace('" alt="', '" data-alt="')
-    logo_dupes = __import__("re").sub(r'data-alt="[^"]*"', 'alt=""', logo_dupes)
+    cases = "\n".join(
+        f'''			<article class="zair-case" data-zair-reveal style="--zair-reveal-delay:{i * 90}ms">
+				<picture>
+					<source type="image/webp" srcset="{A}/img/{n}-800.webp 800w, {A}/img/{n}-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 580px">
+					<img class="zair-case__img" src="{A}/img/{n}.jpg" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">
+				</picture>
+				<div class="zair-case__body">
+					<p class="zair-case__label">Case Study</p>
+					<h3 class="zair-case__title">{t}</h3>
+					{"".join(f"<p>{x}</p>" for x in paras)}
+				</div>
+			</article>''' for i, (n, w, h, t, paras) in enumerate(CASES))
     faq = "\n".join(
         f'''				<details class="zair-faq__item">
 					<summary><span>{q}</span><span class="zair-faq__icon" aria-hidden="true"></span></summary>
@@ -237,9 +242,9 @@ def build():
 
 	<div class="zair-container zair-hero__inner">
 		<div class="zair-hero__copy">
-			<h1 class="zair-type-hero">Zultys AI Receptionist</h1>
-			<p class="zair-type-card zair-hero__subtitle">Your Enterprise-Safe AI for Answering Questions and Routing Calls</p>
-			<p class="zair-hero__body">Delivers a 24/7 conversational front line that answers questions, guides callers, and routes them to the right person when needed. Powered by natural language and configured to your business, it uses only approved sources—like your website, FAQs, and documents—to ensure accurate, consistent responses.</p>
+			<h1 class="zair-type-hero">Your Zultys AI Receptionist</h1>
+			<p class="zair-type-card zair-hero__subtitle">Answer Questions and Route Calls with Enterprise-Safe AI</p>
+			<p class="zair-hero__body">Gain a 24/7 conversational front line that answers questions, guides callers, and routes them to the right person when needed. Powered by natural language and uniquely configured to your business, it uses only approved sources; from your website and FAQs to documents and other references; ensuring accurate, consistent responses that nurture customer relations.</p>
 			<div class="zair-hero__actions">
 				<a class="zair-btn zair-btn--gradient" href="{DEMO}">Get a Demo</a>
 				<a class="zair-btn zair-btn--outline-dark zair-btn--icon" href="{FLYER}" target="_blank" rel="noopener">Product Flyer<span class="zair-visually-hidden"> (PDF, opens in a new tab)</span><span class="zair-btn__icon zair-btn__icon--pdf" aria-hidden="true"></span></a>
@@ -327,29 +332,6 @@ def build():
 <main id="zair-content" tabindex="-1">
 
 <!-- =====================================================================
-     CUSTOMER LOGOS (scrolling strip; testimonial logos from the homepage)
-     ===================================================================== -->
-<section class="zair-logos" aria-labelledby="zair-logos-title">
-	<div class="zair-container zair-container--wide zair-logos__inner">
-		<div class="zair-logos__head">
-			<img class="zair-logos__stars" src="/assets/ai-receptionist/icons/stars-5.svg" width="97" height="17" alt="5 out of 5 stars">
-			<h2 id="zair-logos-title" class="zair-type-section">Businesses Rely on Zultys</h2>
-			<p class="zair-logos__lead">From healthcare and education to legal and local businesses, organizations rely on Zultys</p>
-		</div>
-		<div class="zair-marquee" data-zair-marquee>
-			<div class="zair-marquee__track">
-				<ul class="zair-marquee__list">
-{logo_items}
-				</ul>
-				<ul class="zair-marquee__list" aria-hidden="true">
-{logo_dupes}
-				</ul>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- =====================================================================
      2: 24/7/365 RECEPTIONIST COVERAGE
      ===================================================================== -->
 <section class="zair-coverage" aria-labelledby="zair-coverage-title">
@@ -372,34 +354,13 @@ def build():
      ===================================================================== -->
 <section class="zair-orgs" aria-labelledby="zair-orgs-title">
 	<div class="zair-container zair-orgs__inner">
-		<!-- Person + product UI composition. Decorative; numbers and names are illustrative. -->
-		<div class="zair-scene" data-zair-reveal aria-hidden="true">
-			<div class="zair-scene__panel">
-				<div class="zair-scene__side">
-					<span class="zair-scene__brand"><img src="{A}/icons/zultys-mark-outline.svg" alt="" width="22" height="13"> ZAC</span>
-					<span class="is-active">AI Receptionist</span><span>Call Groups</span><span>Recordings</span><span>Data Sources</span><span>Roles &amp; Access</span>
-				</div>
-				<div class="zair-scene__stats">
-					<span><strong>1,284</strong>Calls answered</span>
-					<span><strong>312</strong>Transferred</span>
-				</div>
-			</div>
-			<div class="zair-scene__call">
-				<span class="zair-scene__label">Incoming call…</span>
-				<span class="zair-scene__dept">Front Desk</span>
-				<span class="zair-scene__caller">{sparkle}</span>
-				<strong>AI Receptionist</strong>
-				<span class="zair-scene__num">Answering · Northbridge Outfitters</span>
-				<span class="zair-scene__btns"><i class="end">{endcall}</i><i class="ok">{phone}</i></span>
-			</div>
+		<!-- Back-end UI (interaction view) supplied by Zultys -->
+		<figure class="zair-backend" data-zair-reveal>
 			<picture>
-				<source type="image/webp" srcset="{A}/img/person-on-call-600.webp 600w, {A}/img/person-on-call-900.webp 900w" sizes="(max-width: 767px) 70vw, 380px">
-				<img class="zair-scene__person" src="{A}/img/person-on-call.png" width="600" height="556" alt="" loading="lazy" decoding="async">
+				<source type="image/webp" srcset="{A}/img/backend-ui-900.webp 900w, {A}/img/backend-ui-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 620px">
+				<img src="{A}/img/backend-ui-900.webp" width="900" height="528" alt="Zultys AI Receptionist interaction view on a laptop, showing a call recording, its transcript with sentiment, and call details such as duration and customer satisfaction score" loading="lazy" decoding="async">
 			</picture>
-			<span class="zair-scene__badge zair-scene__badge--a">{icon("sources")}</span>
-			<span class="zair-scene__badge zair-scene__badge--b">{icon("shield")}</span>
-			<span class="zair-scene__badge zair-scene__badge--c">{icon("transfer")}</span>
-		</div>
+		</figure>
 		<div data-zair-reveal style="--zair-reveal-delay:90ms">
 			<h2 class="zair-type-section" id="zair-orgs-title">Zultys AI Receptionist Is Especially Impactful for Organizations That:</h2>
 			<ul class="zair-checklist">
@@ -428,12 +389,11 @@ def build():
 	<div class="zair-container zair-container--wide">
 		<div class="zair-demos__head" data-zair-reveal>
 			<h2 class="zair-type-section" id="zair-demos-title">Hear Zultys AI Receptionist Take the Call</h2>
-			<p class="zair-demos__lead">Whatever your industry, the AI Receptionist is personalized to your company: your hours, your policies, your team. Press play to hear it greet callers, answer from your approved sources, and hand off when it should.</p>
+			<p class="zair-demos__lead">Whatever your industry, AI Receptionist is personalized to your company: your hours, your policies, your team. Press play to hear it greet callers, answer from your approved sources, and hand off precisely when it should.</p>
 		</div>
 		<div class="zair-demos__grid">
 {demos}
 		</div>
-		<p class="zair-demos__cta"><a class="zair-btn zair-btn--gradient" href="{DEMO}">Get a Demo</a></p>
 	</div>
 </section>
 
@@ -444,13 +404,13 @@ def build():
 	<div class="zair-container zair-risk__inner">
 		<div data-zair-reveal>
 			<h2 class="zair-type-section" id="zair-risk-title">Minimize Risk While Maintaining Accuracy</h2>
-			<p class="zair-risk__intro">Zultys AI Receptionist is practical, purpose-built AI designed to reduce risk — not create it — enabling AI adoption without customer anxiety about compliance or incorrect information.</p>
+			<p class="zair-risk__intro">Zultys AI Receptionist is practical, purpose-built AI designed to reduce risk; not create it; enabling AI adoption without customer anxiety about compliance or incorrect information.</p>
 			<div class="zair-risk__points">
 {risk}
 			</div>
 		</div>
 		<figure class="zair-risk__photo" data-zair-reveal style="--zair-reveal-delay:90ms">
-			{pic("happy-caller", [800, 1400], "(max-width: 900px) 100vw, 540px", 800, 756, "Smiling businesswoman taking a call on her mobile phone in a bright office")}
+			{pic("minimize-risk", [800, 1400], "(max-width: 900px) 100vw, 540px", 800, 755, "Smiling man in a denim shirt holding his mobile phone beside an office window")}
 		</figure>
 	</div>
 </section>
@@ -470,7 +430,22 @@ def build():
 </section>
 
 <!-- =====================================================================
-     FAQ (PLACEHOLDER COPY)
+     CASE STUDIES (anonymous)
+     ===================================================================== -->
+<section class="zair-cases" aria-labelledby="zair-cases-title">
+	<div class="zair-container zair-container--wide">
+		<div class="zair-section-head" data-zair-reveal>
+			<h2 class="zair-type-section" id="zair-cases-title">Businesses Rely on Zultys</h2>
+			<p class="zair-cases__lead">From healthcare to home services, Zultys AI Receptionist lets organizations streamline their call handling process, to directly improve customer experience.</p>
+		</div>
+		<div class="zair-cases__grid">
+{cases}
+		</div>
+	</div>
+</section>
+
+<!-- =====================================================================
+     FAQ
      ===================================================================== -->
 <section class="zair-faq" aria-labelledby="zair-faq-title">
 	<div class="zair-container zair-faq__inner">
