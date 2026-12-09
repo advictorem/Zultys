@@ -79,7 +79,7 @@
 
 	/* ---------------- Module 6: case-study video ----------------
 	 * Wider screens get the muted looping clip; phones keep the still photo and
-	 * never download the video. It plays only while on screen, never with
+	 * never download the video. It starts by itself when the section scrolls into view, never with
 	 * reduced motion, and the small button pauses or resumes it (WCAG 2.2.2). */
 	(function caseVideo() {
 		var box = $('[data-zuc-video]');
@@ -100,7 +100,8 @@
 			if (!started) return;
 			if (onScreen && !userPaused) {
 				var p = video.play();
-				if (p && p.catch) p.catch(function () { userPaused = true; paint(); });
+				/* If the browser refuses autoplay, leave it paused but try again next time it scrolls into view. */
+				if (p && p.catch) p.catch(function () { paint(); });
 			} else {
 				video.pause();
 			}
@@ -120,11 +121,20 @@
 			sync(); paint();
 		});
 		if (hasIO) {
+			/* Fetch the clip shortly before the section arrives... */
+			var near = new IntersectionObserver(function (entries) {
+				if (!entries[0].isIntersecting) return;
+				start(); near.disconnect();
+			}, { rootMargin: '500px 0px' });
+			near.observe(figure);
+			/* ...and play it from the beginning each time the section scrolls into view. */
 			new IntersectionObserver(function (entries) {
+				var was = onScreen;
 				onScreen = entries[0].isIntersecting;
 				if (onScreen) start();
+				if (onScreen && !was && started && !userPaused) { try { video.currentTime = 0; } catch (e) { /* not loaded yet */ } }
 				sync();
-			}, { rootMargin: '200px 0px' }).observe(figure);
+			}, { threshold: 0.35 }).observe(figure);
 		} else {
 			onScreen = true; start();
 		}
