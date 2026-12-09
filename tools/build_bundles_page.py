@@ -103,9 +103,15 @@ def table(family, first):
                    f'<span class="zbun-cat__name">{esc(cat["name"])}</span>'
                    f'{CHEVRON}</button></th></tr>')
         for f in cat["features"]:
-            note = note_link(family, f["note"]) if f["note"] else ""
+            # A footnote mark that the source PDF prints beside the checkmarks is shown once,
+            # beside the feature name, when every marked cell in the row carries the same mark.
+            mark, cells = f["note"], f["cells"]
+            stars = {v.lstrip("•$") for v in cells if "*" in v}
+            if not mark and len(stars) == 1:
+                mark, cells = stars.pop(), [v.rstrip("*") for v in cells]
+            note = note_link(family, mark) if mark else ""
             out.append(f'<tr class="zbun-row"><th scope="row">{esc(f["name"])}{note}</th>'
-                       + "".join(cell(family, v) for v in f["cells"]) + "</tr>")
+                       + "".join(cell(family, v) for v in cells) + "</tr>")
         out.append("</tbody>")
     out.append("</table>")
     notes = "".join(f'<li id="zbun-fn-{fid}-{i}"><span class="zbun-notes__mark">{n["mark"]}</span> {esc(n["text"])}</li>'
