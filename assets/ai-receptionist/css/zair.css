@@ -1491,3 +1491,10 @@
 .zair .zair-form .zair-step__back span { display: inline; }
 .zair .zair-form .zair-step__back:hover { border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .zair .zair-progress__bar::after { transition: none; } }
+
+/* 24/7/365 cards: same card style as the voice demo cards (no blue outline, no divider) */
+.zair .zair-proof-card { padding: 34px 30px 32px; border: 1px solid #d5e2f1; border-radius: 20px; background: #fff; box-shadow: 0 10px 30px rgba(0, 6, 64, .07); }
+.zair .zair-proof-card__title { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--z26-color-navy); font-size: 22px; line-height: 26px; letter-spacing: -.02em; }
+.zair .zair-proof-card__title .zair-icon { flex: none; }
+.zair .zair-proof-card__copy { margin-top: 14px; padding-bottom: 0; border-bottom: 0; color: #3d4560; font-size: 16px; line-height: 23px; letter-spacing: 0; }
+@media (max-width: 767px) { .zair .zair-proof-card { padding: 28px 22px 26px; } }

@@ -156,8 +156,7 @@ def build():
 
     coverage = "\n".join(
         f'''			<article class="zair-proof-card" data-zair-reveal style="--zair-reveal-delay:{i * 90}ms">
-				{icon(ic, "zair-icon--sky")}
-				<h3 class="zair-proof-card__title">{t}</h3>
+				<h3 class="zair-proof-card__title">{icon(ic, "zair-icon--demo")}<span>{t}</span></h3>
 				<p class="zair-proof-card__copy">{d}</p>
 			</article>''' for i, (ic, t, d) in enumerate(COVERAGE))
     cases = "\n".join(
