@@ -40,6 +40,16 @@
 			setTimeout(function () { if (!done) { done = true; show(); } }, 1200);
 		} else show();
 
+		// Animated phone: the still is in the markup; swap in the animation once it has
+		// fully downloaded. Skipped for reduced motion and data saver.
+		var animImg = $('[data-zair-phone-anim]', media);
+		var conn = navigator.connection || {};
+		if (animImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !conn.saveData) {
+			var loader = new Image();
+			loader.onload = function () { animImg.src = loader.src; };
+			loader.src = animImg.getAttribute('data-zair-phone-anim');
+		}
+
 		// Parallax: the phone drifts up slightly as the page scrolls.
 		var heroEl = $('.zair-hero');
 		var ticking = false;

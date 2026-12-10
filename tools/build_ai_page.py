@@ -297,33 +297,11 @@ def build():
 				<span class="zair-ops__link zair-ops__link--l"><i></i></span>
 				<span class="zair-ops__link zair-ops__link--r"><i></i></span>
 			</div>
-			<!-- Phone mockup: same device and app chrome as the homepage hero phone,
-			     showing the example conversation from the current page. Decorative. -->
-			<div class="zair-phone" aria-hidden="true">
-				<span class="zair-phone__btn zair-phone__btn--a"></span><span class="zair-phone__btn zair-phone__btn--b"></span><span class="zair-phone__btn zair-phone__btn--c"></span>
-				<div class="zair-phone__screen">
-					<span class="zair-phone__notch"></span>
-					<div class="zair-phone__head">
-						<span class="zair-phone__back">{back}</span>
-						<span class="zair-phone__avatar">{bubble}</span>
-						<span class="zair-phone__who"><strong>Northbridge Outfitters</strong><span>AI Receptionist — 00:42</span></span>
-						<span class="zair-phone__x">{xmark}</span>
-						<span class="zair-phone__more"><i></i><i></i><i></i></span>
-					</div>
-					<div class="zair-phone__thread">
-						<p class="zair-phone__event">9:00 AM</p>
-						<p class="zair-phone__event zair-phone__event--call">{phone}Incoming call · Answered by AI</p>
-						<p class="zair-msg zair-msg--ai">Hello, what can I help you with today?<small>9:00 AM</small></p>
-						<div class="zair-msg-row"><span class="zair-phone__avatar zair-phone__avatar--sm zair-phone__avatar--caller">JM</span><p class="zair-msg zair-msg--caller">What’s your return policy?<small>9:00 AM</small></p></div>
-						<p class="zair-msg zair-msg--ai">Unused items can be returned within 30 days with a receipt for a full refund, and exchanges are always free. <span class="zair-msg__link">Read more</span><small>9:01 AM</small></p>
-						<p class="zair-msg zair-msg--ai">Is there anything else I can help you with today?<small>9:01 AM</small></p>
-					</div>
-					<div class="zair-phone__compose">
-						<span class="zair-phone__plus">+</span>
-						<span class="zair-phone__input">Type your message</span>
-						<span class="zair-phone__tools">{smile}{send}</span>
-					</div>
-				</div>
+			<!-- Animated phone supplied by Zultys (call screen with the example conversation).
+			     The still shows first; zair.js swaps in the animation once it has loaded,
+			     except for reduced motion or data saver. Decorative. -->
+			<div class="zair-phone zair-phone--anim" aria-hidden="true">
+				<img src="{A}/img/hero-phone-still.webp" data-zair-phone-anim="{A}/img/hero-phone-animation.webp" width="800" height="600" alt="" fetchpriority="high" decoding="async">
 			</div>
 		</div>
 	</div>

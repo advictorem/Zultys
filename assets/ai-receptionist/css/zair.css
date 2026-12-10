@@ -1534,3 +1534,33 @@
 /* Phones: keep the coverage heading clear of the phone that hangs below the hero */
 @media (max-width: 767px) { .zair .zair-coverage { padding-top: calc(84px + 44px); } }
 .zair .zair-quote__note--below { margin-top: 18px; text-align: center; }
+
+/* ==========================================================================
+   Hero phone: animated call screen supplied by Zultys (replaces the HTML mockup)
+   The artwork is 4:3 with the phone in the middle and speech bubbles reaching
+   out to both sides, so it is wider than its column and centred on it.
+   ========================================================================== */
+.zair .zair-phone--anim {
+	flex: none;
+	width: clamp(560px, 53vw, 770px);
+	margin: 26px -140px 0 -80px;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+.zair .zair-phone--anim img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 44px rgba(0, 6, 64, .42)); }
+.zair .zair-hero__copy { max-width: 460px; }
+@media (max-width: 1100px) {
+	/* Narrower desktops and tablets: sit flush with the right edge of the screen
+	   so the caller's bubble is never cut off, and stop short of the copy. */
+	.zair .zair-hero__media { justify-content: flex-end; }
+	.zair .zair-phone--anim { width: 54vw; margin: 26px calc(var(--zair-gutter) * -1) 0 0; }
+}
+@media (max-width: 767px) {
+	/* Slightly wider than the screen: the artwork has empty margins, so every
+	   bubble still fits, and the phone is as large as it can be. */
+	.zair .zair-hero__media { justify-content: center; overflow-x: clip; margin-inline: calc(var(--zair-gutter) * -1); }
+	.zair .zair-phone--anim { width: 108vw; max-width: 600px; margin: 14px 0 0; }
+	.zair .zair-ops { display: none; }
+}
