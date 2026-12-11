@@ -1564,3 +1564,17 @@
 	.zair .zair-phone--anim { width: 97vw; max-width: 540px; margin: 14px 0 0; }
 	.zair .zair-ops { display: none; }
 }
+/* No CSS filter on the animated image: browsers redraw a drop-shadow filter
+   per changed region of each frame, which left a clipped, boxy shadow behind
+   the bubbles. A static soft shadow sits under the phone instead. */
+.zair .zair-phone--anim { position: relative; }
+.zair .zair-phone--anim img { position: relative; z-index: 1; filter: none; }
+.zair .zair-phone--anim::after {
+	position: absolute;
+	left: 30%; bottom: -3%;
+	width: 40%; height: 9%;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(0, 6, 64, .45), rgba(0, 6, 64, 0));
+	content: "";
+	pointer-events: none;
+}
