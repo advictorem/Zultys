@@ -301,7 +301,7 @@ def build():
 			     The still shows first; zair.js swaps in the animation once it has loaded,
 			     except for reduced motion or data saver. Decorative. -->
 			<div class="zair-phone zair-phone--anim" aria-hidden="true">
-				<img src="{A}/img/hero-phone-still.webp" data-zair-phone-anim="{A}/img/hero-phone-animation.webp" width="800" height="600" alt="" fetchpriority="high" decoding="async">
+				<img src="{A}/img/hero-phone-still.webp" data-zair-phone-anim="{A}/img/hero-phone-animation.webp" width="800" height="609" alt="" fetchpriority="high" decoding="async">
 			</div>
 		</div>
 	</div>

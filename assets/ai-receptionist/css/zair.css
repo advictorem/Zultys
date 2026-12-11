@@ -1561,6 +1561,6 @@
 	/* Slightly wider than the screen: the artwork has empty margins, so every
 	   bubble still fits, and the phone is as large as it can be. */
 	.zair .zair-hero__media { justify-content: center; overflow-x: clip; margin-inline: calc(var(--zair-gutter) * -1); }
-	.zair .zair-phone--anim { width: 108vw; max-width: 600px; margin: 14px 0 0; }
+	.zair .zair-phone--anim { width: 97vw; max-width: 540px; margin: 14px 0 0; }
 	.zair .zair-ops { display: none; }
 }
