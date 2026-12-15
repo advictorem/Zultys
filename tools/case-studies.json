@@ -1,0 +1,150 @@
+{
+	"_about": "Case study pages. Copy is from the revised case-study PDF on zultys.com (Nov 2026), which supersedes the web page. Run: python3 tools/build_case_studies.py",
+	"studies": [
+		{
+			"slug": "princeton-orthopaedic-associates",
+			"canonical": "https://www.zultys.com/case-studies/princeton-orthopaedic-associates/",
+			"pdf": "https://www.zultys.com/wp-content/uploads/2026/11/Zultys_CaseStudy_PrincetonOrthopaedic-Nov2026-revised.pdf",
+			"customer": "Princeton Orthopaedic Associates",
+			"short": "POA",
+			"industry": "Healthcare",
+			"headline": "Growing Medical Practice Takes Compassionate Care to New Heights With Zultys",
+			"deck": "How a seven-location orthopedic practice replaced an aging phone system and scattered fax machines with one connected Zultys platform.",
+			"_deck_status": "Proposed summary line (not in the PDF).",
+			"hero": "poa-hero",
+			"hero_alt": "A Princeton Orthopaedic Associates clinician fitting a patient's arm with a cast",
+			"hero_credit": "Photo: Princeton Orthopaedic Associates",
+			"logo": "logo-poa-320",
+			"logo_alt": "Princeton Orthopaedic Associates",
+			"facts": [
+				[
+					"Industry",
+					"Healthcare"
+				],
+				[
+					"Location",
+					"Central New Jersey"
+				],
+				[
+					"Locations",
+					"7"
+				],
+				[
+					"Zultys Partner",
+					"IDeACOM Communications Group"
+				]
+			],
+			"profile": [
+				"Busy medical practice providing orthopedic outpatient care with seven locations across Central New Jersey",
+				"Customer needed a simple way to connect offices seamlessly while continuing to provide exceptional patient care",
+				"Previous phone system had limited capabilities, equipment was aging, separate fax solutions weren’t integrated, and cellphone reception inside some of their buildings was unreliable"
+			],
+			"solutions": [
+				"Integrated faxing",
+				"Call analytics and dashboards",
+				"Call recording",
+				"Video chat, group chat and conferencing",
+				"Mobile calling and texting"
+			],
+			"sections": [
+				{
+					"title": "The Customer",
+					"paras": [
+						"Princeton Orthopaedic Associates (POA) was founded in 1992 when Orthopaedic Associates (founded in 1974) and Princeton Orthopaedic Group (founded in the 1960s) merged to form a more extensive practice to serve more patients. POA is a community of extraordinary care where doctors and staff work collaboratively across seven Central New Jersey locations. POA is a compassionate orthopedic practice of skilled doctors, therapists, and staff who use the latest techniques and equipment to provide exceptional patient care. Yet at the time, their communication system wasn’t up to par."
+					]
+				},
+				{
+					"title": "The Challenge",
+					"paras": [
+						"As POA began to scale its practice, team members and staff realized that their phone system needed to be updated to a true communications platform.",
+						"During this time, POA’s provider attempted to change carriers, causing several issues, dropped calls, and downtime, affecting the practice’s business. Further, POA faced additional challenges. First, too many disparate fax systems were being used; some had e-fax capabilities, while others used standard fax machines, causing confusion among staff. Second was the need to add costly hardware and licensing to expand their aging system as the practice grew, which didn’t resolve their underlying communications requirements.",
+						"POA knew that without a significant overhaul, their phone system would continue to cause ongoing problems for patients and staff. A solution was needed before a seventh office could be added."
+					]
+				},
+				{
+					"title": "The Solution",
+					"paras": [
+						"John Dolan and Jeff Haas with IDeACOM Communications Group, Inc. worked with POA. They helped them decide on a Zultys communications platform with multiple capabilities and features that easily resolved their evolving needs. POA was thrilled with their new solution, which met their integrated faxing requirements. Additionally, Zultys’ innovative analytics tool allowed POA to create custom automatic reports and management dashboards to analyze the types of calls coming into their offices, the content of those calls, and staff utilization, especially in their busy call center. Lastly, Zultys deployed robust call recording software to ensure quality assurance initiatives.",
+						"IDeACOM Communications Group, Inc. utilized its breadth of resources, enabling POA to achieve a more reliable wireless connection, dramatically improving cell phone reception inside their buildings and leading to an overall better communication experience."
+					]
+				},
+				{
+					"title": "The Impact",
+					"paras": [
+						"The new installation improved the practice’s communications, enabling greater accessibility throughout the organization. Physicians, staff, and the whole care team can converse through Zultys’ flexible solution with video chat, group chat, and multi-party conference calling on their desktop phones, computers, and mobile devices. Medical and office staff, including physicians, frontline clinical staff, receptionists, and those working from home, can now work together efficiently in a seamlessly connected environment.",
+						"Physicians and the patient care team can communicate with patients via voice and text from their personal cell phones while on the go without giving out their personal phone numbers. This capability remains mission critical, and today, POA continues to uplevel its ability to provide exceptional patient care.",
+						"With new insights into incoming calls and location phone usage, POA was also able to right-size its communication across the board. The licensing cost for shared location phones was reduced, and staff efficiency was augmented based on call center traffic analytics. Because phone usage became so much more effective across the practice, not only did POA enjoy significant cost savings, but also they considerably enhanced overall communications and patient experience."
+					]
+				}
+			],
+			"_outcomes_status": "Short summaries of the PDF's Solution and Impact sections, for scanning. Wording proposed.",
+			"outcomes": [
+				[
+					"fax",
+					"One integrated fax solution",
+					"Replaced a mix of e-fax and standalone fax machines that confused staff."
+				],
+				[
+					"chart",
+					"Insight into every call",
+					"Custom reports and dashboards on call types, content and staff utilization in the call center."
+				],
+				[
+					"mobile",
+					"Care on the go",
+					"Physicians text and call patients from their own cell phones without giving out personal numbers."
+				],
+				[
+					"savings",
+					"Right-sized costs",
+					"Lower licensing costs for shared location phones and better staff efficiency."
+				]
+			],
+			"before_after": [
+				[
+					"Dropped calls and downtime when the provider changed carriers",
+					"A Zultys platform that resolved the practice’s evolving needs"
+				],
+				[
+					"Disparate fax systems: some e-fax, some standard fax machines",
+					"Integrated faxing for every office"
+				],
+				[
+					"Costly hardware and licensing to expand an aging system",
+					"Reduced licensing costs for shared location phones"
+				],
+				[
+					"Unreliable cellphone reception inside some buildings",
+					"Dramatically improved cell reception inside their buildings"
+				]
+			]
+		}
+	],
+	"more_stories": [
+		{
+			"name": "Ken Garff Automotive",
+			"industry": "Automotive",
+			"headline": "National Automotive Dealer Drives Customer Service to Higher Levels With Zultys VoIP System",
+			"url": "https://www.zultys.com/case-studies/ken-garff-automotive/",
+			"photo": "/assets/content-hub/img/case-ken-garff",
+			"logo": "/assets/content-hub/img/logo-ken-garff-320.webp",
+			"logo_alt": "Ken Garff Automotive"
+		},
+		{
+			"name": "Provident Funding",
+			"industry": "Mortgage Lending",
+			"headline": "Mortgage Lender Gains Control Over Costs with Zultys",
+			"url": "https://www.zultys.com/case-studies/provident-funding/",
+			"photo": "/assets/content-hub/img/case-provident",
+			"logo": "/assets/content-hub/img/logo-provident-320.webp",
+			"logo_alt": "Provident Funding"
+		}
+	],
+	"cta": {
+		"heading": "Ready to Connect Every Location?",
+		"body": "Talk with a Zultys expert about unified communications, integrated fax and analytics for your organization.",
+		"_status": "Proposed CTA copy.",
+		"quote": "https://zultysredesdev.wpenginepowered.com/get-a-quote/",
+		"phone": "888-985-8971"
+	}
+}

@@ -57,7 +57,8 @@ def meta(p, author=True):
 
 
 def label(p):
-    return f'<p class="znews-label"><span class="zhub-type">{TYPE_LABEL[p["type"]]}</span><span class="zhub-sep" aria-hidden="true"> · </span>{esc(p["topic"])}</p>'
+    """Content type as a pill, topic beside it in blue (the homepage "Product Spotlight" eyebrow)."""
+    return f'<p class="zhub-eyebrow"><span class="zhub-pill">{TYPE_LABEL[p["type"]]}</span><span class="zhub-topic">{esc(p["topic"])}</span></p>'
 
 
 # ---------------------------------------------------------------- 1: featured
@@ -168,30 +169,33 @@ def all_posts(posts, cfg):
     ordered = sorted(posts, key=lambda p: p["date"], reverse=True)
     topics = [t for t in sorted({p["topic"] for p in posts})]
     years = sorted({p["date"][:4] for p in posts}, reverse=True)
-    chips = '<button class="znews-chip" type="button" data-hub-topic="" aria-pressed="true">All Topics</button>' + "".join(
-        f'<button class="znews-chip" type="button" data-hub-topic="{slugify(t)}" aria-pressed="false">{esc(t)}</button>' for t in topics)
+    chips = "".join(
+        f'<label class="zhub-check"><input type="checkbox" value="{slugify(t)}" data-hub-topic><span class="zhub-check__box" aria-hidden="true"></span><span>{esc(t)}</span></label>'
+        for t in topics)
     yopts = '<option value="">All Years</option>' + "".join(f'<option value="{y}">{y}</option>' for y in years)
     cards = "\n".join(post_card(p) for p in ordered)
     return f"""<section class="zhub-section zhub-posts" id="all-posts" aria-labelledby="zhub-posts-title">
 	<div class="z23w-container z23w-container--wide" data-hub-posts data-per-page="{cfg["all_posts"]["per_page"]}">
 		<h2 class="zhub-h2" id="zhub-posts-title">All Posts</h2>
-		<div class="znews-toolbar zhub-toolbar">
-			<div class="znews-toolbar__row">
-				<div class="znews-search">
-					<label class="z23w-visually-hidden" for="zhub-q">Search articles</label>
-					{ICON["search"]}
-					<input type="search" id="zhub-q" placeholder="Search articles..." autocomplete="off" data-hub-q>
-				</div>
-				<div class="znews-select">
-					<label for="zhub-year">Year</label>
-					<select id="zhub-year" data-hub-year>{yopts}</select>
-				</div>
-				<div class="znews-select">
-					<label for="zhub-sort">Sort By</label>
-					<select id="zhub-sort" data-hub-sort><option value="new">Newest First</option><option value="old">Oldest First</option></select>
+		<div class="zhub-toolbar">
+			<div class="zhub-toolbar__top">
+				<p class="zhub-toolbar__hint" id="zhub-topics-label">Filter by topic</p>
+				<div class="zhub-toolbar__selects">
+					<div class="znews-select">
+						<label for="zhub-year">Year</label>
+						<select id="zhub-year" data-hub-year>{yopts}</select>
+					</div>
+					<div class="znews-select">
+						<label for="zhub-sort">Sort By</label>
+						<select id="zhub-sort" data-hub-sort><option value="new">Newest First</option><option value="old">Oldest First</option></select>
+					</div>
 				</div>
 			</div>
-			<div class="znews-chips" role="group" aria-label="Topics">{chips}</div>
+			<div class="zhub-topics" data-hub-scroller>
+				<div class="zhub-topics__row" role="group" aria-labelledby="zhub-topics-label" data-hub-scroll>{chips}</div>
+				<button class="zhub-topics__more zhub-topics__more--prev" type="button" data-hub-scroll-prev aria-label="Scroll topics left" hidden>{ICON["prev"]}</button>
+				<button class="zhub-topics__more" type="button" data-hub-scroll-next aria-label="Scroll topics right" hidden>{ICON["next"]}</button>
+			</div>
 			<div class="znews-toolbar__status">
 				<p class="znews-count" role="status" aria-live="polite" data-hub-count></p>
 				<button class="znews-clear" type="button" data-hub-clear hidden>Clear Filters</button>
@@ -201,7 +205,7 @@ def all_posts(posts, cfg):
 {cards}
 		</div>
 		<div class="znews-empty" data-hub-empty hidden>
-			<p>No posts match those filters. Try a different search or <button type="button" data-hub-clear>clear all filters</button>.</p>
+			<p>No posts match those filters. Try another topic or year, or <button type="button" data-hub-clear>clear all filters</button>.</p>
 		</div>
 		<nav class="znews-pages zhub-pages" aria-label="All Posts pages" data-hub-pages hidden></nav>
 	</div>
@@ -213,10 +217,10 @@ def whitepapers(cfg):
     cards = "\n".join(f"""			<article class="zhub-paper" data-hub-reveal style="--hub-delay:{i * 90}ms">
 				<a class="zhub-paper__cover" href="{w["pdf"]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{img(w["cover"], [360, 720], 932, "(max-width: 700px) 40vw, 220px", w["cover_alt"])}</a>
 				<div class="zhub-paper__body">
-					<p class="znews-label">Whitepaper</p>
+					<p class="zhub-eyebrow"><span class="zhub-pill">Whitepaper</span><span class="zhub-topic">{esc(w["presented_by"])}</span></p>
 					<h3 class="zhub-paper__title">{esc(w["title"])}</h3>
 					<p class="zhub-paper__summary">{esc(w["summary"])}</p>
-					<p class="zhub-paper__meta">{esc(w["published"])} · Presented by {esc(w["presented_by"])}</p>
+					<p class="zhub-paper__meta">Published {esc(w["published"])}</p>
 					<a class="z23w-btn z23w-btn--gradient zhub-btn-icon" href="{w["pdf"]}" target="_blank" rel="noopener">{ICON["download"]}Download Whitepaper<span class="z23w-visually-hidden"> (PDF, {w["pages"]} pages, {w["pdf_size"]}, opens in a new tab)</span></a>
 					<p class="zhub-paper__file" aria-hidden="true">PDF · {w["pages"]} pages · {w["pdf_size"]}</p>
 				</div>
@@ -237,10 +241,10 @@ def case_studies(cfg):
     cards = "\n".join(f"""				<li class="zhub-case">
 					<div class="zhub-case__media">
 						{img(c["photo"], [480, 675], 450, "(max-width: 700px) 88vw, (max-width: 1000px) 46vw, 420px", c["photo_alt"])}
-						<span class="zhub-case__logo">{img(c["logo"], [320], 0, "150px", c["logo_alt"]).replace(' height="0"', "")}</span>
+						<span class="zhub-case__industry">{esc(c["industry"])}</span>
 					</div>
 					<div class="zhub-case__body">
-						<p class="znews-label">{esc(c["industry"])}</p>
+						<span class="zhub-case__logo">{img(c["logo"], [320], 0, "150px", c["logo_alt"]).replace(' height="0"', "")}</span>
 						<p class="zhub-case__name">{esc(c["name"])}</p>
 						<h3 class="zhub-case__title"><a href="{c["url"]}">{esc(c["headline"])}</a></h3>
 						<p class="zhub-case__summary">{esc(c["summary"])}</p>
@@ -285,37 +289,20 @@ def releases(cfg):
 # ---------------------------------------------------------------- 7: brand center
 def brand(cfg):
     b = cfg["brand_center"]
-    icon = {"guidelines": ICON["palette"], "logos": ICON["loop"], "products": ICON["image"]}
-    tiles = []
-    for i, r in enumerate(b["resources"]):
-        head = f"""<span class="zhub-tile__icon">{icon[r["key"]]}</span>
-					<span class="zhub-tile__text">
-						<span class="zhub-tile__title">{esc(r["title"])}</span>
-						<span class="zhub-tile__label">{esc(r["label"])}</span>
-					</span>"""
-        if r["url"]:
-            size = f', {esc(r["size"])}' if r["size"] else ""
-            tiles.append(f"""				<li><a class="zhub-tile zhub-tile--{r["key"]}" href="{r["url"]}" download>
-					{head}
-					<span class="zhub-tile__cta">{ICON["download"]}Download<span class="z23w-visually-hidden"> {esc(r["title"])} ({r["format"]}{size})</span></span>
-				</a></li>""")
-        else:
-            tiles.append(f"""				<li><div class="zhub-tile zhub-tile--{r["key"]} is-pending">
-					{head}
-					<span class="zhub-tile__cta zhub-tile__cta--pending">{ICON["clock"]}Coming soon</span>
-				</div></li>""")
+    if b.get("url"):
+        btn = f'<a class="zhub-btn-blue" href="{b["url"]}">{esc(b["cta"])}{ICON["arrow"]}</a>'
+    else:   # destination not supplied yet: looks like the button, is not a working link
+        btn = f'<a class="zhub-btn-blue is-pending" role="link" aria-disabled="true" title="Brand Center link coming soon">{esc(b["cta"])}{ICON["arrow"]}</a>'
     return f"""<section class="zhub-section zhub-brand" id="brand-center" aria-labelledby="zhub-brand-title">
 	<div class="z23w-container z23w-container--wide">
 		<h2 class="zhub-h2" id="zhub-brand-title">{esc(b["heading"])}</h2>
 		<div class="zhub-brand__grid">
-			<div class="zhub-brand__feature" data-hub-reveal>
-				<div class="zhub-brand__image">{img(b["image"], [800, 1400], 788, "(max-width: 900px) 100vw, 720px", b["image_alt"])}</div>
+			<div class="zhub-brand__image" data-hub-reveal>{img(b["image"], [800, 1400], 788, "(max-width: 900px) 100vw, 720px", b["image_alt"])}</div>
+			<div class="zhub-brand__copy" data-hub-reveal style="--hub-delay:90ms">
 				<h3 class="zhub-brand__sub">{esc(b["subheading"])}</h3>
 				<p class="zhub-brand__body">{esc(b["body"])}</p>
+				{btn}
 			</div>
-			<ul class="zhub-tiles" aria-label="Brand downloads">
-{chr(10).join(tiles)}
-			</ul>
 		</div>
 	</div>
 </section>"""

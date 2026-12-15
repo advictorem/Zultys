@@ -205,33 +205,6 @@
 .zhub .zhub-brand__image img { display: block; width: 100%; height: auto; }
 .zhub .zhub-brand__sub { margin-top: 30px; color: var(--z26-color-navy); font-size: 28px; font-weight: 800; line-height: 32px; letter-spacing: -.025em; }
 .zhub .zhub-brand__body { max-width: 640px; margin-top: 12px; color: var(--zn-muted); font-size: 18px; line-height: 27px; }
-.zhub .zhub-tiles { display: grid; gap: 16px; align-content: start; }
-.zhub .zhub-tile {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	grid-template-areas: "icon text" "icon cta";
-	align-items: center;
-	gap: 6px 18px;
-	min-height: 150px;
-	padding: 26px 26px 22px;
-	border-radius: 20px;
-	color: var(--z26-color-navy);
-	text-decoration: none;
-	transition: translate 260ms var(--z23w-ease), box-shadow 260ms var(--z23w-ease);
-}
-.zhub .zhub-tile--guidelines { background: #e7f0fb; }
-.zhub .zhub-tile--logos { background: #e6f6ea; }
-.zhub .zhub-tile--products { background: #e4f3f7; }
-.zhub a.zhub-tile:hover { translate: 0 -3px; box-shadow: 0 12px 26px rgba(0, 6, 64, .1); }
-.zhub .zhub-tile__icon { grid-area: icon; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: #fff; color: var(--z26-color-blue); box-shadow: 0 4px 12px rgba(0, 6, 64, .07); }
-.zhub .zhub-tile__icon .znews-i { width: 28px; height: 28px; }
-.zhub .zhub-tile--logos .zhub-tile__icon { color: #23874a; }
-.zhub .zhub-tile__text { grid-area: text; }
-.zhub .zhub-tile__title { display: block; font-size: 22px; font-weight: 800; line-height: 26px; letter-spacing: -.02em; }
-.zhub .zhub-tile__label { display: block; margin-top: 4px; color: var(--zn-muted); font-size: 15px; line-height: 21px; }
-.zhub .zhub-tile__cta { grid-area: cta; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--zn-link); font-size: 15px; font-weight: 700; letter-spacing: 0; }
-.zhub .zhub-tile__cta .znews-i { width: 18px; height: 18px; }
-.zhub .zhub-tile__cta--pending { color: var(--zn-muted); font-weight: 600; }
 
 /* ---------- Reveal motion (only with scripts, never with reduced motion) ---------- */
 .zhub-js .zhub [data-hub-reveal] { opacity: 0; translate: 0 18px; transition: opacity 700ms var(--z23w-ease) var(--hub-delay, 0ms), translate 700ms var(--z23w-ease) var(--hub-delay, 0ms); }
@@ -255,8 +228,6 @@
 	.zhub .zhub-banner { grid-template-columns: 1fr; padding: 48px 44px 0; }
 	.zhub .zhub-banner__media { justify-self: end; width: min(560px, 92%); margin: 0 -44px -6px 0; }
 	.zhub .zhub-brand__grid { grid-template-columns: 1fr; gap: 32px; }
-	.zhub .zhub-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.zhub .zhub-tile { grid-template-columns: 1fr; grid-template-areas: "icon" "text" "cta"; align-items: start; gap: 14px; }
 }
 @media (max-width: 767px) {
 	.zhub { --hub-space: 56px; }
@@ -293,11 +264,6 @@
 	.zhub .zhub-banner__media { width: 100%; margin: 4px -24px -4px 0; }
 	.zhub .zhub-brand__sub { font-size: 24px; line-height: 28px; }
 	.zhub .zhub-brand__body { font-size: 16.5px; line-height: 25px; }
-	.zhub .zhub-tiles { grid-template-columns: 1fr; }
-	.zhub .zhub-tile { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon text" "icon cta"; align-items: center; gap: 4px 16px; min-height: 0; padding: 20px; }
-	.zhub .zhub-tile__icon { width: 50px; height: 50px; }
-	.zhub .zhub-tile__title { font-size: 19px; line-height: 23px; }
-	.zhub .zhub-tile__cta { min-height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -316,3 +282,80 @@
 	.zhub-js .zhub [data-hub-reveal] { opacity: 1; translate: none; }
 }
 .zhub .zhub-pages__gap { min-width: 20px; color: var(--zn-muted); text-align: center; }
+
+/* ==========================================================================
+   Revision 2 (Dec 14)
+   ========================================================================== */
+
+/* Eyebrow: content type in a pill, topic beside it in blue (as the homepage
+   "Product Spotlight" label) */
+.zhub .zhub-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; }
+.zhub .zhub-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 3px 12px; border-radius: 999px; background: #d6e5f4; color: var(--z26-color-navy); font-size: 12px; font-weight: 800; line-height: 16px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.zhub .zhub-topic { color: #205da6; font-size: 14.5px; font-weight: 700; line-height: 20px; letter-spacing: -.01em; }
+.zhub .zhub-lead .zhub-eyebrow { margin-top: 22px; }
+.zhub .zhub-lead .zhub-topic { font-size: 16px; }
+.zhub .zhub-card > .zhub-eyebrow { margin-top: 18px; }
+.zhub .zhub-card--text > .zhub-eyebrow { margin-top: 0; }
+.zhub .zhub-mini .zhub-pill { min-height: 22px; padding: 2px 10px; font-size: 11px; }
+.zhub .zhub-mini .zhub-topic { font-size: 13.5px; line-height: 18px; }
+
+/* All Posts toolbar: topic checkboxes in one row that scrolls sideways */
+.zhub .zhub-toolbar { margin: 18px 0 30px; }
+.zhub .zhub-toolbar__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.zhub .zhub-toolbar__hint { color: var(--zn-muted); font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
+.zhub .zhub-toolbar__selects { display: flex; gap: 14px; }
+.zhub .zhub-topics { position: relative; margin-top: 14px; }
+.zhub .zhub-topics__row { display: flex; gap: 10px; padding: 2px 2px 6px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+.zhub .zhub-topics__row::-webkit-scrollbar { display: none; }
+/* Fade on whichever side has more topics; set by hub.js */
+.zhub .zhub-topics.can-next .zhub-topics__row { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 120px), transparent calc(100% - 24px)); mask-image: linear-gradient(90deg, #000 calc(100% - 120px), transparent calc(100% - 24px)); }
+.zhub .zhub-topics.can-prev .zhub-topics__row { -webkit-mask-image: linear-gradient(90deg, transparent 24px, #000 120px); mask-image: linear-gradient(90deg, transparent 24px, #000 120px); }
+.zhub .zhub-topics.can-prev.can-next .zhub-topics__row { -webkit-mask-image: linear-gradient(90deg, transparent 24px, #000 120px, #000 calc(100% - 120px), transparent calc(100% - 24px)); mask-image: linear-gradient(90deg, transparent 24px, #000 120px, #000 calc(100% - 120px), transparent calc(100% - 24px)); }
+.zhub .zhub-topics__more { position: absolute; top: 50%; right: 0; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #d3dae5; border-radius: 50%; background: #fff; color: var(--z26-color-navy); box-shadow: 0 4px 12px rgba(0, 6, 64, .12); cursor: pointer; translate: 0 calc(-50% - 2px); }
+.zhub .zhub-topics__more--prev { right: auto; left: 0; }
+.zhub .zhub-topics__more:hover { border-color: var(--z26-color-navy); }
+.zhub .zhub-topics__more .znews-i { width: 18px; height: 18px; }
+.zhub .zhub-check { position: relative; display: inline-flex; flex: none; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px 0 12px; border: 1px solid #c9d2df; border-radius: 10px; background: #fff; color: var(--z26-color-navy); font-size: 15px; font-weight: 600; letter-spacing: 0; white-space: nowrap; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; }
+.zhub .zhub-check:hover { border-color: var(--z26-color-navy); }
+.zhub .zhub-check input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.zhub .zhub-check__box { position: relative; flex: none; width: 20px; height: 20px; border: 1.5px solid #9aa6b8; border-radius: 5px; background: #fff; transition: background-color 160ms ease, border-color 160ms ease; }
+.zhub .zhub-check__box::after { position: absolute; top: 3px; left: 6px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; content: ""; opacity: 0; rotate: 45deg; }
+.zhub .zhub-check:has(input:checked) { border-color: var(--z26-color-navy); background: #eef4fb; }
+.zhub .zhub-check input:checked + .zhub-check__box { border-color: var(--z26-color-navy); background: var(--z26-color-navy); }
+.zhub .zhub-check input:checked + .zhub-check__box::after { opacity: 1; }
+.zhub .zhub-check:has(input:focus-visible) { outline: 2px solid var(--z26-color-blue); outline-offset: 2px; }
+
+/* Carousels: room inside the scroll area so card shadows are not clipped */
+.zhub .zhub-track { margin: -20px -24px -40px; padding: 20px 24px 40px; scroll-padding-inline: 24px; }
+
+/* Case studies: industry on the photo, logo in the white card body */
+.zhub .zhub-case__industry { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; min-height: 28px; padding: 4px 13px; border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--z26-color-navy); font-size: 12px; font-weight: 800; line-height: 16px; letter-spacing: .05em; text-transform: uppercase; box-shadow: 0 4px 12px rgba(0, 6, 64, .14); }
+.zhub .zhub-case__logo { position: static; display: flex; align-items: center; justify-content: flex-start; width: auto; height: 46px; margin-bottom: 14px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.zhub .zhub-case__logo img { max-width: 170px; max-height: 46px; }
+.zhub .zhub-case__name { margin-top: 0; }
+.zhub .zhub-case:hover { box-shadow: 0 14px 32px rgba(0, 6, 64, .11); }
+
+/* Brand Center: artwork and copy side by side, one blue button */
+.zhub .zhub-brand__grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 56px; }
+.zhub .zhub-brand__copy .zhub-brand__sub { margin-top: 0; font-size: 34px; line-height: 38px; }
+.zhub .zhub-btn-blue { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 26px; padding: 0 26px; border-radius: 999px; background: #2a73cb; color: #fff; font-size: 16px; font-weight: 700; letter-spacing: 0; text-decoration: none; box-shadow: 0 8px 20px rgba(42, 115, 203, .28); transition: background-color 180ms ease, box-shadow 180ms ease; }
+.zhub .zhub-btn-blue:hover { background: #205da6; box-shadow: 0 10px 24px rgba(32, 93, 166, .34); }
+.zhub .zhub-btn-blue .znews-i { width: 18px; height: 18px; }
+.zhub .zhub-btn-blue.is-pending { cursor: default; }
+
+/* Section links: frosted glass once it sticks to the top */
+.zhub .zhub-jump { background: rgba(255, 255, 255, .97); transition: background-color 240ms ease, box-shadow 240ms ease; }
+.zhub .zhub-jump.is-stuck { border-top-color: transparent; background: rgba(255, 255, 255, .66); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); box-shadow: 0 6px 22px rgba(0, 6, 64, .08); }
+
+@media (max-width: 1000px) {
+	.zhub .zhub-brand__grid { grid-template-columns: 1fr; gap: 30px; }
+}
+@media (max-width: 767px) {
+	.zhub .zhub-track { margin: -16px calc(var(--z23w-gutter) * -1) -32px; padding: 16px var(--z23w-gutter) 32px; scroll-padding-inline: var(--z23w-gutter); }
+	.zhub .zhub-toolbar__top { align-items: stretch; flex-direction: column; }
+	.zhub .zhub-toolbar__selects .znews-select { flex: 1; }
+	.zhub .zhub-topics { margin-inline: calc(var(--z23w-gutter) * -1); }
+	.zhub .zhub-topics__row { padding-inline: var(--z23w-gutter); }
+	.zhub .zhub-topics__more { display: none; }
+	.zhub .zhub-brand__copy .zhub-brand__sub { font-size: 26px; line-height: 30px; }
+}

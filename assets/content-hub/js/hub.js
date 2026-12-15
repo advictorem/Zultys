@@ -2,9 +2,9 @@
  * - Section jump links: marks the section in view.
  * - Carousels (press releases, case studies): previous/next buttons, arrow keys,
  *   native swipe; buttons disable at the ends and hide when everything fits.
- * - All Posts: search (title, excerpt, topic, author; article text once
- *   search.json has loaded), topic, year, sort and six-per-page pagination,
- *   with the state kept in the URL.
+ * - All Posts: topic checkboxes (any of the ticked topics), year, sort and
+ *   six-per-page pagination, with the state kept in the URL. The topic row
+ *   scrolls sideways with a fade and arrow when it does not fit.
  * - Gentle reveal of cards as they scroll in (skipped for reduced motion).
  * Every item is already in the HTML; this file only shows, hides and orders. */
 (function () {
@@ -16,6 +16,12 @@
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	/* ---------------- Section jump links ---------------- */
+	var jump = $('.zhub-jump');
+	if (jump) {
+		var stuck = function () { jump.classList.toggle('is-stuck', jump.getBoundingClientRect().top <= 0 && window.pageYOffset > 0); };
+		window.addEventListener('scroll', stuck, { passive: true });
+		stuck();
+	}
 	var jumpLinks = $$('.zhub-jump a');
 	if (jumpLinks.length && 'IntersectionObserver' in window) {
 		var sections = jumpLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
@@ -89,27 +95,16 @@
 		var list = $('[data-hub-list]', posts);
 		var items = $$('[data-hub-item]', list);
 		var size = parseInt(posts.getAttribute('data-per-page'), 10) || 6;
-		var q = $('[data-hub-q]', posts), year = $('[data-hub-year]', posts), sort = $('[data-hub-sort]', posts);
-		var chips = $$('[data-hub-topic]', posts);
+		var year = $('[data-hub-year]', posts), sort = $('[data-hub-sort]', posts);
+		var boxes = $$('[data-hub-topic]', posts);
 		var count = $('[data-hub-count]', posts), empty = $('[data-hub-empty]', posts), pages = $('[data-hub-pages]', posts);
 		var clears = $$('[data-hub-clear]', posts);
-		var f = { q: '', topic: '', year: '', sort: 'new', page: 1 };
-		var bodies = null, loading = false;
+		var f = { topics: [], year: '', sort: 'new', page: 1 };
 
-		function loadBodies() {
-			if (bodies || loading) return;
-			loading = true;
-			fetch('/assets/news/data/search.json').then(function (r) { return r.json(); }).then(function (d) {
-				bodies = d;
-				if (f.q) render({ keepUrl: true });
-			}).catch(function () { loading = false; });
-		}
 		function matches(el) {
-			if (f.topic && el.getAttribute('data-topic') !== f.topic) return false;
+			if (f.topics.length && f.topics.indexOf(el.getAttribute('data-topic')) < 0) return false;
 			if (f.year && el.getAttribute('data-year') !== f.year) return false;
-			if (!f.q) return true;
-			var hay = el.getAttribute('data-search') + ' ' + ((bodies && bodies[el.getAttribute('data-slug')]) || '');
-			return f.q.toLowerCase().split(/\s+/).filter(Boolean).every(function (w) { return hay.indexOf(w) > -1; });
+			return true;
 		}
 		function render(opts) {
 			opts = opts || {};
@@ -122,14 +117,14 @@
 			var start = (f.page - 1) * size;
 			items.forEach(function (el) { el.hidden = true; });
 			hits.forEach(function (el, i) { el.hidden = i < start || i >= start + size; list.appendChild(el); });
-			var filtered = !!(f.q || f.topic || f.year || f.sort !== 'new');
+			var filtered = !!(f.topics.length || f.year || f.sort !== 'new');
 			empty.hidden = hits.length > 0;
 			list.hidden = hits.length === 0;
 			clears.forEach(function (b) { if (!b.closest('[data-hub-empty]')) b.hidden = !filtered; });
 			var n = hits.length, end = Math.min(start + size, n);
 			count.textContent = n === 0 ? 'No posts found' :
 				'Showing ' + (start + 1) + '–' + end + ' of ' + n + (n === 1 ? ' post' : ' posts');
-			chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-hub-topic') === f.topic ? 'true' : 'false'); });
+			boxes.forEach(function (c) { c.checked = f.topics.indexOf(c.value) > -1; });
 			renderPages(total);
 			if (opts.animate && !reduce.matches) {
 				list.classList.remove('is-swapping'); void list.offsetWidth; list.classList.add('is-swapping');
@@ -173,8 +168,7 @@
 		function writeUrl() {
 			if (!history.replaceState) return;
 			var p = new URLSearchParams();
-			if (f.q) p.set('q', f.q);
-			if (f.topic) p.set('topic', f.topic);
+			if (f.topics.length) p.set('topic', f.topics.join(','));
 			if (f.year) p.set('year', f.year);
 			if (f.sort !== 'new') p.set('sort', f.sort);
 			if (f.page > 1) p.set('page', f.page);
@@ -183,32 +177,29 @@
 		}
 		function readUrl() {
 			var p = new URLSearchParams(location.search);
-			f.q = p.get('q') || '';
-			f.topic = chips.some(function (c) { return c.getAttribute('data-hub-topic') === p.get('topic'); }) ? p.get('topic') : '';
+			var valid = boxes.map(function (c) { return c.value; });
+			f.topics = (p.get('topic') || '').split(',').filter(function (t) { return valid.indexOf(t) > -1; });
 			f.year = $$('option', year).some(function (o) { return o.value === p.get('year'); }) ? p.get('year') : '';
 			f.sort = p.get('sort') === 'old' ? 'old' : 'new';
 			f.page = Math.max(1, parseInt(p.get('page'), 10) || 1);
-			q.value = f.q; year.value = f.year; sort.value = f.sort;
-			if (f.q) loadBodies();
+			year.value = f.year; sort.value = f.sort;
 		}
 
-		var timer;
-		q.addEventListener('focus', loadBodies);
-		q.addEventListener('input', function () {
-			clearTimeout(timer);
-			timer = setTimeout(function () { f.q = q.value.trim(); f.page = 1; render(); }, 220);
-		});
-		year.addEventListener('change', function () { f.year = year.value; f.page = 1; render(); });
-		sort.addEventListener('change', function () { f.sort = sort.value; f.page = 1; render(); });
-		chips.forEach(function (c) {
-			c.addEventListener('click', function () { f.topic = c.getAttribute('data-hub-topic'); f.page = 1; render({ animate: true }); });
+		year.addEventListener('change', function () { f.year = year.value; f.page = 1; render({ animate: true }); });
+		sort.addEventListener('change', function () { f.sort = sort.value; f.page = 1; render({ animate: true }); });
+		boxes.forEach(function (c) {
+			c.addEventListener('change', function () {
+				f.topics = boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+				f.page = 1;
+				render({ animate: true });
+			});
 		});
 		clears.forEach(function (b) {
 			b.addEventListener('click', function () {
-				f = { q: '', topic: '', year: '', sort: 'new', page: 1 };
-				q.value = ''; year.value = ''; sort.value = 'new';
+				f = { topics: [], year: '', sort: 'new', page: 1 };
+				year.value = ''; sort.value = 'new';
 				render({ animate: true });
-				q.focus();
+				if (boxes[0]) boxes[0].focus();
 			});
 		});
 		readUrl();
@@ -216,6 +207,31 @@
 		/* A filtered link opens at the All Posts section */
 		if (location.search && !location.hash) posts.scrollIntoView();
 	})();
+
+	/* ---------------- Topic row: fade + arrows when it overflows ---------------- */
+	$$('[data-hub-scroller]').forEach(function (box) {
+		var row = $('[data-hub-scroll]', box);
+		var prev = $('[data-hub-scroll-prev]', box), next = $('[data-hub-scroll-next]', box);
+		function update() {
+			var max = row.scrollWidth - row.clientWidth;
+			var canPrev = row.scrollLeft > 2, canNext = row.scrollLeft < max - 2;
+			box.classList.toggle('can-prev', canPrev);
+			box.classList.toggle('can-next', canNext);
+			prev.hidden = !canPrev;
+			next.hidden = !canNext;
+		}
+		function go(dir) { row.scrollBy({ left: dir * row.clientWidth * 0.7, behavior: reduce.matches ? 'auto' : 'smooth' }); }
+		prev.addEventListener('click', function () { go(-1); });
+		next.addEventListener('click', function () { go(1); });
+		row.addEventListener('scroll', update, { passive: true });
+		row.addEventListener('focusin', function (e) {
+			var el = e.target.closest('label');
+			if (!el) return;
+			if (el.offsetLeft < row.scrollLeft + 40 || el.offsetLeft + el.offsetWidth > row.scrollLeft + row.clientWidth - 40) row.scrollLeft = el.offsetLeft - 60;
+		});
+		window.addEventListener('resize', update);
+		update();
+	});
 
 	/* ---------------- Reveal on scroll ---------------- */
 	var reveal = $$('[data-hub-reveal]');

@@ -1,25 +1,20 @@
 {
 	"_about": "Editorial settings for /content-hub. Change this file and run: python3 tools/build_content_hub.py. Articles and press releases come from tools/news-data.json (the WordPress snapshot also used by /news-blog); everything else on the page is set here. For production these fields map onto a WordPress options page (see docs/content-hub-integration.md).",
-
 	"intro": "Explore the latest insights, company news, customer stories, research, and resources from Zultys.",
 	"_intro_status": "Creative proposal from the brief, not approved copy.",
-
 	"featured": {
 		"_how": "Slugs from tools/news-data.json (articles or press). primary = the large story; secondary = up to three, shown in this order. Leave primary empty to fall back to the most recent posts that have images.",
 		"primary": "",
 		"secondary": []
 	},
-
 	"press_releases": {
 		"count": 8,
 		"archive_url": "/news-blog/?type=press"
 	},
-
 	"all_posts": {
 		"per_page": 6,
 		"_includes": "All published posts: Zultys Articles and Press & Company News, matching the current zultys.com/news-blog/ listing."
 	},
-
 	"whitepapers": [
 		{
 			"title": "Hybrid UC: Trends, Challenges, and Opportunities",
@@ -44,7 +39,6 @@
 			"cover_alt": "Cover of the AI Receptionist whitepaper"
 		}
 	],
-
 	"case_studies": {
 		"archive_url": "https://www.zultys.com/case-studies/",
 		"items": [
@@ -52,10 +46,10 @@
 				"name": "Princeton Orthopaedic Associates",
 				"industry": "Healthcare",
 				"headline": "Growing Medical Practice Takes Compassionate Care to New Heights With Zultys",
-				"summary": "Busy orthopedic practice with six locations across Central New Jersey, connecting every office while continuing to provide exceptional patient care.",
-				"url": "https://www.zultys.com/case-studies/princeton-orthopaedic-associates/",
+				"summary": "Busy orthopedic practice with seven locations across Central New Jersey, connecting every office while continuing to provide exceptional patient care.",
+				"url": "/case-studies/princeton-orthopaedic-associates/",
 				"photo": "case-poa",
-				"photo_alt": "Doctor reviewing information on a tablet",
+				"photo_alt": "A Princeton Orthopaedic Associates clinician fitting a patient with a cast",
 				"logo": "logo-poa",
 				"logo_alt": "Princeton Orthopaedic Associates"
 			},
@@ -81,27 +75,23 @@
 				"logo": "logo-provident",
 				"logo_alt": "Provident Funding"
 			}
-		]
+		],
+		"_note": "POA links to the redesigned case study page on staging (canonical: the zultys.com URL). The others link to zultys.com."
 	},
-
 	"releases": {
 		"heading": "Explore the Latest Zultys Releases",
 		"body": "See what’s new in Zultys system and Mobile ZAC app releases, including the latest features and enhancements.",
 		"cta": "View Software Releases",
 		"url": "https://www.zultys.com/release/"
 	},
-
 	"brand_center": {
 		"heading": "Zultys Brand Center",
 		"subheading": "Stay on Brand with Zultys",
 		"body": "The Zultys Brand Center brings together the latest logos, product images, and brand guidelines to help keep every communication accurate, consistent, and on brand.",
 		"image": "brand-guidelines",
 		"image_alt": "Pages from the Zultys Brand Guidelines: cover, logo clear space and anatomy, color palette, gradients and the Proxima Nova typeface",
-		"_downloads": "Set url (and size) when the approved file exists. With no url the tile shows as coming soon and is not a link.",
-		"resources": [
-			{"key": "guidelines", "title": "Brand Guidelines", "label": "Logo use, color, typography and gradients", "format": "PDF", "url": "", "size": ""},
-			{"key": "logos", "title": "Zultys Logos", "label": "Primary, icon and reverse logo versions", "format": "ZIP", "url": "", "size": ""},
-			{"key": "products", "title": "Product Images", "label": "Phones, ZAC and Mobile ZAC imagery", "format": "ZIP", "url": "", "size": ""}
-		]
+		"cta": "Visit Brand Center",
+		"url": "",
+		"_url": "Brand Center destination: not supplied yet. While empty the button shows but is not a link."
 	}
 }

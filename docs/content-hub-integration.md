@@ -12,7 +12,7 @@ Branch `feature/content-hub`. Staging route: `/content-hub/`.
 | 4 Whitepapers | `whitepapers` in `tools/content-hub.json` | Editor list |
 | 5 Featured Case Studies | `case_studies` in `tools/content-hub.json` (all 3 from the WordPress `case-studies` type) | Editor list |
 | 6 Software Releases | `releases` in `tools/content-hub.json` → https://www.zultys.com/release/ | Editor link |
-| 7 Brand Center | `brand_center` in `tools/content-hub.json` | Download URLs pending |
+| 7 Brand Center | `brand_center` in `tools/content-hub.json` | "Visit Brand Center" destination pending |
 
 Rebuild after any change: `python3 tools/build_content_hub.py`.
 
@@ -49,9 +49,8 @@ For production the same fields map onto WordPress without a second content store
 
 ## Pending
 
-- Brand Center downloads: no approved Brand Guidelines PDF, logo ZIP or product-image package
-  has been supplied. The tiles show "Coming soon" and are not links. Add `url` and `size` in
-  `tools/content-hub.json` when the files exist.
+- Brand Center: the "Visit Brand Center" button has no destination yet. It shows but is not a
+  working link; set `brand_center.url` in `tools/content-hub.json` when the page exists.
 - Only 3 case studies exist, so on desktop all fit and the arrows hide themselves; they appear
   on tablet and phone, or as soon as a 4th study is added.
 
@@ -67,3 +66,12 @@ Articles and press releases open the redesigned templates under `/news-blog/`, w
 tags point at the existing zultys.com URLs. Case studies, whitepapers and software releases link
 straight to zultys.com. The hub's canonical is the intended `https://www.zultys.com/content-hub/`;
 staging is served `noindex`.
+
+## Case study pages
+
+`tools/build_case_studies.py` builds `/case-studies/<slug>/` from `tools/case-studies.json`
+(currently Princeton Orthopaedic Associates). Copy comes from the revised case-study PDF
+(Nov 2026), which says **seven** locations; the zultys.com page says six and the Unified
+Communications page says eight. The web page's Quality Logo Products quotes are not used.
+The header photo is from princetonorthopaedic.com: confirm POA's permission before launch.
+Canonical: the existing zultys.com URL.

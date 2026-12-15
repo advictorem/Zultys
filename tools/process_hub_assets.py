@@ -6,7 +6,7 @@ Sources (all real Zultys assets, nothing generated):
   wp1.pdf, wp2.pdf            the two whitepaper PDFs on zultys.com: page 1 is the cover
   automotive.webp, finance.webp
                               industry photos from the redesign site (zultysredesdev, home page)
-  poa-doctor-1400.webp        POA case-study photo already on the staging site (Unified Communications)
+  poa-casting.jpg             clinician fitting a cast, from princetonorthopaedic.com (POA's own site)
   *-logo / *_600x400.jpg      case-study logos, the featured images of the case studies on zultys.com
   hero-laptop-1600.webp       ZAC on the blue laptop, already on the staging site (Unified Communications)
 
@@ -51,7 +51,7 @@ def crop32(im):
     x = (w - t) // 2
     return im.crop((x, 0, x + t, h))
 
-for f, name in (("poa-doctor-1400.webp", "case-poa"), ("automotive.webp", "case-ken-garff"), ("finance.webp", "case-provident")):
+for f, name in (("poa-casting.jpg", "case-poa"), ("automotive.webp", "case-ken-garff"), ("finance.webp", "case-provident")):
     save(crop32(Image.open(src(f)).convert("RGB")), name, [480, 675])
 for f, name in (("POA-logo.jpg", "logo-poa"), ("KenGarff_600x400.jpg", "logo-ken-garff"), ("Provident_600x400.jpg", "logo-provident")):
     im = Image.open(src(f)).convert("RGB")
