@@ -251,3 +251,4 @@
 .zcs .zcs-quote__mark { top: 96px; }
 @media (max-width: 1100px) { .zcs .zcs-quote__mark { top: 88px; } .zcs .zcs-quote blockquote { padding-top: 64px; } }
 @media (max-width: 767px) { .zcs .zcs-quote__mark { top: 80px; } .zcs .zcs-quote blockquote { padding-top: 48px; } }
+.zcs .zcs-quote::before { content: none; }
