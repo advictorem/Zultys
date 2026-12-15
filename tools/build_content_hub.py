@@ -217,7 +217,7 @@ def whitepapers(cfg):
     cards = "\n".join(f"""			<article class="zhub-paper" data-hub-reveal style="--hub-delay:{i * 90}ms">
 				<a class="zhub-paper__cover" href="{w["pdf"]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{img(w["cover"], [360, 720], 932, "(max-width: 700px) 40vw, 220px", w["cover_alt"])}</a>
 				<div class="zhub-paper__body">
-					<p class="zhub-eyebrow"><span class="zhub-pill">Whitepaper</span><span class="zhub-topic">{esc(w["presented_by"])}</span></p>
+					<p class="zhub-eyebrow"><span class="zhub-pill">Whitepaper</span></p>
 					<h3 class="zhub-paper__title">{esc(w["title"])}</h3>
 					<p class="zhub-paper__summary">{esc(w["summary"])}</p>
 					<p class="zhub-paper__meta">Published {esc(w["published"])}</p>

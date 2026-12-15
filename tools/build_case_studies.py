@@ -84,8 +84,7 @@ def page(s, more, cta):
     q = s.get("quote")
     quote = (f"""<figure class="zcs-quote" data-zcs-reveal>
 			<blockquote><p>{esc(q["text"])}</p></blockquote>
-			<figcaption><span class="zcs-quote__name">{esc(q["name"])}</span><span class="zcs-quote__title">{esc(q["title"])}</span>
-			<span class="zcs-quote__draft">Draft quote for layout, pending approval</span></figcaption>
+			<figcaption><span class="zcs-quote__name">{esc(q["name"])}</span><span class="zcs-quote__title">{esc(q["title"])}</span></figcaption>
 		</figure>""" if q else "")
     outcomes = "\n".join(f"""			<li class="zcs-outcome" data-zcs-reveal style="--zcs-delay:{i * 70}ms">
 				<span class="zcs-outcome__icon">{BIG[ic]}</span>
