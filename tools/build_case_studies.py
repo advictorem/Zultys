@@ -27,8 +27,37 @@ ICON = {
     "mobile": I('<rect x="7" y="3" width="10" height="18" rx="2.400"/><path d="M10.600 17.600h2.800"/>', "zcs-i"),
     "savings": I('<circle cx="12" cy="12" r="8.200"/><path d="M14.600 9.300c-.500-.900-1.500-1.400-2.600-1.400-1.500 0-2.600.800-2.600 2s1 1.700 2.600 2.100 2.700 1 2.700 2.200-1.200 2-2.700 2c-1.200 0-2.300-.600-2.800-1.600M12 6.400v1.500M12 16.200v1.400"/>', "zcs-i"),
     "check": I('<path d="M5 12.500l4.300 4.300L19 7"/>', "zcs-i"),
+    # same mark as the /bundles comparison table
+    "bcheck": ('<svg class="zcs-bcheck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14"/>'
+               '<path d="M5.6 10.4l2.9 2.9 5.9-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    "bx": ('<svg class="zcs-bcheck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14"/>'
+           '<path d="M7 7l6 6M13 7l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'),
     "x": I('<path d="M7 7l10 10M17 7L7 17"/>', "zcs-i"),
     "phone": I('<path d="M6.600 4h3l1.500 4-2 1.300a11 11 0 0 0 5.600 5.600l1.300-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4.600 6.200 2 2 0 0 1 6.600 4z"/>', "zcs-i"),
+}
+
+
+def big(paths):
+    return ('<svg class="zcs-big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>')
+
+
+BIG = {
+    # fax machine with a document feeding out, linked badge
+    "fax": big('<path d="M16 27V8h20l6 6v13"/><path d="M36 8v6h6"/><path d="M21 15h9M21 20h15"/>'
+               '<rect x="8" y="27" width="40" height="22" rx="4"/><path d="M15 35h14M15 41h9"/><circle cx="39" cy="35" r="1.6"/><circle cx="39" cy="41" r="1.6"/>'
+               '<path d="M16 49v6h24v-6"/><circle cx="50" cy="48" r="8"/><path d="M46.500 48l2.400 2.400 4.600-4.800"/>'),
+    # dashboard screen with bars and trend line, magnifier badge
+    "chart": big('<rect x="6" y="9" width="42" height="31" rx="4"/><path d="M20 48h14M27 40v8"/>'
+                 '<path d="M13 33v-6M20 33V22M27 33v-8M34 33V18"/><path d="M12 19l8-5 7 4 9-6"/>'
+                 '<circle cx="47" cy="45" r="8"/><path d="M53 51l5 5"/><path d="M43.500 46.500l2.500-3 2 1.600 3-3.600"/>'),
+    # phone with a call and a message bubble
+    "mobile": big('<rect x="10" y="6" width="26" height="50" rx="5"/><path d="M19 11h8M20 51h6"/>'
+                  '<path d="M17.500 24.500c0 6.500 4.500 11 11 11l2-3.500-4-2.500-2 1.500c-2-.800-3.700-2.500-4.500-4.500l1.500-2-2.500-4z"/>'
+                  '<path d="M40 14h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-9l-5 5v-5h-2a3 3 0 0 1-3-3"/><path d="M44 21h8M44 25.500h5"/>'),
+    # coin with a downward trend, price tag
+    "savings": big('<circle cx="24" cy="26" r="16"/><path d="M29 20.500c-1-1.800-2.900-2.800-5-2.800-3 0-5 1.600-5 3.900s2 3.300 5 4 5.200 1.800 5.200 4.200-2.200 3.900-5.200 3.900c-2.300 0-4.300-1.100-5.300-3M24 15v2.700M24 34.400V37"/>'
+                   '<path d="M38 44l6 6 4-4 9 9"/><path d="M51 55h6v-6"/><path d="M8 50h14"/><path d="M8 56h22"/>'),
 }
 
 
@@ -52,14 +81,20 @@ def page(s, more, cta):
         paras = "".join(f"<p>{esc(p)}</p>" for p in sec["paras"] if p != sec.get("callout_skip"))
         callout = f'<p class="zcs-callout">{esc(sec["callout"])}</p>' if sec.get("callout") else ""
         body.append(f'<section class="zcs-sec" id="{sid}" aria-labelledby="{sid}-t"><h2 id="{sid}-t">{esc(sec["title"])}</h2>{paras}{callout}</section>')
+    q = s.get("quote")
+    quote = (f"""<figure class="zcs-quote" data-zcs-reveal>
+			<blockquote><p>{esc(q["text"])}</p></blockquote>
+			<figcaption><span class="zcs-quote__name">{esc(q["name"])}</span><span class="zcs-quote__title">{esc(q["title"])}</span>
+			<span class="zcs-quote__draft">Draft quote for layout, pending approval</span></figcaption>
+		</figure>""" if q else "")
     outcomes = "\n".join(f"""			<li class="zcs-outcome" data-zcs-reveal style="--zcs-delay:{i * 70}ms">
-				<span class="zcs-outcome__icon">{ICON[ic]}</span>
+				<span class="zcs-outcome__icon">{BIG[ic]}</span>
 				<h3>{esc(t)}</h3>
 				<p>{esc(d)}</p>
 			</li>""" for i, (ic, t, d) in enumerate(s["outcomes"]))
     rows = "\n".join(f"""				<tr>
-					<td data-label="Before Zultys"><span class="zcs-mark zcs-mark--before">{ICON["x"]}</span>{esc(b)}</td>
-					<td data-label="With Zultys"><span class="zcs-mark zcs-mark--after">{ICON["check"]}</span>{esc(a)}</td>
+					<td data-label="Before Zultys"><span class="zcs-mark zcs-mark--before">{ICON["bx"]}</span>{esc(b)}</td>
+					<td data-label="With Zultys"><span class="zcs-mark zcs-mark--after">{ICON["bcheck"]}</span>{esc(a)}</td>
 				</tr>""" for b, a in s["before_after"])
     stories = "\n".join(f"""			<article class="zcs-story">
 				<div class="zcs-story__media">
@@ -126,13 +161,11 @@ def page(s, more, cta):
 		<h1 class="zcs-title">{esc(s["headline"])}</h1>
 		<p class="zcs-deck">{esc(s["deck"])}</p>
 	</div>
-	<p class="zcs-hero__credit">{esc(s["hero_credit"])}</p>
 </div>
 
 <main id="zcs-content">
 <div class="z23w-container z23w-container--wide">
 	<div class="zcs-facts">
-		<span class="zcs-facts__logo"><img src="{A}/img/{s["logo"]}.webp" alt="{esc(s["logo_alt"])}" width="320" height="121"></span>
 		<dl>{facts}</dl>
 	</div>
 </div>
@@ -140,9 +173,11 @@ def page(s, more, cta):
 <div class="z23w-container z23w-container--wide zcs-layout">
 	<article class="zcs-article">
 		{"".join(body)}
+		{quote}
 	</article>
 	<aside class="zcs-aside" aria-label="At a glance">
 		<div class="zcs-glance">
+			<img class="zcs-glance__logo" src="{A}/img/{s["logo"]}.webp" alt="{esc(s["logo_alt"])}" width="320" height="121">
 			<h2>At a Glance</h2>
 			<ul class="zcs-glance__profile">{profile}</ul>
 			<h3>Zultys Solutions Used</h3>
@@ -161,7 +196,7 @@ def page(s, more, cta):
 		<div class="zcs-compare" data-zcs-reveal>
 			<table>
 				<caption class="z23w-visually-hidden">{esc(s["short"])} before and after Zultys</caption>
-				<thead><tr><th scope="col">Before Zultys</th><th scope="col">With Zultys</th></tr></thead>
+				<thead><tr><th scope="col">Before Zultys</th><th scope="col"><span class="zcs-with">With <img src="/assets/z23w/icons/zultys-logo-white.svg" width="96" height="18" alt="Zultys"></span></th></tr></thead>
 				<tbody>
 {rows}
 				</tbody>
@@ -184,15 +219,13 @@ def page(s, more, cta):
 
 <section class="zcs-cta-wrap" aria-labelledby="zcs-cta-title">
 	<div class="z23w-container z23w-container--wide">
-		<div class="zcs-cta" data-zcs-reveal>
-			<div>
-				<h2 id="zcs-cta-title">{esc(cta["heading"])}</h2>
-				<p>{esc(cta["body"])}</p>
-			</div>
-			<div class="zcs-cta__actions">
+		<div class="zcs-cta z23w-on-dark" data-zcs-reveal>
+			<h2 id="zcs-cta-title">{esc(cta["heading"])}</h2>
+			<p>{esc(cta["body"])}</p>
+			<p class="zcs-cta__actions">
 				<a class="z23w-btn z23w-btn--gradient" href="{cta["quote"]}">Get a Quote</a>
-				<a class="zcs-cta__phone" href="tel:+1{cta["phone"].replace("-", "")}">{ICON["phone"]}Sales: {cta["phone"]}</a>
-			</div>
+				<a class="z23w-btn z23w-btn--outline-dark" href="{cta["demo"]}">Book Demo</a>
+			</p>
 		</div>
 	</div>
 </section>

@@ -159,3 +159,66 @@
 	.zcs .z23w-shell-header, .zcs .z23w-shell-footer, .zcs .zcs-more, .zcs .zcs-cta-wrap { display: none !important; }
 	.zcs-js .zcs [data-zcs-reveal] { opacity: 1; translate: none; }
 }
+
+/* ==========================================================================
+   Revision 2 (Dec 14)
+   ========================================================================== */
+.zcs { --zcs-blue: #3f71c5; }
+/* Two-line headline on desktop */
+.zcs .zcs-title { max-width: 1000px; }
+/* Facts bar without the logo */
+.zcs .zcs-facts { padding: 28px 40px; }
+.zcs .zcs-facts dl { grid-template-columns: repeat(5, auto); }
+/* At a Glance: logo on top, Zultys blue bullets, checks and rules */
+.zcs .zcs-glance__logo { display: block; width: 156px; height: auto; margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #d9e2ee; box-sizing: content-box; }
+.zcs .zcs-glance__profile li { border-bottom-color: rgba(63, 113, 197, .45); }
+.zcs .zcs-glance__profile li::before { background: var(--zcs-blue); }
+.zcs .zcs-glance__solutions li { padding: 10px 0; border-bottom: 1px solid rgba(63, 113, 197, .45); }
+.zcs .zcs-glance__solutions .zcs-i { width: 21px; height: 21px; color: var(--zcs-blue); stroke-width: 2.6; }
+/* Results icons: the line-art style of the ZAC page */
+.zcs .zcs-outcome { padding: 30px 26px; }
+.zcs .zcs-outcome__icon, .zcs .zcs-outcome:nth-child(even) .zcs-outcome__icon { display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--zcs-blue); }
+.zcs .zcs-big { display: block; width: 62px; height: 62px; }
+.zcs .zcs-outcome h3 { margin-top: 20px; font-size: 22px; line-height: 26px; }
+/* Before / With: white Zultys logo, checks as on /bundles */
+.zcs .zcs-with { display: inline-flex; align-items: center; gap: 10px; }
+.zcs .zcs-with img { display: block; width: 96px; height: auto; }
+.zcs .zcs-compare th { vertical-align: middle; }
+.zcs .zcs-mark { width: 22px; height: 22px; margin-right: 12px; background: none; vertical-align: -6px; }
+.zcs .zcs-bcheck { display: block; width: 22px; height: 22px; }
+.zcs .zcs-mark--after { color: #2e8b47; }
+.zcs .zcs-mark--before { color: #8690a2; }
+/* Customer quote */
+.zcs .zcs-quote { margin: 56px 0 0; }
+.zcs .zcs-quote blockquote { margin: 0; }
+.zcs .zcs-quote p { position: relative; margin: 0; color: var(--z26-color-navy); font-size: 31px; font-weight: 800; line-height: 39px; letter-spacing: -.025em; text-indent: -.42em; }
+.zcs .zcs-quote p::before { content: "\201C"; }
+.zcs .zcs-quote p::after { content: "\201D"; }
+.zcs .zcs-quote figcaption { margin-top: 22px; }
+.zcs .zcs-quote__name { display: block; color: var(--z26-color-navy); font-size: 17px; font-weight: 800; line-height: 22px; }
+.zcs .zcs-quote__title { display: block; margin-top: 4px; color: var(--zcs-muted); font-size: 15px; line-height: 21px; }
+.zcs .zcs-quote__draft { display: inline-block; margin-top: 12px; padding: 3px 10px; border-radius: 999px; background: #fff4d6; color: #7a5a00; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+/* More stories: industry on a dark glass pill */
+.zcs .zcs-story__industry { background: rgba(0, 0, 0, .55); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Closing call to action: the same card as /bundles, AI Receptionist and ZAC */
+.zcs .zcs-cta { position: relative; isolation: isolate; display: block; overflow: hidden; padding: 76px 48px; border-radius: 32px; background: var(--z23w-gradient-cta); box-shadow: 0 20px 50px rgba(0, 6, 64, .28); text-align: center; }
+.zcs .zcs-cta::after { position: absolute; left: 0; bottom: 0; z-index: -1; width: min(620px, 70%); aspect-ratio: 486 / 281; background: url("../../z23w/icons/zultys-mark-outline.svg") left bottom / 100% auto no-repeat; opacity: .12; content: ""; }
+.zcs .zcs-cta h2 { max-width: 760px; margin-inline: auto; font-size: 52px; line-height: 54px; letter-spacing: -.03em; }
+.zcs .zcs-cta p { max-width: 560px; margin: 18px auto 0; }
+.zcs .zcs-cta .zcs-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: none; margin-top: 32px; }
+.zcs .zcs-cta__actions .z23w-btn { min-width: 132px; }
+@media (max-width: 1100px) {
+	.zcs .zcs-facts dl { grid-template-columns: repeat(3, auto); }
+}
+@media (max-width: 767px) {
+	.zcs .zcs-facts { padding: 22px 20px; }
+	.zcs .zcs-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.zcs .zcs-quote p { font-size: 23px; line-height: 30px; }
+	.zcs .zcs-cta { padding: 56px 22px; border-radius: 26px; }
+	.zcs .zcs-cta::after { width: 110%; }
+	.zcs .zcs-cta h2 { font-size: 34px; line-height: 38px; }
+	.zcs .zcs-compare td:last-child::before { display: flex; }
+}
+.zcs .zcs-outcome__icon { margin: 0; place-items: normal; }
+.zcs .zcs-big { margin: 0; }
+.zcs .zcs-glance { border: 1px solid #e1e6ee; background: #fff; box-shadow: 0 10px 30px rgba(0, 6, 64, .06); }

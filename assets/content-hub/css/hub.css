@@ -359,3 +359,12 @@
 	.zhub .zhub-topics__more { display: none; }
 	.zhub .zhub-brand__copy .zhub-brand__sub { font-size: 26px; line-height: 30px; }
 }
+
+/* Revision 3 (Dec 14) */
+.zhub .zhub-jump a::after { bottom: 0; height: 4px; border-radius: 4px 4px 0 0; }
+.zhub .zhub-check, .zhub .zhub-check:hover, .zhub .zhub-check:has(input:checked) { border-color: transparent; background: none; }
+.zhub .zhub-check { min-height: 44px; padding: 0 6px; gap: 9px; }
+.zhub .zhub-check:hover .zhub-check__box { border-color: var(--z26-color-navy); }
+.zhub .zhub-topics__row { gap: 18px; }
+.zhub .zhub-case__industry { background: rgba(0, 0, 0, .55); color: #fff; box-shadow: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.zhub .zhub-case__name { color: #205da6; }

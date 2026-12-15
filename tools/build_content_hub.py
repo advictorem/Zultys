@@ -222,7 +222,6 @@ def whitepapers(cfg):
 					<p class="zhub-paper__summary">{esc(w["summary"])}</p>
 					<p class="zhub-paper__meta">Published {esc(w["published"])}</p>
 					<a class="z23w-btn z23w-btn--gradient zhub-btn-icon" href="{w["pdf"]}" target="_blank" rel="noopener">{ICON["download"]}Download Whitepaper<span class="z23w-visually-hidden"> (PDF, {w["pages"]} pages, {w["pdf_size"]}, opens in a new tab)</span></a>
-					<p class="zhub-paper__file" aria-hidden="true">PDF · {w["pages"]} pages · {w["pdf_size"]}</p>
 				</div>
 			</article>""" for i, w in enumerate(cfg["whitepapers"]))
     return f"""<section class="zhub-section zhub-papers" id="whitepapers" aria-labelledby="zhub-papers-title">

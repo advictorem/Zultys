@@ -8,12 +8,11 @@
 			"customer": "Princeton Orthopaedic Associates",
 			"short": "POA",
 			"industry": "Healthcare",
-			"headline": "Growing Medical Practice Takes Compassionate Care to New Heights With Zultys",
+			"headline": "Taking Compassionate Care to New Heights With Zultys",
 			"deck": "How a seven-location orthopedic practice replaced an aging phone system and scattered fax machines with one connected Zultys platform.",
 			"_deck_status": "Proposed summary line (not in the PDF).",
 			"hero": "poa-hero",
 			"hero_alt": "A Princeton Orthopaedic Associates clinician fitting a patient's arm with a cast",
-			"hero_credit": "Photo: Princeton Orthopaedic Associates",
 			"logo": "logo-poa-320",
 			"logo_alt": "Princeton Orthopaedic Associates",
 			"facts": [
@@ -117,7 +116,14 @@
 					"Unreliable cellphone reception inside some buildings",
 					"Dramatically improved cell reception inside their buildings"
 				]
-			]
+			],
+			"_headline_status": "Shortened from the PDF title \"Growing Medical Practice Takes Compassionate Care to New Heights With Zultys\" so it fits on two lines.",
+			"quote": {
+				"text": "Zultys connected every one of our locations on one platform. Our physicians can reach patients from anywhere without giving out their personal numbers, and for the first time we can see exactly how our call center is performing.",
+				"name": "[Name]",
+				"title": "[Title], Princeton Orthopaedic Associates",
+				"_status": "DRAFT written for layout. Not a real quote: needs POA's wording and approval, with the speaker's name and title, before launch."
+			}
 		}
 	],
 	"more_stories": [
@@ -145,6 +151,6 @@
 		"body": "Talk with a Zultys expert about unified communications, integrated fax and analytics for your organization.",
 		"_status": "Proposed CTA copy.",
 		"quote": "https://zultysredesdev.wpenginepowered.com/get-a-quote/",
-		"phone": "888-985-8971"
+		"demo": "https://zultysredesdev.wpenginepowered.com/request-demo/"
 	}
 }
