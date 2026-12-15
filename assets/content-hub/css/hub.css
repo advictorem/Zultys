@@ -361,7 +361,7 @@
 }
 
 /* Revision 3 (Dec 14) */
-.zhub .zhub-jump a::after { bottom: 0; height: 4px; border-radius: 4px 4px 0 0; }
+.zhub .zhub-jump a::after { bottom: 0; height: 4px; border-radius: 0; background: #2a73cb; }
 .zhub .zhub-check, .zhub .zhub-check:hover, .zhub .zhub-check:has(input:checked) { border-color: transparent; background: none; }
 .zhub .zhub-check { min-height: 44px; padding: 0 6px; gap: 9px; }
 .zhub .zhub-check:hover .zhub-check__box { border-color: var(--z26-color-navy); }
