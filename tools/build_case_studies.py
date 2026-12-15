@@ -83,6 +83,8 @@ def page(s, more, cta):
         body.append(f'<section class="zcs-sec" id="{sid}" aria-labelledby="{sid}-t"><h2 id="{sid}-t">{esc(sec["title"])}</h2>{paras}{callout}</section>')
     q = s.get("quote")
     quote = (f"""<figure class="zcs-quote" data-zcs-reveal>
+			<p class="zcs-quote__eyebrow">Customer Testimonial</p>
+			<img class="zcs-quote__mark" src="/assets/case-studies/img/quote-mark.svg" width="78" height="60" alt="">
 			<blockquote><p>{esc(q["text"])}</p></blockquote>
 			<figcaption><span class="zcs-quote__name">{esc(q["name"])}</span><span class="zcs-quote__title">{esc(q["title"])}</span></figcaption>
 		</figure>""" if q else "")
