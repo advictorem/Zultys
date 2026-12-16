@@ -9,7 +9,8 @@ Usage: python3 tools/build_uc_page.py
 - Header and footer come from the Z 23W template's staging shell (dark
   variant, unchanged apart from the Get a Quote link).
 - Module 4's layers and their positions come from
-  assets/unified-communications/img/layers/layers.json (tools/make_uc_layers.py).
+  assets/unified-communications/img/layers/layers.json (tools/make_uc_layers_v2.py,
+  cut from the updated UI artwork supplied Dec 16 2026).
 """
 import html
 import json
@@ -101,13 +102,13 @@ CARDS = [
 # each group is scaled and placed as a whole (scale, left %, top % of stage).
 PORTRAIT_HEIGHT = 1.34  # stage height as a multiple of its width
 GROUPS = {
-    "window": (["presence", "desktop", "chat", "sparkles"], 1.19, 2, 2.5),
-    "phone": (["recording", "transcription", "call", "phone"], 1.62, 1.5, 49.5),
-    "voicemail": (["voicemail"], 1.9, 63, 66),
-    "fax": (["fax"], 1.9, 81, 66.5),
+    "window": (["transcript", "player", "desktop", "chat", "sparkles"], 0.98, 1, 1),
+    "phone": (["phone", "call"], 1.9, 1, 34),
+    "voicemail": (["voicemail"], 2.2, 70, 68),
+    "fax": (["fax"], 2.2, 70, 82),
 }
-# Entrance order (brief 7C): desktop, phone, presence, notifications, icons, sparkles
-ORDER = ["desktop", "phone", "presence", "recording", "transcription", "call", "chat", "voicemail", "fax", "sparkles"]
+# Entrance order: desktop, phone, transcript, playback, icons, sparkles
+ORDER = ["desktop", "phone", "transcript", "player", "call", "chat", "voicemail", "fax", "sparkles"]
 
 
 def icon(name, cls="zuc-icon"):
@@ -267,8 +268,8 @@ def build():
 
 <!-- =====================================================================
      MODULE 4: ONE PLATFORM (fixed feature list + layered ZAC showcase)
-     The list is static content. The showcase is ten separate layers cut
-     from the supplied Unified-Communications artwork; they fade up in
+     The list is static content. The showcase is nine separate layers cut
+     from the supplied updated UI artwork; they fade up in
      sequence once, when the panel scrolls into view, and then stay put.
      ===================================================================== -->
 <section class="zuc-platform" aria-labelledby="zuc-platform-title">
@@ -288,7 +289,7 @@ def build():
 				</div>
 			</div>
 			<div class="zuc-showcase">
-				<div class="zuc-stage" style="--ratio:{ratio};--portrait:1 / {PORTRAIT_HEIGHT}" data-zuc-stage role="img" aria-label="ZAC across devices: a desktop text conversation with a customer, a video call on Mobile ZAC, a team presence list showing who is available, notices that call recording and transcription have started, and call, chat, voicemail and fax icons">
+				<div class="zuc-stage" style="--ratio:{ratio};--portrait:1 / {PORTRAIT_HEIGHT}" data-zuc-stage role="img" aria-label="ZAC across devices: a desktop text conversation with a customer that includes photos, a call transcript, call recording playback synced with the transcript, a video call on Mobile ZAC, and call, chat, voicemail and fax icons">
 					{layers}
 				</div>
 			</div>

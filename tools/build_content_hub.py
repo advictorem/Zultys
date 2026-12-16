@@ -39,8 +39,8 @@ TYPE_LABEL = {"article": "Article", "press": "Press Release"}
 READ_LABEL = {"article": "Read Article", "press": "Read Press Release"}
 
 JUMP = [("featured", "Featured"), ("press-releases", "Press Releases"), ("all-posts", "All Posts"),
-        ("whitepapers", "Whitepapers"), ("case-studies", "Case Studies"),
-        ("software-releases", "Software Releases"), ("brand-center", "Brand Center")]
+        ("case-studies", "Case Studies"), ("software-releases", "Software Releases"),
+        ("whitepapers", "Whitepapers"), ("brand-center", "Brand Center")]
 
 
 def img(name, widths, height_for, sizes, alt, cls="", lazy=True):
@@ -385,8 +385,8 @@ def main():
     cfg = json.load(open(os.path.join(HERE, "content-hub.json"), encoding="utf-8"))
     for p in posts:
         p["topic"] = tax["topics"][p["slug"]]
-    body = "\n\n".join([featured(posts, cfg), press(posts, cfg), all_posts(posts, cfg), whitepapers(cfg),
-                        case_studies(cfg), releases(cfg), brand(cfg)])
+    body = "\n\n".join([featured(posts, cfg), press(posts, cfg), all_posts(posts, cfg), case_studies(cfg),
+                        releases(cfg), whitepapers(cfg), brand(cfg)])
     bn.write("content-hub/index.html", page(cfg, body))
     print("content-hub/index.html:", len(posts), "posts,", len(cfg["whitepapers"]), "whitepapers,",
           len(cfg["case_studies"]["items"]), "case studies")
