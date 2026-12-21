@@ -1,0 +1,245 @@
+/* --------------------------------------------------------------------------
+   Zultys Software Releases (/release/)
+   Scoped to .zrel. Builds on z23w.css (tokens, buttons), staging-shell.css
+   (light header/footer) and news.css (search field, selects, count, clear,
+   empty state). The blue modules reuse the Content Hub releases banner
+   (gradient-cta, 26px radius, ring motif); the archive reuses the Enhanced
+   Bundles accordion (row lines, chevrons, Expand all control).
+   -------------------------------------------------------------------------- */
+.zrel {
+	--zr-muted: #4d5770;
+	--zr-line: #e1e6ee;
+	--zr-surface: #f5f7fa;
+	--zr-link: #205da6;
+	--zr-radius: 16px;
+	--zr-space: clamp(56px, 7vw, 96px);
+}
+.zrel .zrel-i { width: 20px; height: 20px; flex: none; }
+
+/* ---------- Module 1: introduction ---------- */
+.zrel .zrel-intro { padding: 54px 0 26px; }
+.zrel .zrel-title { margin: 0; color: var(--z26-color-navy); font-size: 64px; font-weight: 800; line-height: 64px; letter-spacing: -.035em; text-wrap: balance; }
+.zrel .zrel-lead { max-width: 680px; margin-top: 16px; color: var(--zr-muted); font-size: 20px; line-height: 29px; letter-spacing: -.01em; text-wrap: pretty; }
+
+/* ---------- Module 2: search and filters ---------- */
+.zrel .zrel-filters { padding-bottom: 30px; }
+.zrel .zrel-search { max-width: 760px; }
+.zrel .zrel-search input { height: 54px; padding-right: 52px; font-size: 17px; }
+.zrel .zrel-search input::-webkit-search-cancel-button { display: none; }
+.zrel .zrel-search input:placeholder-shown { padding-right: 16px; }
+.zrel .zrel-search__clear { position: absolute; top: 50%; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; translate: 0 -50%; border: 0; border-radius: 50%; background: none; color: var(--zr-muted); cursor: pointer; }
+.zrel .zrel-search__clear:hover { background: var(--zr-surface); color: var(--z26-color-navy); }
+.zrel .zrel-search__clear .zrel-i { width: 18px; height: 18px; }
+
+.zrel .zrel-cats { position: relative; margin-top: 22px; }
+.zrel .zrel-cats__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.zrel .zrel-chip {
+	display: inline-flex; flex: none; align-items: center; gap: 0;
+	min-height: 44px; padding: 0 18px;
+	border: 1px solid #c9d2df; border-radius: 999px;
+	background: #fff; color: var(--z26-color-navy);
+	font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
+	cursor: pointer;
+	transition: border-color 160ms ease, background-color 160ms ease, padding 160ms ease;
+}
+.zrel .zrel-chip:hover { border-color: var(--z26-color-navy); }
+.zrel .zrel-chip__check { width: 0; height: 16px; opacity: 0; stroke-width: 2.4; transition: width 160ms ease, opacity 160ms ease, margin 160ms ease; }
+/* Active: light Zultys blue, navy border, bold label and a check mark (not color alone) */
+.zrel .zrel-chip[aria-pressed="true"] { padding-left: 14px; border-color: var(--z26-color-navy); background: #e3eefa; font-weight: 700; }
+.zrel .zrel-chip[aria-pressed="true"] .zrel-chip__check { width: 16px; margin-right: 7px; opacity: 1; }
+
+.zrel .zrel-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 28px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--zr-line); }
+.zrel .zrel-selects { display: flex; gap: 14px; }
+.zrel .zrel-selects select { min-width: 170px; }
+.zrel .zrel-status { display: flex; align-items: center; gap: 18px; min-height: 44px; }
+.zrel .zrel-count { margin: 0; font-weight: 600; }
+
+/* ---------- Module 3: release modules ---------- */
+.zrel .zrel-list { padding-bottom: var(--zr-space); }
+.zrel .zrel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
+.zrel .zrel-item { display: flex; min-width: 0; }
+.zrel .zrel-item[hidden] { display: none; }
+
+.zrel .zrel-card {
+	position: relative;
+	display: flex; flex-direction: column;
+	width: 100%;
+	overflow: hidden;
+	border-radius: var(--z23w-radius-card);
+	background: var(--z23w-gradient-cta);
+	color: #fff;
+	isolation: isolate;
+}
+.zrel .zrel-card__copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 30px 32px 32px; }
+.zrel .zrel-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: #c9d8ee; font-size: 14px; font-weight: 600; line-height: 20px; }
+.zrel .zrel-card__latest { display: none; padding: 3px 10px; border-radius: 999px; background: var(--z23w-gradient-action); color: var(--z26-color-navy); font-size: 12px; font-weight: 800; line-height: 18px; letter-spacing: .06em; text-transform: uppercase; }
+.zrel .zrel-card__title { margin: 10px 0 0; color: #fff; font-size: 24px; font-weight: 800; line-height: 29px; letter-spacing: -.02em; text-wrap: pretty; }
+.zrel .zrel-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.zrel .zrel-tags li { padding: 3px 10px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; color: #fff; font-size: 12.5px; font-weight: 700; line-height: 18px; letter-spacing: .01em; }
+.zrel .zrel-card__excerpt {
+	display: -webkit-box; overflow: hidden;
+	margin: 14px 0 0; color: #dbe6f6; font-size: 16px; line-height: 24px;
+	-webkit-line-clamp: 3; -webkit-box-orient: vertical;
+}
+.zrel .zrel-card__cta { margin-top: auto; }
+.zrel .zrel-card__excerpt { margin-bottom: 24px; }
+.zrel .zrel-card__cta::after { position: absolute; inset: 0; z-index: 1; content: ""; } /* whole module is the link target */
+.zrel .zrel-card__cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.zrel .zrel-card__media { display: flex; align-items: flex-end; justify-content: center; order: -1; height: 210px; padding: 26px 32px 0; }
+.zrel .zrel-card__media img { display: block; width: auto; max-width: 100%; height: auto; max-height: 100%; filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .3)); transition: translate 400ms var(--z23w-ease); }
+.zrel .zrel-card:hover .zrel-card__media img { translate: 0 -4px; }
+/* Ring motif from the Content Hub banner, on every module */
+.zrel .zrel-card::before {
+	position: absolute; top: -30%; right: -25%; z-index: -1;
+	width: 90%; aspect-ratio: 1; border-radius: 50%;
+	background: repeating-radial-gradient(circle, transparent 0 34px, rgba(255, 255, 255, .09) 34px 35.5px);
+	-webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+	mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+	content: "";
+}
+
+/* Large featured layout: first visible module when sorted newest first */
+.zrel .zrel-item.is-featured { grid-column: 1 / -1; }
+.zrel .is-featured .zrel-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 380px; }
+.zrel .is-featured .zrel-card__copy { justify-content: center; padding: 56px 24px 56px 64px; }
+.zrel .is-featured .zrel-card__title { max-width: 560px; font-size: 42px; line-height: 46px; letter-spacing: -.03em; }
+.zrel .is-featured .zrel-card__meta { font-size: 15px; }
+.zrel .is-featured .zrel-card__excerpt { max-width: 520px; font-size: 18px; line-height: 27px; }
+.zrel .is-featured .zrel-card__cta { margin-top: 0; }
+.zrel .is-featured .zrel-card__excerpt { margin-bottom: 30px; }
+.zrel .is-featured .zrel-card__media { order: 0; height: 100%; max-height: 420px; padding: 40px 48px 40px 8px; align-items: center; }
+.zrel .is-featured .zrel-card::before { top: -40%; right: -12%; width: 70%; }
+.zrel .is-featured.is-newest .zrel-card__latest { display: inline-block; }
+
+/* Text-only variant for a release without artwork */
+.zrel .zrel-card--text .zrel-card__copy { padding-top: 34px; }
+
+.zrel .zrel-none { margin-top: 4px; padding: 26px 28px; border-radius: var(--zr-radius); background: var(--zr-surface); color: var(--zr-muted); font-size: 16px; line-height: 24px; }
+.zrel .zrel-none p { margin: 0; }
+.zrel .zrel-none__hint { margin-top: 4px !important; }
+.zrel .zrel-none__hint a { color: var(--zr-link); font-weight: 700; }
+.zrel .zrel-empty__title { margin: 0 0 4px; color: var(--z26-color-navy); font-size: 22px; font-weight: 800; line-height: 28px; }
+.zrel .zrel-empty p { margin: 0; }
+
+.zrel .zrel-more { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 40px; }
+.zrel .zrel-more[hidden] { display: none; }
+.zrel .zrel-more__btn { border-color: #c9d2df; }
+.zrel .zrel-more__count { margin: 0; color: var(--zr-muted); font-size: 14px; }
+
+/* ---------- Module 4: Other Release Notes (Bundles accordion pattern) ---------- */
+.zrel .zrel-archive { padding: var(--zr-space) 0; background: var(--zr-surface); }
+.zrel .zrel-archive__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 26px; }
+.zrel .zrel-archive__title { margin: 0; color: var(--z26-color-navy); font-size: 44px; font-weight: 800; line-height: 48px; letter-spacing: -.03em; }
+.zrel .zrel-expand {
+	display: inline-flex; align-items: center; gap: 8px;
+	min-height: 44px; padding: 0 2px;
+	border: 0; background: none;
+	color: var(--z26-color-navy); font: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0;
+	text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+	cursor: pointer; transition: text-decoration-color 160ms ease;
+}
+.zrel .zrel-expand:hover { text-decoration-color: currentColor; }
+.zrel .zrel-expand__icon { width: 16px; height: 16px; transition: rotate 200ms var(--z23w-ease); }
+.zrel .zrel-expand.is-all-open .zrel-expand__icon { rotate: 180deg; }
+
+.zrel .zrel-years { overflow: hidden; border: 1px solid var(--zr-line); border-radius: var(--z23w-radius-card); background: #fff; }
+.zrel .zrel-year + .zrel-year { border-top: 1px solid var(--zr-line); }
+.zrel .zrel-year[hidden] { display: none; }
+.zrel .zrel-year__head { margin: 0; }
+.zrel .zrel-year__btn {
+	display: flex; align-items: center; gap: 16px;
+	width: 100%; min-height: 72px; padding: 14px 28px;
+	border: 0; background: #fff;
+	color: var(--z26-color-navy); font: inherit; text-align: left; letter-spacing: 0;
+	cursor: pointer; transition: background-color 160ms ease;
+}
+.zrel .zrel-year__btn:hover { background: #f8fafc; }
+.zrel .zrel-year__btn:focus-visible { outline-offset: -3px; border-radius: 8px; }
+.zrel .zrel-year__name { font-size: 20px; font-weight: 700; line-height: 24px; letter-spacing: -.02em; }
+.zrel .zrel-year__count { color: var(--zr-muted); font-size: 14px; font-weight: 600; }
+.zrel .zrel-chevron { flex: none; width: 13px; height: 8px; margin-left: auto; color: var(--z26-color-navy); rotate: 180deg; transition: rotate 200ms var(--z23w-ease); }
+.zrel [data-collapsed] .zrel-chevron { rotate: 0deg; }
+.zrel .zrel-rows { margin: 0; padding: 0; border-top: 1px solid var(--zr-line); list-style: none; }
+.zrel .zrel-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px 28px; }
+.zrel .zrel-row[hidden] { display: none; }
+.zrel .zrel-row + .zrel-row { border-top: 1px solid var(--zr-line); }
+.zrel .zrel-row__main { min-width: 0; }
+.zrel .zrel-row__title { margin: 0; color: var(--z26-color-navy); font-size: 17px; font-weight: 700; line-height: 24px; letter-spacing: -.01em; text-wrap: pretty; }
+.zrel .zrel-row__meta { margin: 4px 0 0; color: var(--zr-muted); font-size: 14px; line-height: 20px; }
+.zrel .zrel-tags--light { margin-top: 10px; }
+.zrel .zrel-tags--light li { border-color: #c9d2df; background: #fff; color: var(--z26-color-navy); font-size: 12px; }
+.zrel .zrel-row__link { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 44px; color: var(--zr-link); font-size: 15px; font-weight: 700; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 160ms ease; }
+.zrel .zrel-row__link:hover { text-decoration-color: currentColor; }
+.zrel .zrel-row__link .znews-i { width: 18px; height: 18px; transition: translate 200ms var(--z23w-ease); }
+.zrel .zrel-row__link:hover .znews-i { translate: 3px 0; }
+.zrel .zrel-archive__none { margin: 16px 0 0; color: var(--zr-muted); font-size: 16px; }
+
+/* ---------- Module 5: archived ZAC versions ---------- */
+.zrel .zrel-zac { padding: var(--zr-space) 0; }
+.zrel .zrel-zac__panel { display: flex; align-items: center; gap: 22px 28px; padding: 32px 40px; border: 1px solid var(--zr-line); border-radius: var(--z23w-radius-card); background: var(--zr-surface); }
+.zrel .zrel-zac__icon { display: grid; flex: none; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: #fff; color: #3f71c5; box-shadow: 0 2px 10px rgba(0, 6, 64, .08); }
+.zrel .zrel-zac__icon .zrel-i { width: 28px; height: 28px; stroke-width: 1.7; }
+.zrel .zrel-zac__copy { flex: 1; min-width: 0; }
+.zrel .zrel-zac__title { margin: 0; color: var(--z26-color-navy); font-size: 26px; font-weight: 800; line-height: 31px; letter-spacing: -.02em; }
+.zrel .zrel-zac__copy p { margin: 6px 0 0; color: var(--zr-muted); font-size: 17px; line-height: 25px; }
+
+/* ---------- Motion: subtle entrance only ---------- */
+@media (prefers-reduced-motion: no-preference) {
+	.zrel-js .zrel .zrel-item.is-entering { animation: zrel-in 420ms var(--z23w-ease) both; }
+	@keyframes zrel-in { from { opacity: 0; translate: 0 10px; } }
+}
+@media (prefers-reduced-motion: reduce) {
+	.zrel .zrel-card__media img, .zrel .zrel-chevron, .zrel .zrel-expand__icon, .zrel .zrel-chip, .zrel .zrel-chip__check { transition: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+	.zrel .zrel-title { font-size: 54px; line-height: 56px; }
+	.zrel .is-featured .zrel-card__copy { padding: 48px 16px 48px 44px; }
+	.zrel .is-featured .zrel-card__title { font-size: 36px; line-height: 40px; }
+	.zrel .is-featured .zrel-card__media { padding: 32px 32px 32px 0; }
+}
+@media (max-width: 900px) {
+	.zrel .zrel-grid { gap: 22px; }
+	.zrel .is-featured .zrel-card { grid-template-columns: 1fr; min-height: 0; }
+	.zrel .is-featured .zrel-card__copy { padding: 8px 40px 40px; }
+	.zrel .is-featured .zrel-card__media { order: -1; height: 300px; padding: 36px 40px 18px; }
+	.zrel .zrel-card__copy { padding: 26px 26px 28px; }
+	.zrel .zrel-card__media { height: 200px; padding: 22px 26px 0; }
+	.zrel .zrel-archive__title { font-size: 38px; line-height: 42px; }
+}
+@media (max-width: 767px) {
+	.zrel .zrel-intro { padding: 34px 0 20px; }
+	.zrel .zrel-title { font-size: 40px; line-height: 43px; }
+	.zrel .zrel-lead { font-size: 17px; line-height: 25px; }
+	.zrel .zrel-search { max-width: none; }
+	.zrel .zrel-search input { height: 50px; padding-left: 42px; font-size: 15px; }
+	.zrel .zrel-search .znews-i { left: 14px; }
+	.zrel .zrel-card__excerpt { -webkit-line-clamp: 2; margin-bottom: 20px; }
+	/* Chips scroll sideways on phones */
+	.zrel .zrel-cats { margin-inline: calc(var(--z23w-gutter) * -1); }
+	.zrel .zrel-cats__row { flex-wrap: nowrap; overflow-x: auto; padding: 2px var(--z23w-gutter) 6px; scroll-padding-inline: var(--z23w-gutter); scrollbar-width: none; }
+	.zrel .zrel-cats__row::-webkit-scrollbar { display: none; }
+	.zrel .zrel-cats::after { position: absolute; top: 0; right: 0; bottom: 6px; width: 36px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff); content: ""; pointer-events: none; }
+	.zrel .zrel-bar { align-items: stretch; flex-direction: column; gap: 14px; }
+	.zrel .zrel-selects { width: 100%; }
+	.zrel .zrel-selects .znews-select { flex: 1 1 0; min-width: 0; }
+	.zrel .zrel-selects select { width: 100%; min-width: 0; }
+	.zrel .zrel-status { justify-content: space-between; }
+	.zrel .zrel-grid { grid-template-columns: 1fr; gap: 18px; }
+	.zrel .zrel-card__title { font-size: 21px; line-height: 26px; }
+	.zrel .is-featured .zrel-card__title { font-size: 28px; line-height: 32px; }
+	.zrel .is-featured .zrel-card__excerpt { font-size: 16px; line-height: 24px; }
+	.zrel .is-featured .zrel-card__copy { padding: 4px 24px 30px; }
+	.zrel .is-featured .zrel-card__media { height: 210px; padding: 24px 24px 12px; }
+	.zrel .is-featured .zrel-card__excerpt { -webkit-line-clamp: 3; }
+	.zrel .zrel-card__copy { padding: 22px 22px 26px; }
+	.zrel .zrel-card__media { height: 140px; padding: 18px 22px 0; }
+	.zrel .zrel-archive__title { font-size: 31px; line-height: 35px; }
+	.zrel .zrel-year__btn { min-height: 64px; padding: 12px 18px; }
+	.zrel .zrel-year__name { font-size: 18px; }
+	.zrel .zrel-row { align-items: flex-start; flex-direction: column; gap: 6px; padding: 18px; }
+	.zrel .zrel-row__title { font-size: 16px; line-height: 22px; }
+	.zrel .zrel-zac__panel { align-items: flex-start; flex-direction: column; padding: 28px 24px; }
+	.zrel .zrel-zac__title { font-size: 22px; line-height: 27px; }
+}
