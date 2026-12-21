@@ -1,7 +1,7 @@
 /* Zultys Software Releases (/release/)
-   Search, category, year and sort work together on the whole archive: the
+   Search, category and year work together on the whole archive: the
    release modules (Module 3) and Other Release Notes (Module 4). State lives in
-   the URL (?search=&category=a,b&year=&sort=oldest) so a filtered view can be
+   the URL (?search=&category=a,b&year=) so a filtered view can be
    bookmarked or shared; Back/Forward restore it. Every release is already in the
    HTML, so with JavaScript off the full list still shows. */
 (function () {
@@ -16,7 +16,7 @@
 
 	var q = $('[data-rel-q]'), qClear = $('[data-rel-q-clear]');
 	var boxes = $$('[data-rel-cat]'), fBtn = $('[data-rel-filter-btn]'), fMenu = $('[data-rel-filter-menu]'), fValue = $('[data-rel-filter-value]'), fWrap = $('[data-rel-filter]');
-	var yearSel = $('[data-rel-year]'), sortBtn = $('[data-rel-sort]');
+	var yearSel = $('[data-rel-year]');
 	var count = $('[data-rel-count]'), clears = $$('[data-rel-clear]');
 	var grid = $('[data-rel-grid]'), more = $('[data-rel-more]'), moreWrap = $('[data-rel-more-wrap]');
 	var noneCurrent = $('[data-rel-none-current]'), olderHint = $('[data-rel-older-hint]'), empty = $('[data-rel-empty]');
@@ -36,7 +36,7 @@
 	var legacy = DATA.items.filter(function (r) { return r.l; });
 	var newest = grid.getAttribute('data-newest');
 
-	var state = { search: '', cats: [], year: '', sort: 'newest' };
+	var state = { search: '', cats: [], year: '' };
 	var shown = 1 + PER;
 
 	/* ---------------- Search ---------------- */
@@ -70,9 +70,9 @@
 		return m ? m(r) : true;
 	}
 	function sorted(list) {
-		return list.slice().sort(function (a, b) { return state.sort === 'oldest' ? (a.d < b.d ? -1 : a.d > b.d ? 1 : 0) : (a.d < b.d ? 1 : a.d > b.d ? -1 : 0); });
+		return list.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
 	}
-	function active() { return !!(state.search || state.cats.length || state.year || state.sort !== 'newest'); }
+	function active() { return !!(state.search || state.cats.length || state.year); }
 	function filtering() { return !!(state.search || state.cats.length || state.year); }
 
 	/* ---------------- Render ---------------- */
@@ -83,9 +83,8 @@
 		var old = sorted(legacy.filter(function (r) { return matches(r, m); }));
 		var total = cur.length + old.length;
 
-		// Module 3: reorder the existing list items, feature the first when newest-first.
-		var feature = state.sort === 'newest';
-		var limit = feature ? shown : shown - 1;
+		// Module 3: reorder the existing list items, newest first.
+		var limit = shown;
 		current.forEach(function (r) { r.el.hidden = true; r.el.classList.remove('is-newest'); });
 		cur.forEach(function (r, i) {
 			grid.appendChild(r.el);
@@ -95,13 +94,13 @@
 				if (wasHidden && opts.animate && !reduce.matches) { r.el.classList.remove('is-entering'); void r.el.offsetWidth; r.el.classList.add('is-entering'); }
 			}
 		});
-		if (feature && cur[0] && cur[0].id === newest) cur[0].el.classList.add('is-newest');
+		if (cur[0] && cur[0].id === newest) cur[0].el.classList.add('is-newest');
 		moreWrap.hidden = cur.length <= limit;
 
 		// Module 4: rows by year; while filtering, open the years that have matches.
 		var oldIds = {}; old.forEach(function (r) { oldIds[r.id] = 1; });
 		legacy.forEach(function (r) { r.el.hidden = !oldIds[r.id]; });
-		var yearsOrder = years.slice().sort(function (a, b) { var x = a.dataset.year, y = b.dataset.year; return state.sort === 'oldest' ? x - y : y - x; });
+		var yearsOrder = years.slice().sort(function (a, b) { var x = a.dataset.year, y = b.dataset.year; return y - x; });
 		yearsOrder.forEach(function (sec) {
 			var list = $('.zrel-rows', sec);
 			sorted(legacy.filter(function (r) { return r.el.parentNode === list; })).forEach(function (r) { list.appendChild(r.el); });
@@ -158,14 +157,12 @@
 		state.search = (p.get('search') || '').trim();
 		var y = p.get('year') || '';
 		state.year = $$('option', yearSel).some(function (o) { return o.value === y; }) ? y : '';
-		state.sort = p.get('sort') === 'oldest' ? 'oldest' : 'newest';
 	}
 	function writeURL(push) {
 		var p = new URLSearchParams();
 		if (state.cats.length) p.set('category', state.cats.join(','));
 		if (state.year) p.set('year', state.year);
 		if (state.search) p.set('search', state.search);
-		if (state.sort !== 'newest') p.set('sort', state.sort);
 		var s = p.toString().replace(/%2C/g, ',');
 		var url = location.pathname + (s ? '?' + s : '') + location.hash;
 		if (url === location.pathname + location.search + location.hash) return;
@@ -176,11 +173,6 @@
 		boxes.forEach(function (b) { b.checked = state.cats.indexOf(b.value) !== -1; });
 		fValue.textContent = !state.cats.length ? 'All Categories' : state.cats.length === 1 ? DATA.cats[state.cats[0]] : state.cats.length + ' selected';
 		yearSel.value = state.year;
-		// Arrow button: down arrow dark = newest first, up arrow dark = oldest first.
-		var old = state.sort === 'oldest';
-		sortBtn.setAttribute('data-sort', state.sort);
-		sortBtn.title = old ? 'Oldest first' : 'Newest first';
-		sortBtn.setAttribute('aria-label', old ? 'Sorted oldest first. Switch to newest first' : 'Sorted newest first. Switch to oldest first');
 	}
 	function apply(push, autoOpen) {
 		shown = 1 + PER;
@@ -222,10 +214,9 @@
 		});
 	});
 	yearSel.addEventListener('change', function () { state.year = yearSel.value; apply(true); });
-	sortBtn.addEventListener('click', function () { state.sort = state.sort === 'oldest' ? 'newest' : 'oldest'; apply(true, false); });
 	clears.forEach(function (b) {
 		b.addEventListener('click', function () {
-			state = { search: '', cats: [], year: '', sort: 'newest' };
+			state = { search: '', cats: [], year: '' };
 			q.value = '';
 			apply(true);
 			years.forEach(function (s) { setYear(s, true); });

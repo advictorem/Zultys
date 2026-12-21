@@ -38,7 +38,6 @@ ICON = {
     "chev": '<svg class="zrel-chevron" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "expand": '<svg class="zrel-expand__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l4 4 4-4M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "archive": I('<rect x="3.400" y="4.400" width="17.200" height="4.400" rx="1.200"/><path d="M5 8.800v9.400a1.600 1.600 0 0 0 1.600 1.600h10.800a1.600 1.600 0 0 0 1.600-1.600V8.800M12 11.600v5.200M9.600 14.600l2.400 2.400 2.400-2.400"/>', "zrel-i"),
-    "sort": '<svg class="zrel-sort__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="zrel-sort__up" d="M7.500 20V4M3.500 8l4-4 4 4"/><path class="zrel-sort__down" d="M16.500 4v16M12.500 16l4 4 4-4"/></svg>',
     "rss": I('<path d="M5 11.200a7.800 7.800 0 0 1 7.800 7.800M5 5a14 14 0 0 1 14 14"/><circle cx="6.200" cy="17.800" r="1.400" fill="currentColor" stroke="none"/>', "zrel-i"),
     "prev": I('<path d="M15 5.500L8.500 12 15 18.500"/>', "zrel-i"),
     "next": I('<path d="M9 5.500L15.500 12 9 18.500"/>', "zrel-i"),
@@ -276,8 +275,8 @@ def page(data, cats, items):
 	</div>
 </section>
 
-<!-- Module 2: Filter By (left), search (centre), Sort and Year (right). Works on the full
-     archive. URL keys: ?search= &category=a,b &year= &sort=oldest -->
+<!-- Module 2: Filter By (left), search (centre), Year (right). Works on the full
+     archive. URL keys: ?search= &category=a,b &year= -->
 <section class="zrel-filters" aria-label="Search and filter releases">
 	<div class="z23w-container z23w-container--wide">
 		<div class="zrel-tools">
@@ -293,7 +292,6 @@ def page(data, cats, items):
 				<button class="zrel-search__clear" type="button" aria-label="Clear search" hidden data-rel-q-clear>{ICON["x"]}</button>
 			</form>
 			<div class="zrel-selects">
-				<div class="znews-select zrel-sort"><span class="zrel-filter__label" aria-hidden="true">Sort</span><button class="zrel-sort__btn" type="button" data-rel-sort data-sort="newest" aria-label="Sorted newest first. Switch to oldest first" title="Newest first">{ICON["sort"]}</button></div>
 				<div class="znews-select"><label for="zrel-year">Year</label><select id="zrel-year" data-rel-year>{year_opts}</select></div>
 			</div>
 		</div>

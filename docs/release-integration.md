@@ -11,7 +11,7 @@ Redesign of https://www.zultys.com/release/ for the staging site. Branch: `featu
 | `tools/release-taxonomy.json` | The seven filter categories, WordPress term mapping, verified additions |
 | `tools/build_release_page.py` | Builds `release/index.html`, artwork and the search index |
 | `assets/release/css/release.css` | Page styles, scoped to `.zrel` |
-| `assets/release/js/release.js` | Search, filters, sort, URL state, Load More, accordion |
+| `assets/release/js/release.js` | Search, filters, URL state, Load More, accordion |
 | `assets/release/data/search-index.json` | Release body text, fetched on the first search |
 | `assets/release/img/` | Release artwork (WebP, 640 and 1200 wide) |
 
@@ -43,19 +43,19 @@ The FILTER BY menu lists the original WordPress `product` terms exactly as tagge
 zultys.com/release: ZAC, Mobile ZAC, MX Release, MX Report, MX Web Administrator, ZAC for Teams,
 Zultys for Outlook, LDAP, AI Receptionist. Nothing is added, merged or renamed;
 `tools/release-taxonomy.json` only sets the menu order. The ten Other Release Notes entries have
-no terms on zultys.com, so a category filter never matches them (search, year and sort do).
+no terms on zultys.com, so a category filter never matches them (search and year do).
 
 Counts: ZAC 11, Mobile ZAC 7, MX Release 5, MX Report 2, MX Web Administrator 1, ZAC for Teams 2,
 Zultys for Outlook 1, LDAP 1, AI Receptionist 1.
 
 ## Behaviour
 
-* Layout: search on its own row, centred; below it Filter By (left), Sort (one arrow button that switches newest / oldest) and Year (right). No result count is shown
+* Layout: search on its own row, centred; below it Filter By (left), Year (right). Releases are always newest first. No result count is shown
   (a screen-reader-only status still announces it).
 * Filter By is a menu of checkboxes; several can be checked and a release tagged with any of
   them matches. Search matches title, versions, terms, excerpt and full body text; all words
   must match. Version-like words match whole version parts (`10.2` finds 10.2.4, not 10.20).
-* URL keys: `?search=`, `?category=zac,mobile-zac`, `?year=`, `?sort=oldest`. Back/Forward
+* URL keys: `?search=`, `?category=zac,mobile-zac`, `?year=`. Back/Forward
   restore the view. The canonical URL stays `https://www.zultys.com/release/`.
 * One horizontal blue module for every release (copy left, artwork right, tags top right);
   "Latest Release" label on the newest only. Seven show first, then "Load More Releases".

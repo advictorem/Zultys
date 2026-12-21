@@ -25,7 +25,7 @@
 .zrel .zrel-rss:hover { border-color: var(--z26-color-navy); background: var(--zr-surface); }
 .zrel .zrel-rss .zrel-i { width: 19px; height: 19px; color: #e8792b; stroke-width: 2.2; }
 
-/* ---------- Module 2: Filter By | search | Sort, Year ---------- */
+/* ---------- Module 2: search, Filter By, Year ---------- */
 .zrel .zrel-filters { padding-bottom: 28px; }
 .zrel .zrel-tools { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 460px) minmax(max-content, 1fr); align-items: end; gap: 16px 24px; }
 .zrel .zrel-search { width: 100%; max-width: none; }
@@ -238,7 +238,7 @@
 .zrel .zrel-year, .zrel .zrel-year + .zrel-year { overflow: hidden; border: 1px solid var(--zr-line); border-radius: 20px; background: #fff; }
 @media (max-width: 767px) { .zrel .zrel-years { gap: 14px; } .zrel .zrel-year, .zrel .zrel-year + .zrel-year { border-radius: 16px; } }
 
-/* Revision: search on its own row, larger and centred; Filter By (left) and Sort / Year
+/* Revision: search on its own row, larger and centred; Filter By (left) and Year
    (right) sit on the row below it. */
 .zrel .zrel-tools { grid-template-columns: 1fr auto; gap: 26px 24px; }
 .zrel .zrel-search { grid-column: 1 / -1; grid-row: 1; justify-self: center; max-width: 780px; }
@@ -260,12 +260,7 @@
 }
 @media (max-width: 767px) { .zrel .zrel-search input { padding-left: 46px; } .zrel .zrel-search input:placeholder-shown { padding-right: 10px; font-size: 14.5px; text-overflow: ellipsis; } .zrel .zrel-search .znews-i { left: 16px; } }
 
-/* Revision: Sort is one arrow button (the active direction is dark), Year is shorter */
-.zrel .zrel-sort__btn { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid #c9d2df; border-radius: 12px; background: #fff; color: var(--z26-color-navy); cursor: pointer; transition: border-color 160ms ease; }
-.zrel .zrel-sort__btn:hover { border-color: var(--z26-color-navy); }
-.zrel .zrel-sort__icon { width: 24px; height: 24px; }
-.zrel .zrel-sort__icon path { transition: opacity 160ms ease; }
-.zrel [data-sort="newest"] .zrel-sort__up, .zrel [data-sort="oldest"] .zrel-sort__down { opacity: .32; }
+/* Revision: Year is shorter */
 .zrel .zrel-selects select { width: 122px; min-width: 0; }
 @media (max-width: 767px) {
 	.zrel .zrel-tools { grid-template-columns: minmax(0, 1fr) auto; }
