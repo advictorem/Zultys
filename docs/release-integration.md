@@ -50,7 +50,7 @@ Zultys for Outlook 1, LDAP 1, AI Receptionist 1.
 
 ## Behaviour
 
-* Layout: search on its own row, centred; below it Filter By (left), Sort and Year (right). No result count is shown
+* Layout: search on its own row, centred; below it Filter By (left), Sort (one arrow button that switches newest / oldest) and Year (right). No result count is shown
   (a screen-reader-only status still announces it).
 * Filter By is a menu of checkboxes; several can be checked and a release tagged with any of
   them matches. Search matches title, versions, terms, excerpt and full body text; all words

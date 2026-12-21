@@ -259,3 +259,20 @@
 	.zrel .zrel-selects { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) { .zrel .zrel-search input { padding-left: 46px; } .zrel .zrel-search input:placeholder-shown { padding-right: 10px; font-size: 14.5px; text-overflow: ellipsis; } .zrel .zrel-search .znews-i { left: 16px; } }
+
+/* Revision: Sort is one arrow button (the active direction is dark), Year is shorter */
+.zrel .zrel-sort__btn { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid #c9d2df; border-radius: 12px; background: #fff; color: var(--z26-color-navy); cursor: pointer; transition: border-color 160ms ease; }
+.zrel .zrel-sort__btn:hover { border-color: var(--z26-color-navy); }
+.zrel .zrel-sort__icon { width: 24px; height: 24px; }
+.zrel .zrel-sort__icon path { transition: opacity 160ms ease; }
+.zrel [data-sort="newest"] .zrel-sort__up, .zrel [data-sort="oldest"] .zrel-sort__down { opacity: .32; }
+.zrel .zrel-selects select { width: 122px; min-width: 0; }
+@media (max-width: 767px) {
+	.zrel .zrel-tools { grid-template-columns: minmax(0, 1fr) auto; }
+	.zrel .zrel-filter { grid-column: 1; }
+	.zrel .zrel-selects { grid-column: 2; gap: 10px; }
+	.zrel .zrel-selects .znews-select { flex: none; }
+	.zrel .zrel-selects select { width: 112px; padding-left: 12px; padding-right: 30px; background-position: right 11px center; }
+	.zrel .zrel-filter__btn { min-width: 0; overflow: hidden; padding-left: 12px; padding-right: 32px; text-overflow: ellipsis; }
+	.zrel .zrel-filter__menu { right: auto; }
+}

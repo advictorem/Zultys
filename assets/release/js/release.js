@@ -16,7 +16,7 @@
 
 	var q = $('[data-rel-q]'), qClear = $('[data-rel-q-clear]');
 	var boxes = $$('[data-rel-cat]'), fBtn = $('[data-rel-filter-btn]'), fMenu = $('[data-rel-filter-menu]'), fValue = $('[data-rel-filter-value]'), fWrap = $('[data-rel-filter]');
-	var yearSel = $('[data-rel-year]'), sortSel = $('[data-rel-sort]');
+	var yearSel = $('[data-rel-year]'), sortBtn = $('[data-rel-sort]');
 	var count = $('[data-rel-count]'), clears = $$('[data-rel-clear]');
 	var grid = $('[data-rel-grid]'), more = $('[data-rel-more]'), moreWrap = $('[data-rel-more-wrap]');
 	var noneCurrent = $('[data-rel-none-current]'), olderHint = $('[data-rel-older-hint]'), empty = $('[data-rel-empty]');
@@ -176,7 +176,11 @@
 		boxes.forEach(function (b) { b.checked = state.cats.indexOf(b.value) !== -1; });
 		fValue.textContent = !state.cats.length ? 'All Categories' : state.cats.length === 1 ? DATA.cats[state.cats[0]] : state.cats.length + ' selected';
 		yearSel.value = state.year;
-		sortSel.value = state.sort;
+		// Arrow button: down arrow dark = newest first, up arrow dark = oldest first.
+		var old = state.sort === 'oldest';
+		sortBtn.setAttribute('data-sort', state.sort);
+		sortBtn.title = old ? 'Oldest first' : 'Newest first';
+		sortBtn.setAttribute('aria-label', old ? 'Sorted oldest first. Switch to newest first' : 'Sorted newest first. Switch to oldest first');
 	}
 	function apply(push, autoOpen) {
 		shown = 1 + PER;
@@ -218,7 +222,7 @@
 		});
 	});
 	yearSel.addEventListener('change', function () { state.year = yearSel.value; apply(true); });
-	sortSel.addEventListener('change', function () { state.sort = sortSel.value; apply(true, false); });
+	sortBtn.addEventListener('click', function () { state.sort = state.sort === 'oldest' ? 'newest' : 'oldest'; apply(true, false); });
 	clears.forEach(function (b) {
 		b.addEventListener('click', function () {
 			state = { search: '', cats: [], year: '', sort: 'newest' };
