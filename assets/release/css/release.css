@@ -293,3 +293,6 @@
 .zrel .zrel-status .zrel-clear[hidden] { display: none; }
 .zrel .zrel-clear .zrel-i { width: 20px; height: 20px; stroke-width: 2.2; }
 @media (max-width: 767px) { .zrel .zrel-status .zrel-clear { justify-content: center; width: 100%; min-height: 48px; } }
+
+/* Revision: intro copy fits on two lines on desktop */
+@media (min-width: 1000px) { .zrel .zrel-lead { max-width: 730px; } }
