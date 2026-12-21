@@ -93,7 +93,8 @@ def process_images(items):
         if not os.path.exists(big):
             im = Image.open(os.path.join(SRC, img["file"])).convert("RGBA")
             a = np.array(im)
-            if (a[..., 3] < 10).mean() < .01:  # opaque: remove a flat edge-connected background
+            cutout = (a[..., 3] < 10).mean() < .01
+            if cutout:  # opaque: remove a flat edge-connected background
                 rgb = a[..., :3].astype(np.float32)
                 bg = np.median(np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]), axis=0)
                 d = np.abs(rgb - bg).max(2); sat = rgb.max(2) - rgb.min(2)
@@ -111,6 +112,17 @@ def process_images(items):
                 a = np.dstack([np.where(region[..., None], 0, rgb), al * 255]).astype(np.uint8)
                 im = Image.fromarray(a, "RGBA")
             box = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+            if cutout:
+                # Removing the background can leave stray specks and faint haze at the frame
+                # edges: drop them so the trim follows the artwork and it fills the module.
+                a = np.array(im)
+                lab, n = ndi.label(a[..., 3] > 8)
+                sizes = ndi.sum(a[..., 3] > 8, lab, range(1, n + 1))
+                a[np.isin(lab, [i + 1 for i, s in enumerate(sizes) if s < a[..., 3].size * .0002])] = 0
+                im = Image.fromarray(a, "RGBA")
+                solid = a[..., 3] > 60
+                ys, xs = np.where(solid.sum(1) > 2)[0], np.where(solid.sum(0) > 2)[0]
+                box = (int(xs[0]), int(ys[0]), int(xs[-1]) + 1, int(ys[-1]) + 1)
             im = im.crop(box)
             for w in (640, 1200):
                 h = round(im.height * w / im.width)
