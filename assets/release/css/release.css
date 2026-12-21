@@ -237,3 +237,25 @@
 .zrel .zrel-years { display: grid; gap: 18px; overflow: visible; border: 0; border-radius: 0; background: none; }
 .zrel .zrel-year, .zrel .zrel-year + .zrel-year { overflow: hidden; border: 1px solid var(--zr-line); border-radius: 20px; background: #fff; }
 @media (max-width: 767px) { .zrel .zrel-years { gap: 14px; } .zrel .zrel-year, .zrel .zrel-year + .zrel-year { border-radius: 16px; } }
+
+/* Revision: search on its own row, larger and centred; Filter By (left) and Sort / Year
+   (right) sit on the row below it. */
+.zrel .zrel-tools { grid-template-columns: 1fr auto; gap: 26px 24px; }
+.zrel .zrel-search { grid-column: 1 / -1; grid-row: 1; justify-self: center; max-width: 780px; }
+.zrel .zrel-search input { height: 64px; padding-left: 60px; padding-right: 60px; border: 1.5px solid #b9c5d6; border-radius: 999px; font-size: 19px; box-shadow: 0 10px 30px rgba(0, 6, 64, .09); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.zrel .zrel-search input:placeholder-shown { padding-right: 24px; }
+.zrel .zrel-search input:hover { border-color: var(--z26-color-navy); }
+.zrel .zrel-search input:focus { border-color: #2a73cb; box-shadow: 0 10px 30px rgba(0, 6, 64, .09), 0 0 0 4px rgba(42, 115, 203, .18); }
+.zrel .zrel-search .znews-i { left: 24px; width: 24px; height: 24px; color: #2a73cb; }
+.zrel .zrel-search__clear { right: 12px; }
+.zrel .zrel-filter { grid-column: 1; justify-self: start; }
+.zrel .zrel-selects { grid-column: 2; }
+.zrel .zrel-intro { padding-bottom: 34px; }
+@media (max-width: 767px) {
+	.zrel .zrel-tools { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+	.zrel .zrel-search input { height: 56px; padding-left: 50px; font-size: 16px; }
+	.zrel .zrel-search .znews-i { left: 18px; width: 22px; height: 22px; }
+	.zrel .zrel-filter { grid-column: 1 / -1; justify-self: stretch; }
+	.zrel .zrel-selects { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) { .zrel .zrel-search input { padding-left: 46px; } .zrel .zrel-search input:placeholder-shown { padding-right: 10px; font-size: 14.5px; text-overflow: ellipsis; } .zrel .zrel-search .znews-i { left: 16px; } }
