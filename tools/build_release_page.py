@@ -8,13 +8,15 @@ Inputs
 
 Outputs
   release/index.html                       the page (every release is in the HTML)
+  release/<slug>/index.html                one page per release, in the Blog & News article layout
+  archived-versions-of-zac/index.html      the archived ZAC downloads page, same layout
   assets/release/data/search-index.json    release body text, loaded on the first search
   assets/release/img/*.webp                release artwork, trimmed, two widths
 
 Run: python3 tools/build_release_page.py
 
 Titles, dates, excerpts and links are printed exactly as published on zultys.com/release.
-Every release links to its existing page on zultys.com; no release page is rebuilt here.
+Release text is printed as published; download links keep pointing at Zultys's own hosts.
 """
 import datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -36,6 +38,7 @@ ICON = {
     "chev": '<svg class="zrel-chevron" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "expand": '<svg class="zrel-expand__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l4 4 4-4M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "archive": I('<rect x="3.400" y="4.400" width="17.200" height="4.400" rx="1.200"/><path d="M5 8.800v9.400a1.600 1.600 0 0 0 1.600 1.600h10.800a1.600 1.600 0 0 0 1.600-1.600V8.800M12 11.600v5.200M9.600 14.600l2.400 2.400 2.400-2.400"/>', "zrel-i"),
+    "rss": I('<path d="M5 11.200a7.800 7.800 0 0 1 7.800 7.800M5 5a14 14 0 0 1 14 14"/><circle cx="6.200" cy="17.800" r="1.400" fill="currentColor" stroke="none"/>', "zrel-i"),
     "prev": I('<path d="M15 5.500L8.500 12 15 18.500"/>', "zrel-i"),
     "next": I('<path d="M9 5.500L15.500 12 9 18.500"/>', "zrel-i"),
 }
@@ -50,20 +53,20 @@ def fdate(iso):
 def load():
     data = json.load(open(os.path.join(ROOT, "tools", "releases-data.json")))
     tax = json.load(open(os.path.join(ROOT, "tools", "release-taxonomy.json")))
-    cats = tax["categories"]
-    by_product = {p: c["slug"] for c in cats for p in c["wp_products"]}
-    order = [c["slug"] for c in cats]
+    used = []
+    for r in data["releases"]:
+        used += [p for p in r["products"] if p not in used]
+    names = [n for n in tax["order"] if n in used] + [n for n in used if n not in tax["order"]]
+    cats = [{"slug": bn.slugify(n), "label": n} for n in names]
+    slug = {c["label"]: c["slug"] for c in cats}
+    press = os.path.join(ROOT, "news-blog", "press")
     items = []
     for r in data["releases"]:
-        c = {by_product[p] for p in r["products"] if p in by_product}
-        c |= set(tax["overrides"].get(r["slug"], {}).get("add", []))
-        items.append(dict(r, categories=[s for s in order if s in c], legacy=False))
+        items.append(dict(r, categories=[slug[n] for n in names if n in r["products"]], legacy=False, href=f"/release/{r['slug']}/"))
     for r in data["other_release_notes"]:
-        c = set(tax["legacy"][r["slug"]]["categories"])
-        items.append(dict(r, categories=[s for s in order if s in c], legacy=True))
-    for r in items:
-        unknown = set(r["categories"]) - set(order)
-        assert not unknown, (r["slug"], unknown)
+        # Older entries are news posts; they already have a redesigned page under Blog & News.
+        local = os.path.exists(os.path.join(press, r["slug"], "index.html"))
+        items.append(dict(r, categories=[], legacy=True, href=f"/news-blog/press/{r['slug']}/" if local else r["url"]))
     items.sort(key=lambda r: r["date"], reverse=True)
     return data, cats, items
 
@@ -137,21 +140,22 @@ def tags(r, labels, cls="zrel-tags"):
 
 
 def card(r, labels, idx):
-    """One release module. The script promotes the first visible one to the large layout,
-    so both sizes share this markup."""
+    """One horizontal release module: copy on the left, the release's own artwork on the
+    right, category tags in the top right corner. Every release uses this same module."""
     media = ""
     if r.get("image"):
-        media = f'<div class="zrel-card__media">{picture(r, "(max-width: 767px) 88vw, (max-width: 1100px) 44vw, 560px", lazy=idx > 2)}</div>'
+        media = f'<div class="zrel-card__media">{picture(r, "(max-width: 1100px) 46vw, 600px", lazy=idx > 1)}</div>'
     cls = "zrel-card" + ("" if media else " zrel-card--text")
     return f"""<li class="zrel-item" data-rel="{r["id"]}">
 	<article class="{cls}" aria-labelledby="t-{r["id"]}">
 		<div class="zrel-card__copy">
-			<p class="zrel-card__meta"><span class="zrel-card__latest">Latest Release</span><time datetime="{r["date"]}">{fdate(r["date"])}</time></p>
+			<p class="zrel-card__latest">Latest Release</p>
 			<h3 class="zrel-card__title" id="t-{r["id"]}">{esc(r["title"])}</h3>
-			{tags(r, labels)}
+			<p class="zrel-card__date"><time datetime="{r["date"]}">{fdate(r["date"])}</time></p>
 			<p class="zrel-card__excerpt">{esc(r["excerpt"])}</p>
-			<a class="z23w-btn z23w-btn--gradient zrel-card__cta" href="{esc(r["url"])}" aria-describedby="t-{r["id"]}">View Release Notes</a>
+			<a class="z23w-btn z23w-btn--gradient zrel-card__cta" href="{esc(r["href"])}" aria-describedby="t-{r["id"]}">View Release Notes</a>
 		</div>
+		{tags(r, labels)}
 		{media}
 	</article>
 </li>"""
@@ -162,9 +166,8 @@ def row(r, labels):
 	<div class="zrel-row__main">
 		<h4 class="zrel-row__title" id="t-{r["id"]}">{esc(r["title"])}</h4>
 		<p class="zrel-row__meta"><time datetime="{r["date"]}">{fdate(r["date"])}</time></p>
-		{tags(r, labels, "zrel-tags zrel-tags--light")}
 	</div>
-	<a class="zrel-row__link" href="{esc(r["url"])}" aria-describedby="t-{r["id"]}">View Release Notes{ICON["arrow"]}</a>
+	<a class="zrel-row__link" href="{esc(r["href"])}" aria-describedby="t-{r["id"]}">View Release Notes{ICON["arrow"]}</a>
 </li>"""
 
 
@@ -176,8 +179,7 @@ def page(data, cats, items):
     years = sorted({r["date"][:4] for r in items}, reverse=True)
     leg_years = sorted({r["date"][:4] for r in legacy}, reverse=True)
 
-    chips = '<button class="zrel-chip" type="button" data-cat="" aria-pressed="true">' + ICON["check"] + '<span>All Releases</span></button>'
-    chips += "".join(f'<button class="zrel-chip" type="button" data-cat="{c["slug"]}" aria-pressed="false">{ICON["check"]}<span>{esc(c["label"])}</span></button>' for c in cats)
+    opts = "".join(f'<label class="zrel-opt"><input type="checkbox" value="{c["slug"]}" data-rel-cat><span class="zrel-opt__box" aria-hidden="true"></span><span>{esc(c["label"])}</span></label>' for c in cats)
     year_opts = '<option value="">All Years</option>' + "".join(f'<option value="{y}">{y}</option>' for y in years)
 
     cards = "\n".join(card(r, labels, i) for i, r in enumerate(current))
@@ -185,15 +187,13 @@ def page(data, cats, items):
     for y in leg_years:
         rows = [r for r in legacy if r["date"][:4] == y]
         n = len(rows)
-        groups.append(f"""<section class="zrel-year" data-year="{y}" data-collapsed aria-labelledby="y-{y}">
-	<h3 class="zrel-year__head"><button class="zrel-year__btn" type="button" id="y-{y}" aria-expanded="false" aria-controls="yl-{y}" data-year-toggle><span class="zrel-year__name">{y}</span><span class="zrel-year__count" data-year-count data-total="{n}">{n} release note{"s" if n != 1 else ""}</span>{ICON["chev"]}</button></h3>
-	<ul class="zrel-rows" id="yl-{y}" hidden>
+        groups.append(f"""<section class="zrel-year" data-year="{y}" aria-labelledby="y-{y}">
+	<h3 class="zrel-year__head"><button class="zrel-year__btn" type="button" id="y-{y}" aria-expanded="true" aria-controls="yl-{y}" data-year-toggle><span class="zrel-year__name">{y}</span><span class="zrel-year__count" data-year-count data-total="{n}">{n} release note{"s" if n != 1 else ""}</span>{ICON["chev"]}</button></h3>
+	<ul class="zrel-rows" id="yl-{y}">
 {chr(10).join(row(r, labels) for r in rows)}
 	</ul>
 </section>""")
 
-    # Compact client-side record: everything the filters need except body text, which
-    # loads from search-index.json on the first search.
     records = [{"id": r["id"], "t": r["title"], "d": r["date"], "c": r["categories"], "v": r["versions"],
                 "p": r["products"], "e": r["excerpt"], "l": 1 if r["legacy"] else 0} for r in items]
     newest = current[0]["id"] if current else ""
@@ -201,12 +201,12 @@ def page(data, cats, items):
     title = "Zultys Software Releases | Release Notes & Updates"
     desc = "Browse Zultys software release notes and updates for ZAC, Mobile ZAC, MX systems, AI tools, integrations, reporting, and administration."
     canonical = "https://www.zultys.com/release/"
+    rss = data["rss_url"]
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Zultys Software Releases", "description": desc, "url": canonical,
           "publisher": {"@type": "Organization", "name": "Zultys", "url": "https://www.zultys.com/"},
           "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "item": {"@type": "Article", "headline": r["title"], "url": r["url"], "datePublished": r["date"]}}
               for i, r in enumerate(items)]}}
-    zac = data["archived_zac_url"]
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -217,6 +217,7 @@ def page(data, cats, items):
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="{canonical}">
+<link rel="alternate" type="application/rss+xml" title="Zultys Software Releases" href="{rss}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zultys">
 <meta property="og:title" content="{title}">
@@ -232,11 +233,11 @@ def page(data, cats, items):
 <!-- Shared design system (tokens, type, buttons) and the staging header/footer -->
 <link rel="stylesheet" href="/assets/z23w/css/z23w.css">
 <link rel="stylesheet" href="/assets/z23w/css/staging-shell.css">
-<!-- Blog & News: light header, search field, selects, counts, empty state reused as-is -->
+<!-- Blog & News: light header, search field, selects, clear, empty state reused as-is -->
 <link rel="stylesheet" href="/assets/news/css/news.css">
 <!-- Software Releases only -->
 <link rel="stylesheet" href="{A}/css/release.css">
-<link rel="preload" as="image" href="{A}/img/{current[0]["image"]["name"]}-1200.webp" fetchpriority="high">
+<link rel="preload" as="image" href="{A}/img/{current[0]["image"]["name"]}-1200.webp" media="(min-width: 768px)" fetchpriority="high">
 </head>
 <body>
 <div class="z23w znews zrel" id="zrel-page">
@@ -247,42 +248,47 @@ def page(data, cats, items):
 <!-- /STAGING SHELL -->
 
 <main id="zrel-content">
-<!-- Module 1: introduction -->
+<!-- Module 1: introduction, with the RSS subscription (the WordPress release feed) -->
 <section class="zrel-intro" aria-labelledby="zrel-title">
-	<div class="z23w-container z23w-container--wide">
-		<h1 class="zrel-title" id="zrel-title">Zultys Software Releases</h1>
-		<p class="zrel-lead">Find the latest Zultys software releases, updates, enhancements, and technical notes. Search by product, version, or category to access the information you need.</p>
+	<div class="z23w-container z23w-container--wide zrel-intro__row">
+		<div class="zrel-intro__copy">
+			<h1 class="zrel-title" id="zrel-title">Zultys Software Releases</h1>
+			<p class="zrel-lead">Find the latest Zultys software releases, updates, enhancements, and technical notes. Search by product, version, or category to access the information you need.</p>
+		</div>
+		<a class="zrel-rss" href="{esc(rss)}" target="_blank" rel="noopener" type="application/rss+xml">{ICON["rss"]}Subscribe via RSS</a>
 	</div>
 </section>
 
-<!-- Module 2: search and filters. Works on the full archive (Modules 3 and 4). URL keys:
-     ?search= &category= &year= &sort=oldest -->
+<!-- Module 2: Filter By (left), search (centre), Sort and Year (right). Works on the full
+     archive. URL keys: ?search= &category=a,b &year= &sort=oldest -->
 <section class="zrel-filters" aria-label="Search and filter releases">
 	<div class="z23w-container z23w-container--wide">
-		<form class="zrel-search znews-search" role="search" action="/release/" data-rel-form>
-			<label class="z23w-visually-hidden" for="zrel-q">Search releases</label>
-			{ICON["search"]}
-			<input id="zrel-q" name="search" type="search" placeholder="Search releases, versions, or keywords..." autocomplete="off" spellcheck="false" data-rel-q>
-			<button class="zrel-search__clear" type="button" aria-label="Clear search" hidden data-rel-q-clear>{ICON["x"]}</button>
-		</form>
-		<div class="zrel-cats" role="group" aria-label="Filter by product category" data-rel-cats>
-			<div class="zrel-cats__row">{chips}</div>
-		</div>
-		<div class="zrel-bar">
+		<div class="zrel-tools">
+			<div class="zrel-filter znews-select" data-rel-filter>
+				<span class="zrel-filter__label" id="zrel-filter-label">Filter By</span>
+				<button class="zrel-filter__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="zrel-filter-menu" aria-labelledby="zrel-filter-label zrel-filter-value" data-rel-filter-btn><span id="zrel-filter-value" data-rel-filter-value>All Categories</span></button>
+				<div class="zrel-filter__menu" id="zrel-filter-menu" role="group" aria-labelledby="zrel-filter-label" hidden data-rel-filter-menu>{opts}</div>
+			</div>
+			<form class="zrel-search znews-search" role="search" action="/release/" data-rel-form>
+				<label class="z23w-visually-hidden" for="zrel-q">Search releases</label>
+				{ICON["search"]}
+				<input id="zrel-q" name="search" type="search" placeholder="Search releases, versions, or keywords..." autocomplete="off" spellcheck="false" data-rel-q>
+				<button class="zrel-search__clear" type="button" aria-label="Clear search" hidden data-rel-q-clear>{ICON["x"]}</button>
+			</form>
 			<div class="zrel-selects">
-				<div class="znews-select"><label for="zrel-year">Year</label><select id="zrel-year" data-rel-year>{year_opts}</select></div>
 				<div class="znews-select"><label for="zrel-sort">Sort</label><select id="zrel-sort" data-rel-sort><option value="newest">Newest First</option><option value="oldest">Oldest First</option></select></div>
+				<div class="znews-select"><label for="zrel-year">Year</label><select id="zrel-year" data-rel-year>{year_opts}</select></div>
 			</div>
-			<div class="zrel-status">
-				<p class="znews-count zrel-count" role="status" aria-live="polite" data-rel-count>Showing {len(items)} releases</p>
-				<button class="znews-clear" type="button" hidden data-rel-clear>Clear Filters</button>
-			</div>
+		</div>
+		<div class="zrel-status">
+			<p class="z23w-visually-hidden" role="status" aria-live="polite" data-rel-count></p>
+			<button class="znews-clear" type="button" hidden data-rel-clear>Clear Filters</button>
 		</div>
 	</div>
 </section>
 
 <!-- Module 3: software release listings. All {len(current)} releases are in the HTML; the script
-     shows the first as the large featured module and {PER_PAGE} more, then "Load More". -->
+     shows {1 + PER_PAGE} and then "Load More". -->
 <section class="zrel-list" aria-labelledby="zrel-list-title">
 	<div class="z23w-container z23w-container--wide">
 		<h2 class="z23w-visually-hidden" id="zrel-list-title">Software releases</h2>
@@ -297,26 +303,24 @@ def page(data, cats, items):
 		</div>
 		<div class="zrel-more" data-rel-more-wrap>
 			<button class="z23w-btn z23w-btn--outline-light zrel-more__btn" type="button" data-rel-more>Load More Releases</button>
-			<p class="zrel-more__count" data-rel-more-count></p>
 		</div>
 	</div>
 </section>
 
-<!-- Module 4: Other Release Notes, grouped by year (Enhanced Bundles accordion pattern) -->
+<!-- Module 4: Other Release Notes, grouped by year, open by default -->
 <section class="zrel-archive" aria-labelledby="zrel-archive-title" data-rel-archive>
 	<div class="z23w-container z23w-container--wide">
 		<div class="zrel-archive__head">
 			<h2 class="zrel-archive__title" id="zrel-archive-title">Other Release Notes</h2>
-			<button class="zrel-expand" type="button" data-rel-expand-all>{ICON["expand"]}<span data-rel-expand-label>Expand All</span></button>
+			<button class="zrel-expand is-all-open" type="button" aria-expanded="true" data-rel-expand-all>{ICON["expand"]}<span data-rel-expand-label>Collapse All</span></button>
 		</div>
 		<div class="zrel-years" data-rel-years>
 {chr(10).join(groups)}
 		</div>
-		<p class="zrel-archive__none" hidden data-rel-archive-none>No older release notes match these filters.</p>
 	</div>
 </section>
 
-<!-- Module 5: archived ZAC versions (links to the existing download page; nothing is hosted here) -->
+<!-- Module 5: archived ZAC versions -->
 <section class="zrel-zac" aria-labelledby="zrel-zac-title">
 	<div class="z23w-container z23w-container--wide">
 		<div class="zrel-zac__panel">
@@ -325,7 +329,7 @@ def page(data, cats, items):
 				<h2 class="zrel-zac__title" id="zrel-zac-title">Looking for an Earlier ZAC Version?</h2>
 				<p>Access archived ZAC versions and related downloads.</p>
 			</div>
-			<a class="z23w-btn z23w-btn--gradient" href="{esc(zac)}">View ZAC Versions</a>
+			<a class="z23w-btn z23w-btn--gradient" href="/archived-versions-of-zac/">View ZAC Versions</a>
 		</div>
 	</div>
 </section>
@@ -335,11 +339,106 @@ def page(data, cats, items):
 {footer}
 <!-- /STAGING SHELL -->
 </div>
-<script type="application/json" id="zrel-data">{json.dumps({"perPage": PER_PAGE, "cats": {c["slug"]: c["label"] for c in cats}, "items": records}, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script type="application/json" id="zrel-data">{json.dumps({"perPage": PER_PAGE, "cats": labels, "items": records}, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="{A}/js/release.js" defer></script>
 </body>
 </html>
 """
+
+
+# ------------------------------------------------------------------ interior pages
+# Release notes and the archived ZAC page use the Blog & News article layout as-is
+# (news.css / news.js), so they match the Content Hub articles.
+def localize(body, items):
+    """Links between release pages stay on this site."""
+    for r in items:
+        if not r["legacy"]:
+            body = body.replace(f'href="{r["url"]}"', f'href="{r["href"]}"').replace(f'href="{r["url"].rstrip("/")}"', f'href="{r["href"]}"')
+    return body.replace('href="https://www.zultys.com/archived-versions-of-zac/"', 'href="/archived-versions-of-zac/"').replace('href="https://www.zultys.com/release/"', 'href="/release/"')
+
+
+def crumbs(title):
+    return f"""<nav class="znews-crumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="{bn.SITE}/">Home</a></li>
+					<li><a href="/release/">Software Releases</a></li>
+					<li aria-current="page">{esc(title)}</li>
+				</ol>
+			</nav>"""
+
+
+BACK = f'<p class="znews-back"><a href="/release/">{bn.ICON["back"]}Back to Software Releases</a></p>'
+
+
+def detail(r, labels, items):
+    body, toc = bn.with_toc(localize(r["body_html"], items))
+    if len(toc) < 3 or len(r["body"].split()) < 600:
+        toc = []
+    meta = [f'<span>Published <time datetime="{r["date"]}">{fdate(r["date"])}</time></span>']
+    if r["modified"] > r["date"]:
+        meta.append(f'<span>Updated <time datetime="{r["modified"]}">{fdate(r["modified"])}</time></span>')
+    meta.append("<span>Zultys, Inc.</span>")
+    toc_html = ""
+    if toc:
+        links = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
+        toc_html = f"""
+			<aside class="znews-toc" aria-labelledby="znews-toc-title">
+				<details open data-znews-toc>
+					<summary id="znews-toc-title">On This Page{bn.ICON["chev"]}</summary>
+					<ol>{links}</ol>
+				</details>
+			</aside>"""
+    kind = "article" if toc else "press"
+    label = " · ".join(labels[c] for c in r["categories"]) or "Software Release"
+    share = bn.share({"canonical": r["url"], "title": r["title"]})
+    main = f"""
+<article class="znews-article znews-article--{kind}{' has-toc' if toc else ''}">
+	<header class="z23w-container znews-article__head">
+			{crumbs(r["title"])}
+			<p class="znews-label">{esc(label)}</p>
+			<h1 class="znews-article__title">{esc(r["title"])}</h1>
+			<p class="znews-article__meta">{"".join(meta)}</p>
+			{share}
+	</header>
+	<div class="z23w-container znews-article__layout">{toc_html}
+		<div class="znews-prose">
+{body}
+			<p class="znews-print-source">Source: {esc(r["url"])}</p>
+			{BACK}
+		</div>
+	</div>
+</article>
+"""
+    ld = {"@context": "https://schema.org", "@type": "TechArticle", "headline": r["title"][:110], "datePublished": r["date"],
+          "dateModified": r["modified"], "mainEntityOfPage": r["url"], "url": r["url"], "description": r["excerpt"],
+          "author": {"@type": "Organization", "name": "Zultys"},
+          "publisher": {"@type": "Organization", "name": "Zultys", "logo": {"@type": "ImageObject", "url": bn.OG_FALLBACK}}}
+    og = r["image"]["source_url"] if r.get("image") else None
+    bn.write(f'release/{r["slug"]}/index.html',
+             bn.page(f'{r["title"]} | Zultys', r["excerpt"], r["url"], main, og_image=og, og_type="article", jsonld=ld,
+                     page_class=f"znews--detail znews--{kind}"))
+
+
+def zac_page(data, items):
+    z = data["archived_zac_page"]
+    desc = "Download previously released versions of ZAC software for Macintosh and Windows, with system requirements."
+    main = f"""
+<article class="znews-article znews-article--press">
+	<header class="z23w-container znews-article__head">
+			{crumbs(z["title"])}
+			<p class="znews-label">Software Releases</p>
+			<h1 class="znews-article__title">{esc(z["title"])}</h1>
+	</header>
+	<div class="z23w-container znews-article__layout">
+		<div class="znews-prose">
+{localize(z["body_html"], items)}
+			{BACK}
+		</div>
+	</div>
+</article>
+"""
+    bn.write("archived-versions-of-zac/index.html",
+             bn.page(f'{z["title"]} | Zultys', desc, z["url"], main, page_class="znews--detail znews--press"))
 
 
 def main():
@@ -350,7 +449,12 @@ def main():
     index = {r["id"]: r["body"] for r in items}
     json.dump(index, open(os.path.join(ROOT, "assets", "release", "data", "search-index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     bn.write("release/index.html", page(data, cats, items))
-    counts = {c["slug"]: sum(c["slug"] in r["categories"] for r in items) for c in cats}
+    labels = {c["slug"]: c["label"] for c in cats}
+    for r in items:
+        if not r["legacy"]:
+            detail(r, labels, items)
+    zac_page(data, items)
+    counts = {c["label"]: sum(c["slug"] in r["categories"] for r in items) for c in cats}
     print(len(items), "releases;", counts)
 
 

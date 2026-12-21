@@ -3,7 +3,7 @@
    Scoped to .zrel. Builds on z23w.css (tokens, buttons), staging-shell.css
    (light header/footer) and news.css (search field, selects, count, clear,
    empty state). The blue modules reuse the Content Hub releases banner
-   (gradient-cta, 26px radius, ring motif); the archive reuses the Enhanced
+   (gradient-cta); the archive reuses the Enhanced
    Bundles accordion (row lines, chevrons, Expand all control).
    -------------------------------------------------------------------------- */
 .zrel {
@@ -17,102 +17,84 @@
 .zrel .zrel-i { width: 20px; height: 20px; flex: none; }
 
 /* ---------- Module 1: introduction ---------- */
-.zrel .zrel-intro { padding: 54px 0 26px; }
+.zrel .zrel-intro { padding: 54px 0 30px; }
+.zrel .zrel-intro__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px 40px; }
 .zrel .zrel-title { margin: 0; color: var(--z26-color-navy); font-size: 64px; font-weight: 800; line-height: 64px; letter-spacing: -.035em; text-wrap: balance; }
 .zrel .zrel-lead { max-width: 680px; margin-top: 16px; color: var(--zr-muted); font-size: 20px; line-height: 29px; letter-spacing: -.01em; text-wrap: pretty; }
+.zrel .zrel-rss { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 18px 0 14px; border: 1px solid #c9d2df; border-radius: 999px; background: #fff; color: var(--z26-color-navy); font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: border-color 160ms ease, background-color 160ms ease; }
+.zrel .zrel-rss:hover { border-color: var(--z26-color-navy); background: var(--zr-surface); }
+.zrel .zrel-rss .zrel-i { width: 19px; height: 19px; color: #e8792b; stroke-width: 2.2; }
 
-/* ---------- Module 2: search and filters ---------- */
-.zrel .zrel-filters { padding-bottom: 30px; }
-.zrel .zrel-search { max-width: 760px; }
-.zrel .zrel-search input { height: 54px; padding-right: 52px; font-size: 17px; }
+/* ---------- Module 2: Filter By | search | Sort, Year ---------- */
+.zrel .zrel-filters { padding-bottom: 28px; }
+.zrel .zrel-tools { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 460px) minmax(max-content, 1fr); align-items: end; gap: 16px 24px; }
+.zrel .zrel-search { width: 100%; max-width: none; }
+.zrel .zrel-search input { height: 48px; padding-right: 48px; font-size: 16px; }
 .zrel .zrel-search input::-webkit-search-cancel-button { display: none; }
 .zrel .zrel-search input:placeholder-shown { padding-right: 16px; }
-.zrel .zrel-search__clear { position: absolute; top: 50%; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; translate: 0 -50%; border: 0; border-radius: 50%; background: none; color: var(--zr-muted); cursor: pointer; }
+.zrel .zrel-search__clear { position: absolute; top: 50%; right: 5px; display: grid; place-items: center; width: 38px; height: 38px; translate: 0 -50%; border: 0; border-radius: 50%; background: none; color: var(--zr-muted); cursor: pointer; }
 .zrel .zrel-search__clear:hover { background: var(--zr-surface); color: var(--z26-color-navy); }
 .zrel .zrel-search__clear .zrel-i { width: 18px; height: 18px; }
 
-.zrel .zrel-cats { position: relative; margin-top: 22px; }
-.zrel .zrel-cats__row { display: flex; flex-wrap: wrap; gap: 10px; }
-.zrel .zrel-chip {
-	display: inline-flex; flex: none; align-items: center; gap: 0;
-	min-height: 44px; padding: 0 18px;
-	border: 1px solid #c9d2df; border-radius: 999px;
-	background: #fff; color: var(--z26-color-navy);
-	font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
-	cursor: pointer;
-	transition: border-color 160ms ease, background-color 160ms ease, padding 160ms ease;
+.zrel .zrel-filter { position: relative; justify-self: start; }
+.zrel .zrel-filter__label { color: var(--zn-muted); font-size: 12px; font-weight: 700; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.zrel .zrel-filter__btn {
+	height: 48px; min-width: 210px; padding: 0 40px 0 16px;
+	border: 1px solid #c9d2df; border-radius: 12px;
+	background: #fff url("../../z23w/icons/caret-navy.svg") right 15px center / 12px auto no-repeat;
+	color: var(--z26-color-navy); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; text-align: left; white-space: nowrap;
+	cursor: pointer; transition: border-color 160ms ease;
 }
-.zrel .zrel-chip:hover { border-color: var(--z26-color-navy); }
-.zrel .zrel-chip__check { width: 0; height: 16px; opacity: 0; stroke-width: 2.4; transition: width 160ms ease, opacity 160ms ease, margin 160ms ease; }
-/* Active: light Zultys blue, navy border, bold label and a check mark (not color alone) */
-.zrel .zrel-chip[aria-pressed="true"] { padding-left: 14px; border-color: var(--z26-color-navy); background: #e3eefa; font-weight: 700; }
-.zrel .zrel-chip[aria-pressed="true"] .zrel-chip__check { width: 16px; margin-right: 7px; opacity: 1; }
+.zrel .zrel-filter__btn:hover, .zrel .zrel-filter__btn[aria-expanded="true"] { border-color: var(--z26-color-navy); }
+.zrel .zrel-filter__menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 250px; padding: 8px; border: 1px solid var(--zr-line); border-radius: 14px; background: #fff; box-shadow: 0 16px 40px rgba(0, 6, 64, .16); }
+.zrel .zrel-filter__menu[hidden] { display: none; }
+.zrel .zrel-filter .zrel-opt { display: flex; letter-spacing: 0; line-height: 20px; text-transform: none; align-items: center; gap: 11px; min-height: 42px; padding: 0 12px; border-radius: 8px; color: var(--z26-color-navy); font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.zrel .zrel-opt:hover { background: var(--zr-surface); }
+.zrel .zrel-opt input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.zrel .zrel-opt__box { display: grid; flex: none; place-items: center; width: 20px; height: 20px; border: 1.5px solid #8e99ad; border-radius: 5px; background: #fff; transition: background-color 120ms ease, border-color 120ms ease; }
+.zrel .zrel-opt input:checked + .zrel-opt__box { border-color: #2a73cb; background: #2a73cb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.400l3.200 3.200 6.800-7' fill='none' stroke='%23fff' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.zrel .zrel-opt input:focus-visible + .zrel-opt__box { outline: 3px solid var(--z26-color-navy); outline-offset: 2px; }
 
-.zrel .zrel-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 28px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--zr-line); }
-.zrel .zrel-selects { display: flex; gap: 14px; }
-.zrel .zrel-selects select { min-width: 170px; }
-.zrel .zrel-status { display: flex; align-items: center; gap: 18px; min-height: 44px; }
-.zrel .zrel-count { margin: 0; font-weight: 600; }
+.zrel .zrel-selects { display: flex; justify-content: flex-end; gap: 14px; }
+.zrel .zrel-selects select { min-width: 160px; }
+.zrel .zrel-status { display: flex; justify-content: flex-end; min-height: 0; }
+.zrel .zrel-status .znews-clear { margin-top: 12px; }
 
-/* ---------- Module 3: release modules ---------- */
+/* ---------- Module 3: release modules (one horizontal design for every release) ---------- */
 .zrel .zrel-list { padding-bottom: var(--zr-space); }
-.zrel .zrel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
-.zrel .zrel-item { display: flex; min-width: 0; }
+.zrel .zrel-grid { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.zrel .zrel-item { min-width: 0; }
 .zrel .zrel-item[hidden] { display: none; }
 
 .zrel .zrel-card {
 	position: relative;
-	display: flex; flex-direction: column;
-	width: 100%;
+	display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	min-height: 420px;
 	overflow: hidden;
-	border-radius: var(--z23w-radius-card);
+	border-radius: 32px;
 	background: var(--z23w-gradient-cta);
 	color: #fff;
 	isolation: isolate;
 }
-.zrel .zrel-card__copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 30px 32px 32px; }
-.zrel .zrel-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: #c9d8ee; font-size: 14px; font-weight: 600; line-height: 20px; }
-.zrel .zrel-card__latest { display: none; padding: 3px 10px; border-radius: 999px; background: var(--z23w-gradient-action); color: var(--z26-color-navy); font-size: 12px; font-weight: 800; line-height: 18px; letter-spacing: .06em; text-transform: uppercase; }
-.zrel .zrel-card__title { margin: 10px 0 0; color: #fff; font-size: 24px; font-weight: 800; line-height: 29px; letter-spacing: -.02em; text-wrap: pretty; }
-.zrel .zrel-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.zrel .zrel-tags li { padding: 3px 10px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; color: #fff; font-size: 12.5px; font-weight: 700; line-height: 18px; letter-spacing: .01em; }
+.zrel .zrel-card__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 44px 16px 44px 56px; }
+.zrel .zrel-card__latest { display: none; margin: 0 0 22px; padding: 5px 13px; border-radius: 999px; background: var(--z23w-gradient-action); color: var(--z26-color-navy); font-size: 13px; font-weight: 800; line-height: 18px; letter-spacing: .08em; text-transform: uppercase; }
+.zrel .is-newest .zrel-card__latest { display: inline-block; }
+.zrel .zrel-card__title { margin: 0; color: #fff; font-size: 40px; font-weight: 800; line-height: 44px; letter-spacing: -.03em; text-wrap: pretty; }
+.zrel .zrel-card__date { margin: 14px 0 0; color: #fff; font-size: 16px; font-weight: 600; line-height: 22px; }
 .zrel .zrel-card__excerpt {
 	display: -webkit-box; overflow: hidden;
-	margin: 14px 0 0; color: #dbe6f6; font-size: 16px; line-height: 24px;
+	max-width: 560px; margin: 16px 0 28px; color: #dbe6f6; font-size: 18px; line-height: 28px;
 	-webkit-line-clamp: 3; -webkit-box-orient: vertical;
 }
-.zrel .zrel-card__cta { margin-top: auto; }
-.zrel .zrel-card__excerpt { margin-bottom: 24px; }
 .zrel .zrel-card__cta::after { position: absolute; inset: 0; z-index: 1; content: ""; } /* whole module is the link target */
 .zrel .zrel-card__cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.zrel .zrel-card__media { display: flex; align-items: flex-end; justify-content: center; order: -1; height: 210px; padding: 26px 32px 0; }
-.zrel .zrel-card__media img { display: block; width: auto; max-width: 100%; height: auto; max-height: 100%; filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .3)); transition: translate 400ms var(--z23w-ease); }
-.zrel .zrel-card:hover .zrel-card__media img { translate: 0 -4px; }
-/* Ring motif from the Content Hub banner, on every module */
-.zrel .zrel-card::before {
-	position: absolute; top: -30%; right: -25%; z-index: -1;
-	width: 90%; aspect-ratio: 1; border-radius: 50%;
-	background: repeating-radial-gradient(circle, transparent 0 34px, rgba(255, 255, 255, .09) 34px 35.5px);
-	-webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
-	mask-image: radial-gradient(circle, #000 30%, transparent 70%);
-	content: "";
-}
-
-/* Large featured layout: first visible module when sorted newest first */
-.zrel .zrel-item.is-featured { grid-column: 1 / -1; }
-.zrel .is-featured .zrel-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 380px; }
-.zrel .is-featured .zrel-card__copy { justify-content: center; padding: 56px 24px 56px 64px; }
-.zrel .is-featured .zrel-card__title { max-width: 560px; font-size: 42px; line-height: 46px; letter-spacing: -.03em; }
-.zrel .is-featured .zrel-card__meta { font-size: 15px; }
-.zrel .is-featured .zrel-card__excerpt { max-width: 520px; font-size: 18px; line-height: 27px; }
-.zrel .is-featured .zrel-card__cta { margin-top: 0; }
-.zrel .is-featured .zrel-card__excerpt { margin-bottom: 30px; }
-.zrel .is-featured .zrel-card__media { order: 0; height: 100%; max-height: 420px; padding: 40px 48px 40px 8px; align-items: center; }
-.zrel .is-featured .zrel-card::before { top: -40%; right: -12%; width: 70%; }
-.zrel .is-featured.is-newest .zrel-card__latest { display: inline-block; }
-
-/* Text-only variant for a release without artwork */
-.zrel .zrel-card--text .zrel-card__copy { padding-top: 34px; }
+.zrel .zrel-tags { position: absolute; top: 26px; right: 30px; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; max-width: 46%; margin: 0; padding: 0; list-style: none; }
+.zrel .zrel-tags li { padding: 4px 12px; border: 1.5px solid rgba(255, 255, 255, .75); border-radius: 999px; color: #fff; font-size: 13.5px; font-weight: 700; line-height: 19px; }
+/* Artwork fills the right half, under the tags */
+.zrel .zrel-card__media { position: relative; min-height: 0; }
+.zrel .zrel-card__media img { position: absolute; top: 66px; right: 32px; bottom: 16px; left: 0; width: calc(100% - 32px); height: calc(100% - 82px); object-fit: contain; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .3)); }
+.zrel .zrel-card--text { grid-template-columns: 1fr; }
+.zrel .zrel-card--text .zrel-card__copy { padding-right: 56px; }
 
 .zrel .zrel-none { margin-top: 4px; padding: 26px 28px; border-radius: var(--zr-radius); background: var(--zr-surface); color: var(--zr-muted); font-size: 16px; line-height: 24px; }
 .zrel .zrel-none p { margin: 0; }
@@ -121,10 +103,9 @@
 .zrel .zrel-empty__title { margin: 0 0 4px; color: var(--z26-color-navy); font-size: 22px; font-weight: 800; line-height: 28px; }
 .zrel .zrel-empty p { margin: 0; }
 
-.zrel .zrel-more { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 40px; }
+.zrel .zrel-more { display: flex; justify-content: center; margin-top: 40px; }
 .zrel .zrel-more[hidden] { display: none; }
 .zrel .zrel-more__btn { border-color: #c9d2df; }
-.zrel .zrel-more__count { margin: 0; color: var(--zr-muted); font-size: 14px; }
 
 /* ---------- Module 4: Other Release Notes (Bundles accordion pattern) ---------- */
 .zrel .zrel-archive { padding: var(--zr-space) 0; background: var(--zr-surface); }
@@ -189,52 +170,60 @@
 	@keyframes zrel-in { from { opacity: 0; translate: 0 10px; } }
 }
 @media (prefers-reduced-motion: reduce) {
-	.zrel .zrel-card__media img, .zrel .zrel-chevron, .zrel .zrel-expand__icon, .zrel .zrel-chip, .zrel .zrel-chip__check { transition: none; }
+	.zrel .zrel-chevron, .zrel .zrel-expand__icon { transition: none; }
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
 	.zrel .zrel-title { font-size: 54px; line-height: 56px; }
-	.zrel .is-featured .zrel-card__copy { padding: 48px 16px 48px 44px; }
-	.zrel .is-featured .zrel-card__title { font-size: 36px; line-height: 40px; }
-	.zrel .is-featured .zrel-card__media { padding: 32px 32px 32px 0; }
+	.zrel .zrel-tools { grid-template-columns: auto minmax(0, 1fr) auto; }
+	.zrel .zrel-filter__btn { min-width: 180px; }
+	.zrel .zrel-selects select { min-width: 140px; }
+	.zrel .zrel-card { min-height: 360px; }
+	.zrel .zrel-card__copy { padding: 40px 12px 40px 40px; }
+	.zrel .zrel-card__title { font-size: 32px; line-height: 36px; }
+	.zrel .zrel-card__excerpt { font-size: 16px; line-height: 24px; margin-bottom: 24px; }
+	.zrel .zrel-card__media img { right: 22px; width: calc(100% - 22px); }
+	.zrel .zrel-tags { top: 22px; right: 22px; }
 }
 @media (max-width: 900px) {
-	.zrel .zrel-grid { gap: 22px; }
-	.zrel .is-featured .zrel-card { grid-template-columns: 1fr; min-height: 0; }
-	.zrel .is-featured .zrel-card__copy { padding: 8px 40px 40px; }
-	.zrel .is-featured .zrel-card__media { order: -1; height: 300px; padding: 36px 40px 18px; }
-	.zrel .zrel-card__copy { padding: 26px 26px 28px; }
-	.zrel .zrel-card__media { height: 200px; padding: 22px 26px 0; }
+	/* Search on its own row, the three menus under it */
+	.zrel .zrel-tools { grid-template-columns: 1fr auto; }
+	.zrel .zrel-search { grid-column: 1 / -1; grid-row: 1; }
+	.zrel .zrel-card { min-height: 300px; }
+	.zrel .zrel-card__copy { padding: 34px 8px 34px 30px; }
+	.zrel .zrel-card__title { font-size: 26px; line-height: 30px; }
+	.zrel .zrel-card__excerpt { -webkit-line-clamp: 2; }
 	.zrel .zrel-archive__title { font-size: 38px; line-height: 42px; }
 }
 @media (max-width: 767px) {
-	.zrel .zrel-intro { padding: 34px 0 20px; }
+	.zrel .zrel-intro { padding: 34px 0 22px; }
+	.zrel .zrel-intro__row { flex-direction: column; gap: 16px; }
 	.zrel .zrel-title { font-size: 40px; line-height: 43px; }
 	.zrel .zrel-lead { font-size: 17px; line-height: 25px; }
-	.zrel .zrel-search { max-width: none; }
-	.zrel .zrel-search input { height: 50px; padding-left: 42px; font-size: 15px; }
+	.zrel .zrel-rss { margin-top: 0; }
+	.zrel .zrel-tools { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+	.zrel .zrel-search input { padding-left: 42px; font-size: 15px; }
 	.zrel .zrel-search .znews-i { left: 14px; }
-	.zrel .zrel-card__excerpt { -webkit-line-clamp: 2; margin-bottom: 20px; }
-	/* Chips scroll sideways on phones */
-	.zrel .zrel-cats { margin-inline: calc(var(--z23w-gutter) * -1); }
-	.zrel .zrel-cats__row { flex-wrap: nowrap; overflow-x: auto; padding: 2px var(--z23w-gutter) 6px; scroll-padding-inline: var(--z23w-gutter); scrollbar-width: none; }
-	.zrel .zrel-cats__row::-webkit-scrollbar { display: none; }
-	.zrel .zrel-cats::after { position: absolute; top: 0; right: 0; bottom: 6px; width: 36px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff); content: ""; pointer-events: none; }
-	.zrel .zrel-bar { align-items: stretch; flex-direction: column; gap: 14px; }
-	.zrel .zrel-selects { width: 100%; }
+	.zrel .zrel-filter { grid-column: 1 / -1; justify-self: stretch; }
+	.zrel .zrel-filter__btn { width: 100%; }
+	.zrel .zrel-filter__menu { right: 0; }
+	.zrel .zrel-selects { grid-column: 1 / -1; }
 	.zrel .zrel-selects .znews-select { flex: 1 1 0; min-width: 0; }
 	.zrel .zrel-selects select { width: 100%; min-width: 0; }
-	.zrel .zrel-status { justify-content: space-between; }
-	.zrel .zrel-grid { grid-template-columns: 1fr; gap: 18px; }
-	.zrel .zrel-card__title { font-size: 21px; line-height: 26px; }
-	.zrel .is-featured .zrel-card__title { font-size: 28px; line-height: 32px; }
-	.zrel .is-featured .zrel-card__excerpt { font-size: 16px; line-height: 24px; }
-	.zrel .is-featured .zrel-card__copy { padding: 4px 24px 30px; }
-	.zrel .is-featured .zrel-card__media { height: 210px; padding: 24px 24px 12px; }
-	.zrel .is-featured .zrel-card__excerpt { -webkit-line-clamp: 3; }
-	.zrel .zrel-card__copy { padding: 22px 22px 26px; }
-	.zrel .zrel-card__media { height: 140px; padding: 18px 22px 0; }
+	/* Phones: compact text-only modules. Device artwork is hidden to save space and the
+	   description is cut to two lines. */
+	.zrel .zrel-grid { gap: 16px; }
+	.zrel .zrel-card { display: flex; flex-direction: column; min-height: 0; border-radius: 24px; }
+	.zrel .zrel-card__media { display: none; }
+	.zrel .zrel-card__copy { order: 1; padding: 0 22px 26px; }
+	.zrel .zrel-tags { position: static; order: 0; justify-content: flex-start; max-width: none; padding: 24px 22px 14px; }
+	.zrel .zrel-tags li { font-size: 12.5px; padding: 3px 10px; }
+	.zrel .zrel-card--text .zrel-card__copy, .zrel .zrel-card:not(:has(.zrel-tags)) .zrel-card__copy { padding-top: 26px; }
+	.zrel .zrel-card__latest { margin-bottom: 12px; font-size: 12px; padding: 3px 10px; }
+	.zrel .zrel-card__title { font-size: 23px; line-height: 27px; }
+	.zrel .zrel-card__date { margin-top: 8px; font-size: 14px; line-height: 20px; }
+	.zrel .zrel-card__excerpt { -webkit-line-clamp: 2; margin: 10px 0 18px; font-size: 15px; line-height: 22px; }
 	.zrel .zrel-archive__title { font-size: 31px; line-height: 35px; }
 	.zrel .zrel-year__btn { min-height: 64px; padding: 12px 18px; }
 	.zrel .zrel-year__name { font-size: 18px; }

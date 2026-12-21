@@ -17,6 +17,8 @@ to /tmp/relsrc and converted by build_release_page.py.
 """
 import datetime, html, json, os, re, subprocess, sys
 from bs4 import BeautifulSoup
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fetch_news_content import clean_body
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tools", "releases-data.json")
@@ -47,6 +49,22 @@ def versions(title):
         if v not in out:
             out.append(v)
     return out
+
+
+def release_body(markup, title):
+    """Release text for the detail page: same cleaning as Blog & News (builder wrappers
+    removed, text and images kept as published). A leading heading that repeats the page
+    title is dropped because the page prints the title itself."""
+    soup = BeautifulSoup(clean_body(markup), "html.parser")
+    first = soup.find(True)
+    norm = lambda t: re.sub(r"\W+", "", t).lower()
+    if first is not None and first.name in ("h2", "h3") and norm(first.get_text()) == norm(title):
+        first.decompose()
+    for li in soup.find_all("li"):  # list wrappers left by the editor: <li><ul>…</ul></li>
+        kids = [c for c in li.children if getattr(c, "name", None) or str(c).strip()]
+        if len(kids) == 1 and getattr(kids[0], "name", None) in ("ul", "ol") and li.parent.name in ("ul", "ol") and len(li.parent.find_all("li", recursive=False)) == 1:
+            li.parent.replace_with(kids[0])
+    return str(soup).strip()
 
 
 def main():
@@ -93,6 +111,7 @@ def main():
             "versions": versions(title),
             "excerpt": text(p["excerpt"]["rendered"]),
             "body": text(p["content"]["rendered"]),
+            "body_html": release_body(p["content"]["rendered"], title),
             "image": img,
         })
 
@@ -131,6 +150,13 @@ def main():
             "image": None,
         })
 
+    zp = json.loads(get(f"{WP}/wp-json/wp/v2/pages?slug=archived-versions-of-zac"))[0]
+    zbody = BeautifulSoup(release_body(zp["content"]["rendered"], html.unescape(zp["title"]["rendered"])), "html.parser")
+    lead = zbody.find("h4")
+    if lead is not None:  # the intro sentence is marked up as a heading on the source page
+        lead.name = "p"
+    zac_page = {"title": html.unescape(zp["title"]["rendered"]), "url": zp["link"], "date": zp["date"][:10],
+                "modified": zp["modified"][:10], "body_html": str(zbody).strip()}
     zac = next((a["href"] for a in soup.select("a[href]") if a.get_text(strip=True) == "ZAC Versions"), None)
     data = {
         "_about": "Snapshot of zultys.com/release written by tools/fetch_releases.py. Do not edit by hand: re-run the fetch. "
@@ -138,6 +164,8 @@ def main():
         "source": f"{WP}/wp-json/wp/v2/release and {WP}/release/",
         "fetched": datetime.date.today().isoformat(),
         "archived_zac_url": zac,
+        "archived_zac_page": zac_page,
+        "rss_url": f"{WP}/release/feed/",
         "releases": releases,
         "other_release_notes": legacy,
     }

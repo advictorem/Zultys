@@ -1,7 +1,7 @@
 /* Zultys Software Releases (/release/)
    Search, category, year and sort work together on the whole archive: the
    release modules (Module 3) and Other Release Notes (Module 4). State lives in
-   the URL (?search=&category=&year=&sort=oldest) so a filtered view can be
+   the URL (?search=&category=a,b&year=&sort=oldest) so a filtered view can be
    bookmarked or shared; Back/Forward restore it. Every release is already in the
    HTML, so with JavaScript off the full list still shows. */
 (function () {
@@ -15,12 +15,12 @@
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	var q = $('[data-rel-q]'), qClear = $('[data-rel-q-clear]');
-	var chips = $$('.zrel-chip');
+	var boxes = $$('[data-rel-cat]'), fBtn = $('[data-rel-filter-btn]'), fMenu = $('[data-rel-filter-menu]'), fValue = $('[data-rel-filter-value]'), fWrap = $('[data-rel-filter]');
 	var yearSel = $('[data-rel-year]'), sortSel = $('[data-rel-sort]');
 	var count = $('[data-rel-count]'), clears = $$('[data-rel-clear]');
-	var grid = $('[data-rel-grid]'), more = $('[data-rel-more]'), moreWrap = $('[data-rel-more-wrap]'), moreCount = $('[data-rel-more-count]');
+	var grid = $('[data-rel-grid]'), more = $('[data-rel-more]'), moreWrap = $('[data-rel-more-wrap]');
 	var noneCurrent = $('[data-rel-none-current]'), olderHint = $('[data-rel-older-hint]'), empty = $('[data-rel-empty]');
-	var years = $$('.zrel-year'), archiveNone = $('[data-rel-archive-none]');
+	var years = $$('.zrel-year');
 	var expandAll = $('[data-rel-expand-all]'), expandLabel = $('[data-rel-expand-label]');
 	var archive = $('[data-rel-archive]');
 
@@ -36,7 +36,7 @@
 	var legacy = DATA.items.filter(function (r) { return r.l; });
 	var newest = grid.getAttribute('data-newest');
 
-	var state = { search: '', category: '', year: '', sort: 'newest' };
+	var state = { search: '', cats: [], year: '', sort: 'newest' };
 	var shown = 1 + PER;
 
 	/* ---------------- Search ---------------- */
@@ -64,15 +64,16 @@
 		return function (r) { for (var i = 0; i < tests.length; i++) if (!tests[i](r.hay)) return false; return true; };
 	}
 	function matches(r, m) {
-		if (state.category && r.c.indexOf(state.category) === -1) return false;
+		// Several checked categories: a release tagged with any of them matches.
+		if (state.cats.length && !state.cats.some(function (c) { return r.c.indexOf(c) !== -1; })) return false;
 		if (state.year && r.d.slice(0, 4) !== state.year) return false;
 		return m ? m(r) : true;
 	}
 	function sorted(list) {
 		return list.slice().sort(function (a, b) { return state.sort === 'oldest' ? (a.d < b.d ? -1 : a.d > b.d ? 1 : 0) : (a.d < b.d ? 1 : a.d > b.d ? -1 : 0); });
 	}
-	function active() { return !!(state.search || state.category || state.year || state.sort !== 'newest'); }
-	function filtering() { return !!(state.search || state.category || state.year); }
+	function active() { return !!(state.search || state.cats.length || state.year || state.sort !== 'newest'); }
+	function filtering() { return !!(state.search || state.cats.length || state.year); }
 
 	/* ---------------- Render ---------------- */
 	function render(opts) {
@@ -85,7 +86,7 @@
 		// Module 3: reorder the existing list items, feature the first when newest-first.
 		var feature = state.sort === 'newest';
 		var limit = feature ? shown : shown - 1;
-		current.forEach(function (r) { r.el.hidden = true; r.el.classList.remove('is-featured', 'is-newest'); });
+		current.forEach(function (r) { r.el.hidden = true; r.el.classList.remove('is-newest'); });
 		cur.forEach(function (r, i) {
 			grid.appendChild(r.el);
 			if (i < limit) {
@@ -94,13 +95,8 @@
 				if (wasHidden && opts.animate && !reduce.matches) { r.el.classList.remove('is-entering'); void r.el.offsetWidth; r.el.classList.add('is-entering'); }
 			}
 		});
-		if (feature && cur[0]) {
-			cur[0].el.classList.add('is-featured');
-			if (cur[0].id === newest) cur[0].el.classList.add('is-newest');
-		}
-		var visible = Math.min(cur.length, limit);
+		if (feature && cur[0] && cur[0].id === newest) cur[0].el.classList.add('is-newest');
 		moreWrap.hidden = cur.length <= limit;
-		moreCount.textContent = cur.length > limit ? 'Showing ' + visible + ' of ' + cur.length + ' releases' : '';
 
 		// Module 4: rows by year; while filtering, open the years that have matches.
 		var oldIds = {}; old.forEach(function (r) { oldIds[r.id] = 1; });
@@ -115,16 +111,15 @@
 			var c = $('[data-year-count]', sec);
 			var all = +c.dataset.total;
 			c.textContent = filtering() && n !== all ? n + ' of ' + all + ' release notes' : all + ' release note' + (all === 1 ? '' : 's');
-			if (opts.autoOpen) setYear(sec, filtering() && n > 0);
+			if (opts.autoOpen && filtering() && n > 0) setYear(sec, true);
 		});
-		archiveNone.hidden = !(filtering() && old.length === 0 && total > 0);
 		syncExpandAll();
 
 		// Empty states and counts
 		empty.hidden = total !== 0;
 		noneCurrent.hidden = !(cur.length === 0 && old.length > 0);
 		if (!noneCurrent.hidden) olderHint.innerHTML = old.length + ' older release note' + (old.length === 1 ? ' matches' : 's match') + ' in <a href="#zrel-archive-title">Other Release Notes</a>.';
-		archive.hidden = total === 0;
+		archive.hidden = old.length === 0;
 		count.textContent = 'Showing ' + total + ' release' + (total === 1 ? '' : 's');
 		clears.forEach(function (b) { if (b.closest('[data-rel-empty]')) return; b.hidden = !active(); });
 		qClear.hidden = !q.value;
@@ -159,8 +154,7 @@
 	/* ---------------- URL state ---------------- */
 	function readURL() {
 		var p = new URLSearchParams(location.search);
-		var cat = p.get('category') || '';
-		state.category = DATA.cats[cat] ? cat : '';
+		state.cats = (p.get('category') || '').split(',').filter(function (c, i, a) { return DATA.cats[c] && a.indexOf(c) === i; });
 		state.search = (p.get('search') || '').trim();
 		var y = p.get('year') || '';
 		state.year = $$('option', yearSel).some(function (o) { return o.value === y; }) ? y : '';
@@ -168,18 +162,19 @@
 	}
 	function writeURL(push) {
 		var p = new URLSearchParams();
-		if (state.category) p.set('category', state.category);
+		if (state.cats.length) p.set('category', state.cats.join(','));
 		if (state.year) p.set('year', state.year);
 		if (state.search) p.set('search', state.search);
 		if (state.sort !== 'newest') p.set('sort', state.sort);
-		var s = p.toString();
+		var s = p.toString().replace(/%2C/g, ',');
 		var url = location.pathname + (s ? '?' + s : '') + location.hash;
 		if (url === location.pathname + location.search + location.hash) return;
 		history[push ? 'pushState' : 'replaceState'](null, '', url);
 	}
 	function syncControls() {
 		if (document.activeElement !== q) q.value = state.search;
-		chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.cat === state.category ? 'true' : 'false'); });
+		boxes.forEach(function (b) { b.checked = state.cats.indexOf(b.value) !== -1; });
+		fValue.textContent = !state.cats.length ? 'All Categories' : state.cats.length === 1 ? DATA.cats[state.cats[0]] : state.cats.length + ' selected';
 		yearSel.value = state.year;
 		sortSel.value = state.sort;
 	}
@@ -201,25 +196,35 @@
 	});
 	$('[data-rel-form]').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); state.search = q.value.trim(); apply(true); });
 	qClear.addEventListener('click', function () { q.value = ''; state.search = ''; apply(true); q.focus(); });
-	chips.forEach(function (c) {
-		c.addEventListener('click', function () { state.category = c.dataset.cat; apply(true); });
-	});
-	// Arrow keys move between chips (they stay individually tabbable too)
-	$('[data-rel-cats]').addEventListener('keydown', function (e) {
-		var i = chips.indexOf(document.activeElement);
-		if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+	// Filter By: a menu of checkboxes; more than one may be checked.
+	function openMenu(open) {
+		fMenu.hidden = !open;
+		fBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+	}
+	fBtn.addEventListener('click', function () { var open = fMenu.hidden; openMenu(open); if (open) boxes[0].focus(); });
+	document.addEventListener('click', function (e) { if (!fWrap.contains(e.target)) openMenu(false); });
+	fWrap.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && !fMenu.hidden) { openMenu(false); fBtn.focus(); return; }
+		var i = boxes.indexOf(document.activeElement);
+		if (i < 0 || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
 		e.preventDefault();
-		var n = chips[(i + (e.key === 'ArrowRight' ? 1 : chips.length - 1)) % chips.length];
-		n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+		boxes[(i + (e.key === 'ArrowDown' ? 1 : boxes.length - 1)) % boxes.length].focus();
+	});
+	fWrap.addEventListener('focusout', function (e) { if (e.relatedTarget && !fWrap.contains(e.relatedTarget)) openMenu(false); });
+	boxes.forEach(function (b) {
+		b.addEventListener('change', function () {
+			state.cats = boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+			apply(true);
+		});
 	});
 	yearSel.addEventListener('change', function () { state.year = yearSel.value; apply(true); });
 	sortSel.addEventListener('change', function () { state.sort = sortSel.value; apply(true, false); });
 	clears.forEach(function (b) {
 		b.addEventListener('click', function () {
-			state = { search: '', category: '', year: '', sort: 'newest' };
+			state = { search: '', cats: [], year: '', sort: 'newest' };
 			q.value = '';
 			apply(true);
-			years.forEach(function (s) { setYear(s, false); });
+			years.forEach(function (s) { setYear(s, true); });
 			syncExpandAll();
 		});
 	});
@@ -236,10 +241,6 @@
 	syncControls();
 	render({ autoOpen: true });
 	if (state.search) (loadIndex() || Promise.resolve()).then(function () { render({ autoOpen: true }); });
-	// Keep the active chip in view on phones
-	var on = $('.zrel-chip[aria-pressed="true"]');
-	if (on && on.dataset.cat) on.scrollIntoView({ block: 'nearest', inline: 'center' });
-
 	/* ---------------- Staging header ---------------- */
 	var dismiss = $('[data-z23w-dismiss]');
 	if (dismiss) dismiss.addEventListener('click', function () { dismiss.closest('[data-z23w-announcement]').hidden = true; });
