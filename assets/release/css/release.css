@@ -286,3 +286,10 @@
 	.zrel .is-newest .zrel-card__copy { padding-top: 0; }
 }
 @media (min-width: 768px) { .zrel .is-newest .zrel-card__copy { padding-top: 84px; } }
+
+/* Revision: Clear Filters is an outlined pill with an X and a full-size tap area */
+.zrel .zrel-status .zrel-clear { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 12px 0 18px; border: 1px solid #c9d2df; border-radius: 999px; background: #fff; color: var(--z26-color-navy); font-size: 15px; font-weight: 700; line-height: 20px; text-decoration: none; transition: border-color 160ms ease, background-color 160ms ease; }
+.zrel .zrel-status .zrel-clear:hover { border-color: var(--z26-color-navy); background: var(--zr-surface); }
+.zrel .zrel-status .zrel-clear[hidden] { display: none; }
+.zrel .zrel-clear .zrel-i { width: 20px; height: 20px; stroke-width: 2.2; }
+@media (max-width: 767px) { .zrel .zrel-status .zrel-clear { justify-content: center; width: 100%; min-height: 48px; } }

@@ -297,7 +297,7 @@ def page(data, cats, items):
 		</div>
 		<div class="zrel-status">
 			<p class="z23w-visually-hidden" role="status" aria-live="polite" data-rel-count></p>
-			<button class="znews-clear" type="button" hidden data-rel-clear>Clear Filters</button>
+			<button class="znews-clear zrel-clear" type="button" hidden data-rel-clear>Clear Filters{ICON["x"]}</button>
 		</div>
 	</div>
 </section>
