@@ -232,3 +232,8 @@
 	.zrel .zrel-zac__panel { align-items: flex-start; flex-direction: column; padding: 28px 24px; }
 	.zrel .zrel-zac__title { font-size: 22px; line-height: 27px; }
 }
+
+/* Revision: each year in Other Release Notes is its own panel, with space between */
+.zrel .zrel-years { display: grid; gap: 18px; overflow: visible; border: 0; border-radius: 0; background: none; }
+.zrel .zrel-year, .zrel .zrel-year + .zrel-year { overflow: hidden; border: 1px solid var(--zr-line); border-radius: 20px; background: #fff; }
+@media (max-width: 767px) { .zrel .zrel-years { gap: 14px; } .zrel .zrel-year, .zrel .zrel-year + .zrel-year { border-radius: 16px; } }
