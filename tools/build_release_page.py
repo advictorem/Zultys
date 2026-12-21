@@ -108,8 +108,12 @@ def process_images(items):
                 region = ndi.binary_opening(region, iterations=1)
                 lum, lb = rgb.mean(2), bg.mean()
                 al = np.where(region, np.clip((lb - lum) / lb * 2.6, 0, 1), 1.0)
-                soft = ndi.uniform_filter((~region).astype(np.float32), 3)
-                al = np.where(~region, np.minimum(1, soft * 1.6), al)
+                # Pull the outline in 2px so no light fringe of the old background is left,
+                # then soften it so the edge is smooth rather than stepped.
+                core = ndi.binary_erosion(ndi.binary_closing(~region, iterations=2), iterations=2)
+                edge_al = np.clip(ndi.gaussian_filter(core.astype(np.float32), 1.0) * 1.15, 0, 1)
+                near_obj = ndi.binary_dilation(~region, iterations=2)
+                al = np.where(near_obj, edge_al, al)
                 a = np.dstack([np.where(region[..., None], 0, rgb), al * 255]).astype(np.uint8)
                 im = Image.fromarray(a, "RGBA")
             box = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()

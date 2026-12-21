@@ -276,3 +276,6 @@
 	.zrel .zrel-filter__btn { min-width: 0; overflow: hidden; padding-left: 12px; padding-right: 32px; text-overflow: ellipsis; }
 	.zrel .zrel-filter__menu { right: auto; }
 }
+
+/* Revision: MX Release 19.0.20 artwork 10% smaller */
+.zrel .zrel-card__media img[src*="/3440-"] { scale: .9; }
