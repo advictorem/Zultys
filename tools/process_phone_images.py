@@ -21,7 +21,7 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 W, H, BASE, LEFT = 1060, 800, 690, 60
 WIDTHS = (530, 1060)
 SCALE = 2                      # work at 2x, then reduce
-PRODUCT_W = {"zip-49ga": 930, "zip-47ge": 850, "zip-45w": 655, "z-23w": 790, "z-22g": 725, "zip-460m": 480}
+PRODUCT_W = {"zip-49ga": 930, "zip-47ge": 850, "zip-45w": 690, "z-23w": 790, "z-22g": 725, "zip-460m": 480}
 
 def clean(im):
     """Trim to the product: drop stray specks and un-matte white in soft edge pixels."""
