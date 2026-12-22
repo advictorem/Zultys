@@ -30,3 +30,13 @@ im = im.crop(im.getbbox())
 im.thumbnail((900, 900), Image.LANCZOS)
 im.save(os.path.join(OUT, "deployment-models.webp"), quality=92, method=6)
 print("models", im.size)
+
+# Data center photo (supplied). Cropped to the drive bays; the equipment maker's badge at the
+# bottom of the frame is left out of the crop.
+im = Image.open(os.path.join(SRC, "datacenter.jpg")).convert("RGB")
+W, H = im.size
+im = im.crop((round(W * .10), round(H * .08), round(W * .98), round(H * .08) + round(W * .88 * .65)))
+for w in (800, 1400):
+    r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    r.save(os.path.join(OUT, f"data-center-{w}.webp"), quality=84, method=6)
+    print("data-center", r.size)

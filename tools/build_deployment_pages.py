@@ -31,17 +31,18 @@ WHY = [
     ("Reliable", "Multiple redundant data centers operating 24/7/365 for system protection", '<path d="M16 3.500l10 3.800v7.900c0 6-4 10.600-10 13.300-6-2.700-10-7.300-10-13.300V7.300z"/><path d="M11.500 16l3.200 3.200 5.800-6.200"/>'),
     ("Business Continuity", "Continuous operation even if your power is out or internet connection is down", '<path d="M26.500 16a10.500 10.500 0 1 1-3.100-7.400"/><path d="M27 5v5.500h-5.500M16 10v6.300l4 2.400"/>'),
 ]
+# Shortened descriptions (requested 22 Dec); the originals are on zultys.com/zultys-cloud-services/
 STRATEGY = [
-    ("Initial Cost Savings", "No large upfront investment needed to purchase an office communications system."),
-    ("Ongoing Cost Savings", "You pay only for services and features on a per-employee basis. Features can be easily added or removed as your business needs change."),
-    ("Mobility", "MX Mobile enables workers to access the same features of ZCS on their smart phones, like total call control, office directory, IM, Presence, Visual Voicemail, and more."),
-    ("Work Anywhere", "When your office phone system is virtual, employees can work from home, remote offices, on the road, and even overseas — just as if they were in the office."),
-    ("Presence and IM", "See employees’ availability status instantly, in a meeting, at lunch, on the phone, and more. Exchange secure instant messages with colleagues to streamline communications."),
-    ("Enterprise Capabilities", "For some businesses, UC with an integrated contact center can be cost-prohibitive, but not with Zultys' powerful feature packages which don’t require infrastructure investments."),
-    ("Scalability", "Virtual systems are designed to expand and grow with your business. You can easily add phones and services, up to 10,000, as needed."),
-    ("Multiple Location Connectivity", "Our solutions are interconnectable across system type. This allows you to easily tie multiple locations together, and set-up a premise-based system in some locations and cloud solutions in others."),
-    ("Easy Set-up and Admin", "With ZCS, be up and running quickly. Administration is simple with an admin interface that enables user management, monitoring, and the ability to make changes at any time."),
-    ("Reliability", "Zultys maintains multiple redundant data centers that are supervised and maintained 24/7/365, so your communications infrastructure is secure and always protected."),
+    ('Initial Cost Savings', 'No large upfront investment in an office communications system.'),
+    ('Ongoing Cost Savings', 'Pay per employee for only what you use. Add or remove features as your needs change.'),
+    ('Mobility', 'MX Mobile puts call control, office directory, IM, Presence, and Visual Voicemail on your smart phone.'),
+    ('Work Anywhere', 'Work from home, remote offices, or on the road, just as if you were in the office.'),
+    ('Presence and IM', 'See availability at a glance and exchange secure instant messages with colleagues.'),
+    ('Enterprise Capabilities', 'UC with an integrated contact center, without infrastructure investments.'),
+    ('Scalability', 'Easily add phones and services, up to 10,000, as your business grows.'),
+    ('Multiple Location Connectivity', 'Tie multiple locations together, mixing premise-based and cloud systems.'),
+    ('Easy Set-up and Admin', 'Be up and running quickly, with simple administration for users, monitoring, and changes.'),
+    ('Reliability', 'Multiple redundant data centers, supervised and maintained 24/7/365.'),
 ]
 POINT_ICONS = {'Initial Cost Savings': '<circle cx="16" cy="16" r="11.500"/><path d="M19.600 12.300c-.700-1.200-2-1.900-3.600-1.900-2.100 0-3.600 1.100-3.600 2.700s1.400 2.400 3.600 2.900 3.800 1.300 3.800 3-1.600 2.800-3.800 2.800c-1.700 0-3.100-.800-3.900-2.200M16 8v2.400M16 21.800V24"/>', 'Ongoing Cost Savings': '<path d="M4.500 5v22.500H27"/><path d="M9 11l5.500 5.500 4-3.500 7 7.500"/><path d="M25.500 15v5.500H20"/>', 'Mobility': '<rect x="9.500" y="3.500" width="13" height="25" rx="3"/><path d="M14 24.500h4"/><path d="M13.500 8.500h5"/>', 'Work Anywhere': '<path d="M16 28.500s9-7.800 9-15a9 9 0 0 0-18 0c0 7.200 9 15 9 15z"/><circle cx="16" cy="13.500" r="3.500"/>', 'Presence and IM': '<path d="M5 7.500a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-9l-6 5.500v-5.500H8a3 3 0 0 1-3-3z"/><circle cx="16" cy="13" r="3"/>', 'Enterprise Capabilities': '<rect x="5" y="4" width="13" height="24" rx="2"/><path d="M18 12h7a2 2 0 0 1 2 2v14H18M9.500 10h4M9.500 15h4M9.500 20h4M22 18h1M22 23h1"/>', 'Scalability': '<path d="M5 27h22M9 27V19M16 27V13M23 27V7"/><path d="M19.500 7H23v3.500"/>', 'Multiple Location Connectivity': '<circle cx="16" cy="7" r="3.500"/><circle cx="6.500" cy="24" r="3.500"/><circle cx="25.500" cy="24" r="3.500"/><path d="M14.300 10l-6 11M17.700 10l6 11M10 24h12"/>', 'Easy Set-up and Admin': '<path d="M5 9h13M24 9h3M5 16h4M15 16h12M5 23h11M22 23h5"/><circle cx="21" cy="9" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="19" cy="23" r="3"/>', 'Reliability': '<path d="M16 3.500l10 3.800v7.900c0 6-4 10.600-10 13.300-6-2.700-10-7.300-10-13.300V7.300z"/><path d="M11.500 16l3.200 3.200 5.800-6.200"/>'}
 COLS = ["MX-E/MX-E+/MX-E++", "MX-SE II", "MX Virtual"]
@@ -213,7 +214,7 @@ def cloud():
 			<p>With a Zultys Cloud Service solution, your communications system resides in a server located in a remote, state-of-the-art data center, and you access it through the internet. Servers are fully redundant with failover protection, backed up by multiple data centers, and are supervised around the clock.</p>
 			<p>With Cloud Services, you can be up and running very quickly because there is no on-site installation or infrastructure needed. Ongoing administration is simple with the MX Admin interface that enables user management, monitoring, and the ability for you to make changes to your service at any time.</p>
 		</div>
-		<div class="zdep-portrait" data-zbps-reveal style="--d:90ms">{RING}<img src="{A}/img/connected.webp" width="524" height="524" alt="Person accessing data on laptop" loading="lazy" decoding="async"></div>
+		<div class="zdep-portrait" data-zbps-reveal style="--d:90ms"><img src="{A}/img/connected.webp" width="524" height="524" alt="Person accessing data on laptop" loading="lazy" decoding="async">{RING}</div>
 	</div>
 </section>
 
@@ -237,7 +238,7 @@ def cloud():
 	<div class="zbps-wave" data-zbps-wave aria-hidden="true"></div>
 	<button class="z23w-wave-toggle" type="button" data-zbps-wave-toggle aria-label="Pause background animation" hidden></button>
 	<div class="z23w-container zdep-split__inner">
-		<div class="zdep-portrait" data-zbps-reveal>{RING}<img src="{A}/img/reliability.webp" width="584" height="584" alt="Person looking at camera and smiling" loading="lazy" decoding="async"></div>
+		<div class="zdep-portrait" data-zbps-reveal><img src="{A}/img/reliability.webp" width="584" height="584" alt="Person looking at camera and smiling" loading="lazy" decoding="async"></div>
 		<div data-zbps-reveal style="--d:90ms">
 			<h2 class="z23w-type-section" id="zdep-reliability-title">Delivering 99.999 Reliability</h2>
 			<p class="z23w-type-lead">We give you the peace of mind of knowing your communications system is reliable, secure, and fully operational whenever you need it.</p>
@@ -245,27 +246,33 @@ def cloud():
 	</div>
 </section>
 
-<!-- Module 7: designed to fit you, local support -->
+<!-- Module 7: designed to fit you (photo above the text), local support with the quote card -->
 <section class="zdep-fit" aria-label="Designed to fit you">
 	<div class="z23w-container z23w-container--wide zdep-fit__grid">
-		<article class="zdep-fit__card" data-zbps-reveal>
-			<h2 class="z23w-type-card">The Infinite Possibilities of the Cloud, Designed to Fit You</h2>
-			<p class="zdep-fit__lead">When selecting a business phone system, one size doesn’t fit all. It’s about designing the right fit so you can focus on running your business, not worrying about your company’s communication needs.</p>
-			<p>The right fit is the one that gives you the tools you need to increase productivity and efficiency, helps you grow your business profitability, and improves your customers support and engagement.</p>
-			<p>Zultys Cloud Solutions are built upon over a decade of experience of delivering powerful enterprise-class communications capabilities for small, medium, and large organizations across the United States.</p>
-			<p>Servers installed in our state-of-the-art data centers are fully redundant with multiple levels of failure protection and are supervised around the clock. This ensures the uptime and reliability that your business demands. This service continuity protects the lifeline of your business by keeping you connected and your teams’ workflow moving.</p>
-			<p>We have the system and the experience to help you communicate smarter.</p>
+		<article class="zdep-fit__story" data-zbps-reveal>
+			<div class="zdep-fit__photo"><img src="{A}/img/data-center-1400.webp" srcset="{A}/img/data-center-800.webp 800w, {A}/img/data-center-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 600px" width="1400" height="910" alt="Rows of drives with green status lights in a data center rack" loading="lazy" decoding="async"></div>
+			<div class="zdep-fit__text">
+				<h2 class="z23w-type-card">The Infinite Possibilities of the Cloud, Designed to Fit You</h2>
+				<p class="zdep-fit__lead">When selecting a business phone system, one size doesn’t fit all. It’s about designing the right fit so you can focus on running your business, not worrying about your company’s communication needs.</p>
+				<p>The right fit is the one that gives you the tools you need to increase productivity and efficiency, helps you grow your business profitability, and improves your customers support and engagement.</p>
+				<p>Zultys Cloud Solutions are built upon over a decade of experience of delivering powerful enterprise-class communications capabilities for small, medium, and large organizations across the United States.</p>
+				<p>Servers installed in our state-of-the-art data centers are fully redundant with multiple levels of failure protection and are supervised around the clock. This ensures the uptime and reliability that your business demands. This service continuity protects the lifeline of your business by keeping you connected and your teams’ workflow moving.</p>
+				<p>We have the system and the experience to help you communicate smarter.</p>
+			</div>
 		</article>
-		<article class="zdep-fit__card" data-zbps-reveal style="--d:90ms">
-			<h2 class="z23w-type-card">Local Support</h2>
-			<p class="zdep-fit__lead">With Zultys, you are supported by your local certified Agent or Partner reseller, and not just some voice on the phone.</p>
-			<p>From system design to training your personnel, adding additional users, billing questions, and general ongoing support and maintenance, your local Zultys contact is there for you.</p>
-			<figure class="zdep-quote">
+		<div class="zdep-fit__side">
+			<article class="zdep-fit__text" data-zbps-reveal style="--d:90ms">
+				<h2 class="z23w-type-card">Local Support</h2>
+				<p class="zdep-fit__lead">With Zultys, you are supported by your local certified Agent or Partner reseller, and not just some voice on the phone.</p>
+				<p>From system design to training your personnel, adding additional users, billing questions, and general ongoing support and maintenance, your local Zultys contact is there for you.</p>
+			</article>
+			<figure class="zdep-quote" data-zbps-reveal style="--d:140ms">
 				<figcaption class="zdep-quote__label">Support That Makes A Lasting Impact</figcaption>
 				<blockquote><p>“For a number of years, I haven’t had a reseller that I could depend on. Zultys’ Cloud Help Desk Team takes time to listen and get a full understanding of any issue or question. They provide prompt assistance and never make me feel like I'm taking up their time. Kudos to all of you!! Keep doing what you are doing!!”</p></blockquote>
-				<p class="zdep-quote__by">Private MD Labs</p>
+				<!-- generic medical mark (not the customer's own logo) -->
+				<p class="zdep-quote__by"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#fff" stroke-width="2.500"/><path d="M20 11.500h8v8.500h8.500v8H28v8.500h-8V28h-8.500v-8H20z" fill="#fff"/></svg><span>Private MD Labs</span></p>
 			</figure>
-		</article>
+		</div>
 	</div>
 </section>
 

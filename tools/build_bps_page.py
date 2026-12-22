@@ -135,7 +135,7 @@ def main():
 		</div>
 		<div class="zbps-haas__card" data-zbps-reveal>
 			<div class="zbps-haas__list">
-				<h3 class="zbps-haas__label">HaaS Deployment Options</h3>
+				<h3 class="z23w-visually-hidden">HaaS Deployment Options</h3>
 {options}
 				<p class="zbps-actions"><a class="z23w-btn z23w-btn--gradient" href="https://www.zultys.com/hardware-as-a-service/">Learn More About HaaS</a></p>
 			</div>

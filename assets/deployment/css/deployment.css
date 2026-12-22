@@ -28,7 +28,8 @@
 .zdep .zdep-split h2 + p { margin-top: 18px; }
 .zdep .zdep-portrait { position: relative; justify-self: center; width: min(100%, 440px); padding: 5%; }
 /* the ring is a clockwise arrow that turns slowly */
-.zdep .zdep-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zdep .zdep-ring { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.zdep .zdep-portrait--plain { padding: 0; }
 @media (prefers-reduced-motion: no-preference) { .zdep .zdep-ring { animation: zdep-turn 16s linear infinite; } }
 @keyframes zdep-turn { to { transform: rotate(360deg); } }
 .zdep .zdep-portrait img { position: relative; display: block; width: 100%; height: auto; border-radius: 50%; }
@@ -57,17 +58,21 @@
 .zdep .zdep-point p { margin-top: 8px; font-size: 16px; line-height: 23px; }
 @media (hover: hover) and (pointer: fine) { .zdep .zdep-point:hover { transform: translateY(-4px); box-shadow: 0 12px 34px rgba(0, 6, 64, .2); } }
 
-/* Fit and local support */
-.zdep .zdep-fit { padding: var(--z23w-section-space) 0; background: var(--zd-surface); }
-.zdep .zdep-fit__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 16px; }
-.zdep .zdep-fit__card { padding: 40px 40px 44px; border-radius: var(--z23w-radius-card); background: #fff; box-shadow: var(--z23w-shadow-card); }
-.zdep .zdep-fit__card h2 { text-wrap: balance; }
-.zdep .zdep-fit__lead { margin-top: 14px; font-weight: 700; }
-.zdep .zdep-quote { margin: 30px 0 0; padding: 26px 28px 28px; border-radius: 20px; background: var(--z23w-gradient-lavender); }
-.zdep .zdep-quote__label { color: var(--z26-color-navy); font-size: 13px; font-weight: 700; line-height: 18px; letter-spacing: .08em; text-transform: uppercase; }
-.zdep .zdep-quote blockquote { margin: 12px 0 0; }
-.zdep .zdep-quote blockquote p { font-size: 19px; font-style: italic; font-weight: 600; line-height: 27px; letter-spacing: -.015em; }
-.zdep .zdep-quote__by { margin-top: 14px; font-weight: 800; }
+/* Fit (photo above the text) and local support with the gradient quote card */
+.zdep .zdep-fit { padding: var(--z23w-section-space) 0; }
+.zdep .zdep-fit__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 56px; }
+.zdep .zdep-fit__photo { overflow: hidden; aspect-ratio: 1400 / 910; border-radius: var(--z23w-radius-card); }
+.zdep .zdep-fit__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.zdep .zdep-fit__story .zdep-fit__text { padding: 30px 24px 0; }
+.zdep .zdep-fit__text h2 { font-size: 30px; line-height: 34px; text-wrap: balance; }
+.zdep .zdep-fit__lead { margin-top: 12px; font-weight: 700; }
+.zdep .zdep-fit__side { display: flex; flex-direction: column; gap: 32px; }
+.zdep .zdep-quote { display: flex; flex: 1; flex-direction: column; margin: 0; padding: 52px 56px 48px; border-radius: var(--z23w-radius-card); background: var(--z23w-gradient-lavender); }
+.zdep .zdep-quote__label { color: var(--z26-color-navy); font-size: 30px; font-weight: 800; line-height: 34px; letter-spacing: -.03em; text-wrap: balance; }
+.zdep .zdep-quote blockquote { margin: 18px 0 40px; }
+.zdep .zdep-quote blockquote p { font-size: 19px; line-height: 27px; letter-spacing: -.015em; }
+.zdep .zdep-quote__by { display: flex; align-items: center; gap: 14px; margin-top: auto; color: #fff; font-size: 24px; font-weight: 700; line-height: 28px; letter-spacing: .01em; }
+.zdep .zdep-quote__by svg { flex: none; width: 52px; height: 52px; }
 
 /* On-premise */
 .zdep .zdep-prem-hero .zbps-hero__photo img { object-position: 38% 22%; }
@@ -106,7 +111,8 @@
 	.zdep .zdep-why__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
 	.zdep .zdep-split__inner { gap: 44px; }
 	.zdep .zdep-packages__card { padding: 44px 40px; }
-	.zdep .zdep-fit__card { padding: 32px 28px 36px; }
+	.zdep .zdep-fit__grid { gap: 36px; }
+	.zdep .zdep-quote { padding: 40px 36px; }
 	.zdep .zdep-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.zdep .zdep-devices--card { margin-top: -110px; }
 }
@@ -130,9 +136,11 @@
 	.zdep .zdep-why__grid { gap: 32px; }
 	.zdep .zdep-packages__card { padding: 36px 24px; }
 	.zdep .zdep-packages__card h2 { font-size: 27px; line-height: 32px; }
-	.zdep .zdep-fit__card { padding: 28px 22px 30px; }
-	.zdep .zdep-quote { padding: 22px 20px; }
+	.zdep .zdep-fit__story .zdep-fit__text { padding: 24px 4px 0; }
+	.zdep .zdep-fit__text h2, .zdep .zdep-quote__label { font-size: 25px; line-height: 29px; }
+	.zdep .zdep-quote { padding: 32px 24px; }
 	.zdep .zdep-quote blockquote p { font-size: 17px; line-height: 25px; }
+	.zdep .zdep-quote__by { font-size: 20px; }
 	.zdep .zdep-hardware { padding: 32px 24px; gap: 22px; }
 	/* chart: scrolls sideways with the feature column pinned, as on the bundles page */
 	.zdep .zdep-table-wrap { overflow-x: auto; }
