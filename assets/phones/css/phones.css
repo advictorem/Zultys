@@ -24,10 +24,10 @@
 }
 .zpha .zpha-card:hover { translate: 0 -4px; border-color: #a9c4e6; box-shadow: 0 16px 40px rgba(0, 6, 64, .09); }
 /* The canvas has clear space round the product; the negative side margins line the product up with the text */
-.zpha .zpha-card__media { width: calc(100% + 36px); margin: calc(var(--lift) * -1) -18px 0; pointer-events: none; }
-.zpha .zpha-card__media img { display: block; width: 100%; height: auto; aspect-ratio: 1060 / 800; object-fit: contain; transition: translate 400ms var(--z23w-ease); }
+.zpha .zpha-card__media { width: calc(100% + 36px); margin: calc(var(--lift) * -1) -18px calc((100% + 36px) * -.0849); pointer-events: none; }
+.zpha .zpha-card__media img { display: block; width: 100%; height: auto; aspect-ratio: 1060 / 890; object-fit: contain; transition: translate 400ms var(--z23w-ease); }
 .zpha .zpha-card:hover .zpha-card__media img { translate: 0 -5px; }
-.zpha .zpha-card__name { margin: 8px 0 0; color: var(--z26-color-navy); font-size: 27px; font-weight: 800; line-height: 32px; letter-spacing: -.025em; }
+.zpha .zpha-card__name { position: relative; margin: 8px 0 0; color: var(--z26-color-navy); font-size: 27px; font-weight: 800; line-height: 32px; letter-spacing: -.025em; }
 .zpha .zpha-card__text { margin: 12px 0 26px; color: #4d5770; font-size: 17px; line-height: 26px; letter-spacing: -.005em; text-wrap: pretty; }
 .zpha .zpha-card__cta { margin-top: auto; }
 /* Accessory: small type label in the corner, compatibility note where the button would be */

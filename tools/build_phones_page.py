@@ -24,7 +24,7 @@ def phone_card(p, i):
         label = ""
     load = 'fetchpriority="high"' if i < 3 else 'loading="lazy"'
     return f"""			<li class="zpha-card" data-zpha-reveal style="--i:{i % 3}">{label}
-				<div class="zpha-card__media"><img src="{A}/img/{n}-1060.webp" srcset="{A}/img/{n}-530.webp 530w, {A}/img/{n}-1060.webp 1060w" sizes="(max-width: 767px) 86vw, (max-width: 1100px) 44vw, 380px" width="1060" height="800" alt="{esc(p["alt"])}" {load} decoding="async"></div>
+				<div class="zpha-card__media"><img src="{A}/img/{n}-1060.webp" srcset="{A}/img/{n}-530.webp 530w, {A}/img/{n}-1060.webp 1060w" sizes="(max-width: 767px) 86vw, (max-width: 1100px) 44vw, 380px" width="1060" height="890" alt="{esc(p["alt"])}" {load} decoding="async"></div>
 				<h2 class="zpha-card__name">{esc(p["name"])}</h2>
 				<p class="zpha-card__text">{esc(p["description"]).replace("Wi-Fi", '<span class="zpha-nb">Wi-Fi</span>')}</p>
 				{action}

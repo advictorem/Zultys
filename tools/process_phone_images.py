@@ -7,7 +7,7 @@ Source files (supplied by Zultys, all with transparent backgrounds): zip-49ga.pn
 zip-47ge.png, zip-45w.png, z-23w.png (the approved Z 23W hero artwork), z-22g.png,
 zip-460m.png. The products are only trimmed and scaled, never redrawn.
 
-Every product is placed on the same 1060 x 800 canvas with a shared baseline and left
+Every product is placed on the same 1060 x 890 canvas with a shared baseline and left
 edge, at a matched visual scale, over the soft ground shadow used for the Z 23W hero
 (tools/process_assets.py). The page can then use one image size for every card.
 """
@@ -18,14 +18,13 @@ from scipy import ndimage as ndi
 
 SRC = sys.argv[1]
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "phones", "img")
-W, H, BASE, LEFT = 1060, 800, 690, 60
+W, H, BASE, LEFT = 1060, 890, 690, 60
 WIDTHS = (530, 1060)
 SCALE = 2                      # work at 2x, then reduce
 PRODUCT_W = {"zip-49ga": 930, "zip-47ge": 850, "zip-45w": 690, "z-23w": 790, "z-22g": 725, "zip-460m": 480}
 
-# The ZIP 45W is photographed at an angle, so a flat ground shadow separates from it: no
-# shadow, and placed lower and further right (canvas px), as in the approved mock-up.
-NO_SHADOW = {"zip-45w"}
+# The ZIP 45W sits lower and further right (canvas px) so it lines up with the other phones
+# in its row, as in the approved mock-up. The extra canvas height leaves room for its shadow.
 OFFSET = {"zip-45w": (80, 106)}
 
 def clean(im):
@@ -54,7 +53,7 @@ for name, pw in PRODUCT_W.items():
     canvas = Image.new("RGBA", (W * SCALE, H * SCALE), (0, 0, 0, 0))
     fh = int(h * .2)
     foot = im.getchannel("A").resize((int(w * .97), fh), Image.LANCZOS)
-    for blur, opacity, dy in () if name in NO_SHADOW else ((w * .035, .30, int(h * .035)), (w * .012, .22, int(h * .012))):
+    for blur, opacity, dy in ((w * .035, .30, int(h * .035)), (w * .012, .22, int(h * .012))):
         m = Image.new("L", canvas.size, 0)
         m.paste(foot, (x + int(w * .015), y + h - fh + dy))
         m = m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * opacity))
