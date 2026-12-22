@@ -296,3 +296,10 @@
 
 /* Revision: intro copy fits on two lines on desktop */
 @media (min-width: 1000px) { .zrel .zrel-lead { max-width: 730px; } }
+
+/* Intro centred above the search bar. The RSS button keeps its top-right place on wide
+   screens and sits under the text, centred, on narrower ones. */
+.zrel .zrel-intro__row { position: relative; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.zrel .zrel-lead { margin-inline: auto; }
+.zrel .zrel-rss { margin-top: 0; }
+@media (min-width: 1101px) { .zrel .zrel-rss { position: absolute; top: 10px; right: 0; } }

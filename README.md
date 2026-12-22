@@ -46,11 +46,11 @@ link to their existing pages on zultys.com until those are redesigned (change `u
 
 ## Video Tutorials (`/video-tutorials/`)
 
-Redesigned video library: hero, search and category filters, two featured tutorials, three card grids, Work Smarter Tips and the shared closing module.
+Redesigned video library: hero, two featured tutorials, three card grids, Work Smarter Tips (with the Z 23W animated wave) and the shared closing module.
 
 - **Build:** `python3 tools/process_video_images.py` (images, sizes written to `tools/video-images.json`), then `python3 tools/build_video_tutorials_page.py`. Content lives in `tools/video-tutorials.json`; styles and script in `assets/video-tutorials/`.
 - **Content:** titles, destinations, Vimeo players and descriptions come from the current page and each video's own page on zultys.com. A description is the opening sentence of the video page; three videos have none there (Contact Center Demo, MXreport Intro & Tutorial, Salesforce Integration) and are shown without one.
 - **Card (`card()` in the builder):** the thumbnail opens the video in a lightbox, as the current page does; the text link goes to the video's page. The link reads "View video page with chapters" only where that page has chapters (ZAC Training, Mobile ZAC Tutorial, ZIP 47GE, Custom Buttons on ZIP4 Phones) and "View video page" elsewhere.
 - **Thumbnails:** built in HTML and CSS (gradient, white logo, play button) around an image. Software thumbnails use frames taken from the tutorial videos themselves, cropped only; phone thumbnails reuse the Phones page images; the two featured cards, the portraits and the ZAC Headsets and Softphone screenshot are the supplied artwork. The frame sources sit outside the repo (`/tmp/vtsrc`), with each crop recorded in `process_video_images.py`.
-- **Search and filters:** client-side over every video and tip on the page; state is kept in `?search=` and `?category=`.
+- **Cards:** outlined, with the Z 23W feature card's gradient and hover (4px lift and shadow). Descriptions are clamped to two lines. A section with `"limit"` in the JSON (ZAC Tutorials: 3) shows that many cards and a "Load More Videos" button; without JavaScript every card is shown.
 - **Canonical:** `https://www.zultys.com/video-tutorials/`, so no duplicate indexable page is created. Header, announcement and footer are the shared staging shell.

@@ -4,15 +4,8 @@
 		"title": "Video Tutorials",
 		"sub": "Get Started with These ZAC and Mobile ZAC Tutorials to Help You Get the Most from Zultys"
 	},
-	"filters": [
-		{ "id": "all", "label": "All Tutorials" },
-		{ "id": "zac", "label": "ZAC" },
-		{ "id": "mobile-zac", "label": "Mobile ZAC" },
-		{ "id": "ip-phones", "label": "IP Phones" },
-		{ "id": "advanced", "label": "Advanced Features" }
-	],
 	"featured": {
-		"heading": "ZAC and Mobile ZAC Tutorials",
+		"heading": "Featured ZAC and Mobile ZAC Tutorials",
 		"label": "Zultys Video Tutorial",
 		"items": [
 			{ "title": "ZAC Training", "slug": "zac-training", "cat": "zac", "vimeo": "954133914", "h": "f93ad26ecc", "chapters": true, "art": "featured-zac", "kind": "laptop",
@@ -24,7 +17,7 @@
 		]
 	},
 	"sections": [
-		{ "id": "zac", "heading": "ZAC Tutorials", "label": "ZAC Tutorial", "items": [
+		{ "id": "zac", "heading": "ZAC Tutorials", "label": "ZAC Tutorial", "limit": 3, "items": [
 			{ "title": "Zultys Video Calling – User to User", "slug": "zultys-video-calling-user-to-user", "vimeo": "898430093", "art": "ui-video-calling", "kind": "window",
 			  "alt": "ZAC window during a video call between two users",
 			  "desc": "Zultys Advanced Communicator (ZAC) users can now place video calls to other ZAC users." },

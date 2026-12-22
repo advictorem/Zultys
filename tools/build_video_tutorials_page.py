@@ -47,7 +47,7 @@ def art(v, meta, sizes, lazy=True):
             f'sizes="{sizes}" width="{w2}" height="{h2}" alt="{esc(v["alt"])}"{" loading=\"lazy\"" if lazy else ""} decoding="async"></span>')
 
 
-def card(v, label, meta, featured=False):
+def card(v, label, meta, featured=False, extra=False):
     """VideoTutorialCard: thumbnail, category label, title, description, text link."""
     url = SITE + v["slug"] + "/"
     cta = CTA_CHAPTERS if v.get("chapters") else CTA_PLAIN
@@ -55,8 +55,8 @@ def card(v, label, meta, featured=False):
     desc = f'\n\t\t\t\t\t<p class="zvid-card__desc">{esc(v["desc"])}</p>' if v["desc"] else ""
     tag = "h3"
     cls = "zvid-card zvid-card--featured" if featured else "zvid-card"
-    search = esc((v["title"] + " " + v["desc"] + " " + label).lower())
-    return f"""				<li class="{cls}" data-zvid-card data-cat="{v["cat"]}" data-search="{search}" data-zvid-reveal>
+    more = " data-zvid-extra" if extra else ""   # beyond the section's first row; shown by "Load More Videos"
+    return f"""				<li class="{cls}"{more} data-zvid-reveal>
 					<a class="zvid-thumb" href="{url}" data-zvid-play="{esc(player(v))}" data-title="{esc(v["title"])}" aria-label="Play video: {esc(v["title"])}">
 						<img class="zvid-thumb__logo" src="/assets/z23w/icons/zultys-logo-white.svg" width="113" height="21" alt="">
 						{art(v, meta, sizes, lazy=not featured)}
@@ -87,24 +87,26 @@ def main():
           "mainEntity": {"@type": "ItemList", "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "name": v["title"], "url": SITE + v["slug"] + "/"} for i, v in enumerate(everything)]}}
 
-    chips = "\n".join(
-        f'\t\t\t\t<button class="zvid-chip" type="button" data-zvid-filter="{f["id"]}" aria-pressed="{"true" if f["id"] == "all" else "false"}">{esc(f["label"])}</button>'
-        for f in d["filters"])
     featured = "\n".join(card(v, d["featured"]["label"], meta, featured=True) for v in d["featured"]["items"])
     sections = []
     for i, s in enumerate(d["sections"]):
-        cards = "\n".join(card(v, s["label"], meta) for v in s["items"])
+        limit = s.get("limit")
+        cards = "\n".join(card(v, s["label"], meta, extra=bool(limit) and n >= limit) for n, v in enumerate(s["items"]))
+        more = (f"""
+		<p class="zvid-more" data-zvid-more-wrap>
+			<button class="z23w-btn z23w-btn--outline-light zvid-more__btn" type="button" data-zvid-more>Load More Videos</button>
+		</p>""" if limit and len(s["items"]) > limit else "")
         sections.append(f"""<!-- Module {i + 3}: {s["heading"]} -->
-<section class="zvid-section{" zvid-section--tint" if i % 2 == 0 else ""}" aria-labelledby="zvid-{s["id"]}-title" data-zvid-section>
+<section class="zvid-section{" zvid-section--tint" if i % 2 == 0 else ""}" aria-labelledby="zvid-{s["id"]}-title">
 	<div class="z23w-container z23w-container--wide">
 		<h2 class="zvid-h2" id="zvid-{s["id"]}-title">{esc(s["heading"])}</h2>
 		<ul class="zvid-grid">
 {cards}
-		</ul>
+		</ul>{more}
 	</div>
 </section>""")
     tips = "\n".join(
-        f'\t\t\t\t<li data-zvid-card data-cat="tips" data-search="{esc((t["n"] + " " + t["title"] + " work smarter tips").lower())}">'
+        f'\t\t\t\t<li>'
         f'<a class="zvid-tip" href="{t["url"]}"><span class="zvid-tip__play">{PLAY_SMALL}</span>'
         f'<span class="zvid-tip__text"><span class="zvid-tip__n">{esc(t["n"])}</span> {esc(t["title"])}</span></a></li>'
         for t in d["tips"]["items"])
@@ -131,7 +133,7 @@ def main():
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/gid7nhu.css">
 <link rel="preload" as="image" href="{A}/img/hero-headset-{hw2}.webp" imagesrcset="{A}/img/hero-headset-{hw1}.webp {hw1}w, {A}/img/hero-headset-{hw2}.webp {hw2}w" imagesizes="(max-width: 899px) 70vw, 520px">
-<!-- Shared design system and staging header/footer; news.css for the search field base -->
+<!-- Shared design system and staging header/footer; news.css for links and labels -->
 <link rel="stylesheet" href="/assets/z23w/css/z23w.css">
 <link rel="stylesheet" href="/assets/z23w/css/staging-shell.css">
 <link rel="stylesheet" href="/assets/news/css/news.css">
@@ -160,31 +162,8 @@ def main():
 </div>
 
 <main id="zvid-content">
-<!-- Search and filters. They work on every video on the page. URL keys: ?search= &category= -->
-<section class="zvid-tools" aria-label="Search and filter video tutorials">
-	<div class="z23w-container z23w-container--wide">
-		<form class="zvid-search znews-search" role="search" action="/video-tutorials/" data-zvid-form>
-			<label class="z23w-visually-hidden" for="zvid-q">Search video tutorials</label>
-			{bn.ICON["search"]}
-			<input id="zvid-q" name="search" type="search" placeholder="Search video tutorials..." autocomplete="off" spellcheck="false" data-zvid-q>
-			<button class="zvid-search__clear" type="button" aria-label="Clear search" hidden data-zvid-q-clear>{X}</button>
-		</form>
-		<div class="zvid-chips" role="group" aria-label="Filter by category" data-zvid-chips>
-{chips}
-		</div>
-		<div class="zvid-status">
-			<p class="z23w-visually-hidden" role="status" aria-live="polite" data-zvid-count></p>
-			<button class="zvid-clear" type="button" hidden data-zvid-clear>Clear Filters{X}</button>
-		</div>
-		<div class="zvid-empty" hidden data-zvid-empty>
-			<p class="zvid-empty__title">No video tutorials match your search.</p>
-			<p>Try a different word, or clear the search and filters to see every tutorial.</p>
-		</div>
-	</div>
-</section>
-
 <!-- Module 2: featured ZAC and Mobile ZAC tutorials -->
-<section class="zvid-section zvid-section--featured" aria-labelledby="zvid-featured-title" data-zvid-section>
+<section class="zvid-section zvid-section--featured" aria-labelledby="zvid-featured-title">
 	<div class="z23w-container z23w-container--wide">
 		<h2 class="zvid-h2" id="zvid-featured-title">{esc(d["featured"]["heading"])}</h2>
 		<ul class="zvid-grid zvid-grid--featured">
@@ -196,7 +175,10 @@ def main():
 {chr(10).join(sections)}
 
 <!-- Module 6: Work Smarter Tips -->
-<section class="zvid-tips" aria-labelledby="zvid-tips-title" data-zvid-section>
+<section class="zvid-tips" aria-labelledby="zvid-tips-title">
+	<!-- Animated dotted wave behind the module: the Z 23W page's wave (vendor/zultys-wave.js) -->
+	<div class="zvid-wave" data-zvid-wave aria-hidden="true"></div>
+	<button class="z23w-wave-toggle zvid-wave-toggle" type="button" data-zvid-wave-toggle aria-label="Pause background animation" hidden></button>
 	<div class="z23w-container z23w-container--wide zvid-tips__inner">
 		<div class="zvid-tips__copy" data-zvid-reveal>
 			<h2 class="zvid-h2" id="zvid-tips-title">{esc(d["tips"]["heading"])}</h2>
@@ -206,12 +188,6 @@ def main():
 			</ul>
 		</div>
 		<div class="zvid-tips__media" data-zvid-reveal>
-			<svg class="zvid-tips__lines" viewBox="0 0 640 640" fill="none" aria-hidden="true">
-				<path d="M-20 470C90 300 250 190 430 170 520 160 600 180 670 220"/>
-				<path d="M-20 520C100 350 270 240 450 225 530 218 610 235 670 268"/>
-				<path d="M-20 570C110 400 290 292 470 280 545 275 615 290 670 318"/>
-				<path d="M40 660C150 500 320 380 500 350 570 340 630 348 670 362"/>
-			</svg>
 			<img src="{A}/img/tips-laptop-{tw2}.webp" srcset="{A}/img/tips-laptop-{tw1}.webp {tw1}w, {A}/img/tips-laptop-{tw2}.webp {tw2}w" sizes="(max-width: 899px) 70vw, 460px" width="{tw2}" height="{th2}" alt="Woman smiling while working at a laptop" loading="lazy" decoding="async">
 		</div>
 	</div>
@@ -242,6 +218,7 @@ def main():
 {footer}
 <!-- /STAGING SHELL -->
 </div>
+<script src="/assets/z23w/js/vendor/zultys-wave.js" defer></script>
 <script src="{A}/js/video-tutorials.js" defer></script>
 </body>
 </html>
