@@ -49,6 +49,9 @@ def main():
 
 <!-- Modules 2 and 3: five phones and one accessory (no button, compatibility note instead) -->
 <section class="zpha-library" aria-label="Phones and accessories">
+	<!-- Animated dotted wave between the intro and the phones: the Z 23W page's phone-suite wave (vendor/zultys-wave.js) -->
+	<div class="zpha-wave" data-zpha-wave aria-hidden="true"></div>
+	<button class="z23w-wave-toggle zpha-wave-toggle" type="button" data-zpha-wave-toggle aria-label="Pause background animation" hidden></button>
 	<div class="z23w-container z23w-container--wide">
 		<ul class="zpha-grid">
 {chr(10).join(phone_card(p, i) for i, p in enumerate(d["products"]))}
@@ -75,7 +78,7 @@ def main():
     assert css in h and js in h
     h = h.replace("<!-- Blog & News only -->", "<!-- Blog & News: light header and base styles reused as-is -->")
     h = h.replace(css, css + f'\n<!-- Phones & Accessories only -->\n<link rel="stylesheet" href="{A}/css/phones.css">')
-    h = h.replace(js, js + f'\n<script src="{A}/js/phones.js" defer></script>')
+    h = h.replace(js, js + f'\n<script src="/assets/z23w/js/vendor/zultys-wave.js" defer></script>\n<script src="{A}/js/phones.js" defer></script>')
     bn.write("phones-and-accessories/index.html", h)
     print(len(d["products"]), "products")
 

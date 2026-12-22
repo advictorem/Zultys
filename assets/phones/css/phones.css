@@ -86,3 +86,13 @@
 @media (max-width: 420px) { .zpha .zpha-cta__actions { flex-direction: column; align-items: center; } .zpha .zpha-cta__actions .z23w-btn { width: 100%; max-width: 260px; min-height: 44px; } }
 .zpha .zpha-nb { white-space: nowrap; }
 @media (max-width: 767px) { .zpha .zpha-card__cta, .zpha .zpha-cta__actions .z23w-btn { border-radius: 999px; } }
+
+/* Dotted wave between the intro copy and the first row (the Z 23W phone-suite wave).
+   The dots sit in the lower half of the canvas, so it starts behind the intro and the
+   visible wave falls in the gap and behind the tops of the phones. */
+.zpha .zpha-intro { position: relative; z-index: 1; }
+.zpha .zpha-library { position: relative; isolation: isolate; padding-top: 128px; }
+.zpha .zpha-wave { position: absolute; top: -210px; right: 0; left: 0; z-index: -1; height: 520px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.zpha .zpha-wave-toggle { top: 24px; bottom: auto; }
+@media (max-width: 1100px) { .zpha .zpha-library { padding-top: 112px; } }
+@media (max-width: 767px) { .zpha .zpha-library { padding-top: 84px; } .zpha .zpha-wave { top: -120px; height: 340px; } }
