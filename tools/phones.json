@@ -1,0 +1,18 @@
+{
+	"_about": "Copy for /phones-and-accessories/, verbatim from 'Phone Library Page Outline.docx' and the page brief. Order is the display order. Run: python3 tools/build_phones_page.py",
+	"heading": "Integrated Phone Suite",
+	"intro": "Designed for simplicity, flexibility, and productivity, the Zultys Integrated IP Phone Suite offers a range of models to meet the needs of every role across your organization. Mix and match Zultys phones or integrate compatible third-party SIP phones to create a communications solution tailored to your business.",
+	"products": [
+		{ "name": "ZIP 49GA IP Phone", "image": "zip-49ga", "alt": "Zultys ZIP 49GA IP Phone with large touchscreen, camera and handset.", "description": "The Android-powered phone brings call controls and visual communication tools together on a 7-inch touchscreen for an intuitive user experience.", "url": "https://www.zultys.com/phone/zip-49ga-ip-phone/" },
+		{ "name": "ZIP 47GE IP Phone", "image": "zip-47ge", "alt": "Zultys ZIP 47GE IP Phone with wide color display, keypad and handset.", "description": "Combines a hi-resolution color display and dual Gigabit Ethernet ports in a feature-rich IP phone that’s ideal for busy executives and heavy phone users.", "url": "https://www.zultys.com/phone/zip-47ge-ip-phone/" },
+		{ "name": "ZIP 45W IP Phone", "image": "zip-45w", "alt": "Zultys ZIP 45W IP Phone with color display, silver keypad and handset.", "description": "Incorporates a 2.8” 320x240 pixel color display, dual Gigabit Ethernet ports, Wi-Fi, and Bluetooth in a feature-rich IP phone suitable for the most demanding of users.", "url": "https://www.zultys.com/phone/zip-45w-ip-phone/" },
+		{ "name": "Z 23W IP Phone", "image": "z-23w", "alt": "Zultys Z 23W IP Phone in navy with color display and handset.", "description": "Combining a color display, dual Gigabit Ethernet ports, integrated Wi-Fi and Bluetooth are just the start for this feature-rich IP phone, an ideal tool for busy phone users.", "url": "/phone/z-23w-ip-phone/" },
+		{ "name": "Z 22G IP Phone", "image": "z-22g", "alt": "Zultys Z 22G IP Phone with color display, line keys and handset.", "description": "Easy-to-use, cost-effective, with a color display, dedicated line keys, and dual Gigabit Ethernet ports with Power over Ethernet (PoE).", "url": "https://www.zultys.com/phone/z-22g-ip-phone/" },
+		{ "name": "ZIP 460M Expansion Module", "image": "zip-460m", "alt": "Zultys ZIP 460M Expansion Module with color display and rows of programmable keys.", "description": "Enhance call handling efficiency with a 5.5-inch color display and 78 programmable keys for quick access to contacts and frequently used functions.", "accessory": true, "compatibility": "Compatible with ZIP 45W" }
+	],
+	"cta": {
+		"heading": "Find out which Zultys IP phone is right for you.",
+		"demo": { "label": "Request Demo", "url": "https://zultysredesdev.wpenginepowered.com/request-demo/" },
+		"expert": { "label": "Speak To An Expert", "url": "https://zultysredesdev.wpenginepowered.com/contact-us/" }
+	}
+}
