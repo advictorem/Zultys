@@ -23,6 +23,7 @@ SITE = "https://www.zultys.com/videos/"
 CANONICAL = "https://www.zultys.com/video-tutorials/"
 CTA_CHAPTERS = "View video page with chapters"   # only where the video page lists chapters
 CTA_PLAIN = "View video page"
+ROW = 3   # every section shows one row of three; the rest wait for "Load More Videos"
 
 PLAY = ('<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff"/>'
         '<path d="M26.200 20.700v22.600a1.600 1.600 0 0 0 2.450 1.360l17.800-11.300a1.600 1.600 0 0 0 0-2.720l-17.800-11.300a1.600 1.600 0 0 0-2.450 1.360z" fill="#1f6fe0"/></svg>')
@@ -90,7 +91,7 @@ def main():
     featured = "\n".join(card(v, d["featured"]["label"], meta, featured=True) for v in d["featured"]["items"])
     sections = []
     for i, s in enumerate(d["sections"]):
-        limit = s.get("limit")
+        limit = s.get("limit", ROW)
         cards = "\n".join(card(v, s["label"], meta, extra=bool(limit) and n >= limit) for n, v in enumerate(s["items"]))
         more = (f"""
 		<p class="zvid-more" data-zvid-more-wrap>

@@ -17,7 +17,7 @@
 		]
 	},
 	"sections": [
-		{ "id": "zac", "heading": "ZAC Tutorials", "label": "ZAC Tutorial", "limit": 3, "items": [
+		{ "id": "zac", "heading": "ZAC Tutorials", "label": "ZAC Tutorial", "items": [
 			{ "title": "Zultys Video Calling – User to User", "slug": "zultys-video-calling-user-to-user", "vimeo": "898430093", "art": "ui-video-calling", "kind": "window",
 			  "alt": "ZAC window during a video call between two users",
 			  "desc": "Zultys Advanced Communicator (ZAC) users can now place video calls to other ZAC users." },
