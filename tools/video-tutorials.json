@@ -85,9 +85,18 @@
 		"heading": "Zultys Work Smarter Tips",
 		"intro": "Zultys has put together some quick clips to help you and your team work smarter with our Unified Communications solutions. These tips will show you faster and easier ways to communicate and collaborate.",
 		"items": [
-			{ "n": "Tip #1", "title": "How to Convert Your Voicemails to Text", "url": "https://www.zultys.com/videos/how-to-convert-your-voicemails-to-text/" },
-			{ "n": "Tip #2", "title": "How to Quickly Delete Multiple Voicemails", "url": "https://www.zultys.com/videos/how-to-quickly-delete-multiple-voicemails/" },
-			{ "n": "Tip #3", "title": "How to Set Presence Alerts", "url": "https://www.zultys.com/videos/how-to-set-presence-alerts/" }
+			{ "n": "Tip #1", "title": "How to Convert Your Voicemails to Text", "slug": "how-to-convert-your-voicemails-to-text", "art": "ui-tip-voicemail-text", "kind": "window",
+			  "mp4": "https://www.zultys.com/wp-content/uploads/2022/10/Zultys-Work-Smarter-Tip-%E2%80%94-Voicemail-Transcription.mp4", "poster": "tip-voicemail-text-poster",
+			  "alt": "ZAC voicemail inbox showing a voicemail transcript",
+			  "desc": "This Work Smarter Tip shows you how ZAC can convert your voicemails to text and send them to you as an email, with an attached audio file of the voicemail, giving you the option of reading or listening to your voicemails from any email client." },
+			{ "n": "Tip #2", "title": "How to Quickly Delete Multiple Voicemails", "slug": "how-to-quickly-delete-multiple-voicemails", "art": "ui-tip-delete-voicemails", "kind": "window",
+			  "mp4": "https://www.zultys.com/wp-content/uploads/2022/10/Zultys-Work-Smarter-Tip-%E2%80%93-Deleting-Multiple-Voicemail-Messages.mp4", "poster": "tip-delete-voicemails-poster",
+			  "alt": "ZAC asking to confirm deleting all voicemails",
+			  "desc": "Our newest Work Smarter tip will show you how to quickly delete all those voicemails that are clogging up your inbox – It’s that easy!" },
+			{ "n": "Tip #3", "title": "How to Set Presence Alerts", "slug": "how-to-set-presence-alerts", "art": "ui-tip-presence-alerts", "kind": "window",
+			  "mp4": "https://www.zultys.com/wp-content/uploads/2022/10/Zultys-Work-Smarter-Tip-%E2%80%93-Setting-Presence-Alerts.mp4", "poster": "tip-presence-alerts-poster",
+			  "alt": "ZAC conversation with the presence alert menu open",
+			  "desc": "This tip shows you how to set Presence alerts, so you’ll always know the status of your teammates without having to check – It’s that easy!" }
 		]
 	},
 	"cta": {

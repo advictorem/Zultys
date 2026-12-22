@@ -129,6 +129,36 @@
    585
   ]
  ],
+ "ui-tip-voicemail-text": [
+  [
+   520,
+   365
+  ],
+  [
+   760,
+   534
+  ]
+ ],
+ "ui-tip-delete-voicemails": [
+  [
+   520,
+   359
+  ],
+  [
+   760,
+   525
+  ]
+ ],
+ "ui-tip-presence-alerts": [
+  [
+   520,
+   398
+  ],
+  [
+   760,
+   582
+  ]
+ ],
  "ui-headsets": [
   [
    520,

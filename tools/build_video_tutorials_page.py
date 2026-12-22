@@ -112,6 +112,10 @@ def watch(v, page, everything, meta):
     download = (f'\n\t\t\t<p class="zvid-watch__download"><a class="z23w-btn z23w-btn--outline-light" href="{page["download"]}">Download the Video</a></p>'
                 if page["download"] else "")
     cards = "\n".join(card(x, x["label"], meta, lightbox=False) for x in related(v, page, everything))
+    if v.get("mp4"):   # Work Smarter Tips are hosted files on zultys.com, played natively as on the old page
+        screen = (f'<video src="{v["mp4"]}" poster="{A}/img/{v["poster"]}.webp" controls controlslist="nodownload" preload="metadata" playsinline aria-label="{esc(title)}"></video>')
+    else:
+        screen = (f'<iframe src="{esc(player(v))}" title="{esc(title)}" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>')
     share = bn.share({"canonical": canonical, "title": title})
     main = f"""
 <article class="znews-article zvid-watch">
@@ -124,7 +128,7 @@ def watch(v, page, everything, meta):
 			</ol>
 		</nav>
 		<div class="zvid-watch__player">
-			<iframe src="{esc(player(v))}" title="{esc(title)}" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+			{screen}
 		</div>
 		<header class="zvid-watch__head">
 			<p class="znews-label">{esc(v["label"])}</p>
@@ -198,7 +202,7 @@ def main():
 </section>""")
     tips = "\n".join(
         f'\t\t\t\t<li>'
-        f'<a class="zvid-tip" href="{t["url"]}"><span class="zvid-tip__play">{PLAY_SMALL}</span>'
+        f'<a class="zvid-tip" href="/videos/{t["slug"]}/"><span class="zvid-tip__play">{PLAY_SMALL}</span>'
         f'<span class="zvid-tip__text"><span class="zvid-tip__n">{esc(t["n"])}</span> {esc(t["title"])}</span></a></li>'
         for t in d["tips"]["items"])
     c = d["cta"]
@@ -315,9 +319,12 @@ def main():
 </html>
 """
     bn.write("video-tutorials/index.html", html)
+    for t in d["tips"]["items"]:
+        t["label"], t["group"] = "Work Smarter Tip", "tips"
+    library = everything + d["tips"]["items"]
     pages = json.load(open(os.path.join(ROOT, "tools", "video-pages.json"), encoding="utf-8"))
-    for v in everything:
-        watch(v, pages[v["slug"]], everything, meta)
+    for v in library:
+        watch(v, pages[v["slug"]], library, meta)
     n = len(everything)
     print(n, "videos,", sum(1 for v in everything if v.get("chapters")), "with chapters,", sum(1 for v in everything if not v["desc"]), "without a description")
 

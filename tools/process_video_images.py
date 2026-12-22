@@ -37,6 +37,13 @@ FRAMES = {
     "mxreport": ("mxr.jpg", (0, 0, 1280, 720), 1280),
     "salesforce": ("sf.jpg", (0, 0, 1280, 720), 1280),
 }
+# Work Smarter Tips: the original page thumbnails (clean ZAC windows). Cropped to the window for
+# the card; kept whole as the video poster.
+TIPS = {
+    "voicemail-text": ("Thumbnail_03_VoicemailTranscription-1-1.jpg", (50, 62, 890, 652)),
+    "delete-voicemails": ("Thumbnail_04_DeletingMultiple-1-1.jpg", (90, 87, 852, 613)),
+    "presence-alerts": ("Thumbnail_02_SettingPresenceAlert-1-1.jpg", (41, 42, 808, 629)),
+}
 PHONES = ["zip-49ga", "zip-47ge", "zip-45w", "z-23w", "z-22g"]
 
 
@@ -60,6 +67,11 @@ def main():
         kx, ky = im.width / ref, im.height / (ref * 9 / 16)
         im = im.crop((round(box[0] * kx), round(box[1] * ky), round(box[2] * kx), round(box[3] * ky)))
         meta["ui-" + name] = save(im, "ui-" + name, (520, 1040))
+
+    for name, (f, box) in TIPS.items():
+        im = Image.open(os.path.join(SRC, "tips", f)).convert("RGB")
+        meta["ui-tip-" + name] = save(im.crop(box), "ui-tip-" + name, (520, 760), q=90)
+        im.save(os.path.join(OUT, f"tip-{name}-poster.webp"), quality=86, method=6)
 
     # ZAC Headsets and Softphone: the supplied screenshot. The ZAC window is cropped out of it;
     # the corner the reference's play button covered is filled with the window's own sidebar colour

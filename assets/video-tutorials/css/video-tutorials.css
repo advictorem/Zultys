@@ -176,7 +176,7 @@
 /* Video pages (/videos/<slug>/): white article template, video first, title under it */
 .zvid .zvid-watch { padding-bottom: 64px; }
 .zvid .zvid-watch__player { margin-top: 22px; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 18px; background: #000; box-shadow: 0 14px 40px rgba(0, 6, 64, .14); }
-.zvid .zvid-watch__player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.zvid .zvid-watch__player iframe, .zvid .zvid-watch__player video { display: block; width: 100%; height: 100%; border: 0; }
 .zvid .zvid-watch__head { margin-top: 26px; }
 .zvid .zvid-watch__head .znews-label { margin: 0; }
 .zvid .zvid-watch__title { max-width: 900px; margin-top: 8px; font-size: 36px; line-height: 42px; }

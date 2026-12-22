@@ -37,7 +37,7 @@ def clean(el):
 
 def main():
     d = json.load(open(os.path.join(ROOT, "tools/video-tutorials.json"), encoding="utf-8"))
-    items = d["featured"]["items"] + [v for s in d["sections"] for v in s["items"]]
+    items = d["featured"]["items"] + [v for s in d["sections"] for v in s["items"]] + d["tips"]["items"]
     out = {}
     for v in items:
         b = BeautifulSoup(html_for(v["slug"]), "html.parser")

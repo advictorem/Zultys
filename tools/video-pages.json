@@ -294,5 +294,38 @@
    "webchat",
    "zultys-mxreport-intro-tutorial"
   ]
+ },
+ "how-to-convert-your-voicemails-to-text": {
+  "title": "How to Convert Your Voicemails to Text",
+  "body": [
+   "<p>This Work Smarter Tip shows you how ZAC can convert your voicemails to text and send them to you as an email, with an attached audio file of the voicemail, giving you the option of reading or listening to your voicemails from any email client. You can also read or listen to transcripted voicemails directly from the ZAC application, or MX Mobile. It’s that easy!</p>"
+  ],
+  "download": null,
+  "related": [
+   "how-to-quickly-delete-multiple-voicemails",
+   "how-to-set-presence-alerts"
+  ]
+ },
+ "how-to-quickly-delete-multiple-voicemails": {
+  "title": "How to Quickly Delete Multiple Voicemails",
+  "body": [
+   "<p>Our newest Work Smarter tip will show you how to quickly delete all those voicemails that are clogging up your inbox – It’s that easy!</p>"
+  ],
+  "download": null,
+  "related": [
+   "how-to-convert-your-voicemails-to-text",
+   "how-to-set-presence-alerts"
+  ]
+ },
+ "how-to-set-presence-alerts": {
+  "title": "How to Set Presence Alerts",
+  "body": [
+   "<p>This tip shows you how to set Presence alerts, so you’ll always know the status of your teammates without having to check – It’s that easy!</p>"
+  ],
+  "download": null,
+  "related": [
+   "how-to-convert-your-voicemails-to-text",
+   "how-to-quickly-delete-multiple-voicemails"
+  ]
  }
 }
