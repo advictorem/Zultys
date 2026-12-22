@@ -3,14 +3,16 @@
    Without JavaScript every video is listed and each thumbnail links to its video page. */
 (function () {
 	'use strict';
-	var root = document.getElementById('zvid-page');
+	var root = document.querySelector('.zvid');
 	if (!root) return;
 	function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
 
 	/* Staging header ------------------------------------------------------ */
-	var dismiss = root.querySelector('[data-z23w-dismiss]');
+	/* video pages use the Blog & News shell, whose own script already runs the header */
+	var ownShell = root.id === 'zvid-page';
+	var dismiss = ownShell && root.querySelector('[data-z23w-dismiss]');
 	if (dismiss) dismiss.addEventListener('click', function () { dismiss.closest('[data-z23w-announcement]').hidden = true; });
-	var toggle = root.querySelector('[data-z23w-menu-toggle]');
+	var toggle = ownShell && root.querySelector('[data-z23w-menu-toggle]');
 	var menu = document.getElementById('z23w-mobile-menu');
 	if (toggle && menu) {
 		toggle.addEventListener('click', function () {

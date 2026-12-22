@@ -8,10 +8,11 @@ tools/video-images.json). The header, announcement and footer are the shared sta
 shell (dark header over the hero, as on the Z 23W page), unchanged.
 
 Every card is one VideoTutorialCard (card() below): the thumbnail opens the video in the
-lightbox, as on the current site, and the text link goes to the video's own page on
-zultys.com. Without JavaScript the thumbnail is an ordinary link to that page.
+lightbox, as on the current site, and the text link goes to the video's own page,
+videos/<slug>/ (built here too, from tools/video-pages.json). Without JavaScript the
+thumbnail is an ordinary link to that page.
 """
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_news_pages as bn
 from build_uc_page import shell_parts
@@ -48,17 +49,19 @@ def art(v, meta, sizes, lazy=True):
             f'sizes="{sizes}" width="{w2}" height="{h2}" alt="{esc(v["alt"])}"{" loading=\"lazy\"" if lazy else ""} decoding="async"></span>')
 
 
-def card(v, label, meta, featured=False, extra=False):
-    """VideoTutorialCard: thumbnail, category label, title, description, text link."""
-    url = SITE + v["slug"] + "/"
+def card(v, label, meta, featured=False, extra=False, lightbox=True):
+    """VideoTutorialCard: thumbnail, category label, title, description, text link.
+    On the library page the thumbnail opens the lightbox; as a related video it goes to the page."""
+    url = f'/videos/{v["slug"]}/'
     cta = CTA_CHAPTERS if v.get("chapters") else CTA_PLAIN
     sizes = "(max-width: 767px) 80vw, 560px" if featured else "(max-width: 767px) 70vw, (max-width: 1100px) 34vw, 300px"
     desc = f'\n\t\t\t\t\t<p class="zvid-card__desc">{esc(v["desc"])}</p>' if v["desc"] else ""
     tag = "h3"
     cls = "zvid-card zvid-card--featured" if featured else "zvid-card"
+    play = f' data-zvid-play="{esc(player(v))}"' if lightbox else ""
     more = " data-zvid-extra" if extra else ""   # beyond the section's first row; shown by "Load More Videos"
     return f"""				<li class="{cls}"{more} data-zvid-reveal>
-					<a class="zvid-thumb" href="{url}" data-zvid-play="{esc(player(v))}" data-title="{esc(v["title"])}" aria-label="Play video: {esc(v["title"])}">
+					<a class="zvid-thumb" href="{url}"{play} data-title="{esc(v["title"])}" aria-label="{"Play video" if lightbox else "Watch"}: {esc(v["title"])}">
 						<img class="zvid-thumb__logo" src="/assets/z23w/icons/zultys-logo-white.svg" width="113" height="21" alt="">
 						{art(v, meta, sizes, lazy=not featured)}
 						<span class="zvid-thumb__play">{PLAY}</span>
@@ -70,6 +73,91 @@ def card(v, label, meta, featured=False, extra=False):
 					</div>
 				</li>"""
 
+STAMP = re.compile(r"^<p>(?:(?:\d+[:\-]\d+ – \d+:\d+ – .+)|(?:.+ starts @ \d+:\d+))</p>$", re.I)
+
+
+def prose(blocks):
+    """The page's own copy. Runs of chapter lines are set as one compact list (same words)."""
+    marks = [i for i, b in enumerate(blocks) if STAMP.match(b)]
+    if not marks:
+        out = list(blocks)
+    else:
+        # one list from the first chapter line to the last (a note between them stays in place)
+        first, last = marks[0], marks[-1]
+        items = "".join(f"<li>{b[3:-4]}</li>" for b in blocks[first:last + 1] if b.startswith("<p>"))
+        out = blocks[:first] + [f'<ul class="zvid-chapters">{items}</ul>'] + blocks[last + 1:]
+    return "\n\t\t\t".join(out)
+
+
+def related(v, page, everything):
+    """The existing page's Related Videos, kept in order where the video is in this library;
+    topped up to three from the same section, then the rest."""
+    by = {x["slug"]: x for x in everything}
+    picks = [by[s] for s in page["related"] if s in by and s != v["slug"]]
+    pool = [x for x in everything if x["group"] == v["group"]] + everything
+    for x in pool:
+        if len(picks) >= 3:
+            break
+        if x is not v and x not in picks:
+            picks.append(x)
+    return picks[:3]
+
+
+def watch(v, page, everything, meta):
+    """videos/<slug>/index.html: the white article template with the video first and the
+    title under it."""
+    canonical = SITE + v["slug"] + "/"
+    title = v["title"]
+    copy = prose(page["body"])
+    download = (f'\n\t\t\t<p class="zvid-watch__download"><a class="z23w-btn z23w-btn--outline-light" href="{page["download"]}">Download the Video</a></p>'
+                if page["download"] else "")
+    cards = "\n".join(card(x, x["label"], meta, lightbox=False) for x in related(v, page, everything))
+    share = bn.share({"canonical": canonical, "title": title})
+    main = f"""
+<article class="znews-article zvid-watch">
+	<div class="z23w-container zvid-watch__wrap">
+		<nav class="znews-crumbs" aria-label="Breadcrumb">
+			<ol>
+				<li><a href="{bn.SITE}/">Home</a></li>
+				<li><a href="/video-tutorials/">Video Tutorials</a></li>
+				<li aria-current="page">{esc(title)}</li>
+			</ol>
+		</nav>
+		<div class="zvid-watch__player">
+			<iframe src="{esc(player(v))}" title="{esc(title)}" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+		</div>
+		<header class="zvid-watch__head">
+			<p class="znews-label">{esc(v["label"])}</p>
+			<h1 class="znews-article__title zvid-watch__title">{esc(title)}</h1>
+		</header>
+		<div class="znews-prose zvid-watch__prose">
+			{copy}{download}
+		</div>
+		{share}
+		<p class="znews-back"><a href="/video-tutorials/">{bn.ICON["back"]}Back to Video Tutorials</a></p>
+	</div>
+</article>
+
+<section class="zvid-section zvid-section--tint zvid-related" aria-labelledby="zvid-related-title">
+	<div class="z23w-container z23w-container--wide">
+		<h2 class="zvid-h2" id="zvid-related-title">Related Videos</h2>
+		<ul class="zvid-grid">
+{cards}
+		</ul>
+	</div>
+</section>
+"""
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical}
+    desc = v["desc"] or f"{title}: a Zultys video tutorial."
+    h = bn.page(f"{title} | Zultys", desc, canonical, main, jsonld=ld, page_class="znews--detail zvid")
+    css = '<link rel="stylesheet" href="/assets/news/css/news.css">'
+    js = '<script src="/assets/news/js/news.js" defer></script>'
+    assert css in h and js in h
+    h = h.replace("<!-- Blog & News only -->", "<!-- Blog & News: light header and article styles reused as-is -->")
+    h = h.replace(css, css + f'\n<!-- Video Tutorials only -->\n<link rel="stylesheet" href="{A}/css/video-tutorials.css">')
+    h = h.replace(js, js + f'\n<script src="{A}/js/video-tutorials.js" defer></script>')
+    bn.write(f'videos/{v["slug"]}/index.html', h)
+
 
 def main():
     d = json.load(open(os.path.join(ROOT, "tools", "video-tutorials.json"), encoding="utf-8"))
@@ -80,9 +168,11 @@ def main():
     (hw1, hh1), (hw2, hh2) = meta["hero-headset"]
     (tw1, th1), (tw2, th2) = meta["tips-laptop"]
 
+    for v in d["featured"]["items"]:
+        v["label"], v["group"] = d["featured"]["label"], "featured"
     for s in d["sections"]:
         for v in s["items"]:
-            v["cat"] = s["id"]
+            v["cat"], v["label"], v["group"] = s["id"], s["label"], s["id"]
     everything = d["featured"]["items"] + [v for s in d["sections"] for v in s["items"]]
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Zultys Video Tutorials", "url": CANONICAL,
           "mainEntity": {"@type": "ItemList", "itemListElement": [
@@ -225,6 +315,9 @@ def main():
 </html>
 """
     bn.write("video-tutorials/index.html", html)
+    pages = json.load(open(os.path.join(ROOT, "tools", "video-pages.json"), encoding="utf-8"))
+    for v in everything:
+        watch(v, pages[v["slug"]], everything, meta)
     n = len(everything)
     print(n, "videos,", sum(1 for v in everything if v.get("chapters")), "with chapters,", sum(1 for v in everything if not v["desc"]), "without a description")
 

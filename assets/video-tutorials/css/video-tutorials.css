@@ -172,3 +172,29 @@
 }
 @media (max-width: 420px) { .zvid .zvid-cta__actions { flex-direction: column; align-items: center; } .zvid .zvid-cta__actions .z23w-btn { width: 100%; max-width: 260px; min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .zvid .zvid-card, .zvid .zvid-thumb__play, .zvid .zvid-tip__play { transition: none; } }
+
+/* Video pages (/videos/<slug>/): white article template, video first, title under it */
+.zvid .zvid-watch { padding-bottom: 64px; }
+.zvid .zvid-watch__player { margin-top: 22px; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 18px; background: #000; box-shadow: 0 14px 40px rgba(0, 6, 64, .14); }
+.zvid .zvid-watch__player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.zvid .zvid-watch__head { margin-top: 26px; }
+.zvid .zvid-watch__head .znews-label { margin: 0; }
+.zvid .zvid-watch__title { max-width: 900px; margin-top: 8px; font-size: 36px; line-height: 42px; }
+.zvid .zvid-watch__prose { max-width: 820px; margin-top: 16px; }
+.zvid .zvid-chapters { margin: 22px 0 !important; padding: 18px 22px !important; border: 1px solid var(--zv-line); border-radius: 16px; background: var(--zv-tint); list-style: none; }
+.zvid .zvid-chapters li { margin: 0; padding: 7px 0; font-size: 16px; line-height: 23px; }
+.zvid .zvid-chapters li + li { border-top: 1px solid var(--zv-line); }
+.zvid .zvid-watch__download { margin-top: 26px; }
+.zvid .zvid-watch__download .z23w-btn { border-color: #c9d2df; text-decoration: none; }
+.zvid .zvid-watch .znews-share { max-width: 820px; margin-top: 36px; }
+.zvid .zvid-watch .znews-back { max-width: 820px; margin-top: 8px !important; border-top: 0; padding-top: 12px; }
+.zvid .zvid-related { padding-bottom: 80px; }
+@media (max-width: 767px) {
+	.zvid .zvid-watch__player { margin-inline: calc(var(--z23w-gutter) * -1); border-radius: 0; box-shadow: none; }
+	.zvid .zvid-watch__title { font-size: 27px; line-height: 32px; }
+	.zvid .zvid-watch__head { margin-top: 20px; }
+}
+@media print { .zvid .zvid-watch__player, .zvid .zvid-related { display: none; } }
+.zvid .zvid-watch__prose .zvid-chapters li { padding-left: 0; }
+.zvid .zvid-watch__prose .zvid-chapters li::before { display: none; }
+.zvid .zvid-watch__prose ul.zvid-chapters { list-style: none; }

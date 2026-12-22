@@ -1,0 +1,298 @@
+{
+ "zac-training": {
+  "title": "ZAC Training",
+  "body": [
+   "<p>In this tutorial, we’ll guide you through ZAC (Zultys Advanced Communicator), our all-in-one Unified Communications and Integrated Contact Center platform. ZAC is designed to enhance communication and collaboration and is available both as a browser-based client and as a downloadable application for your laptop or desktop.</p>",
+   "<p>Whether you’re new to Zultys or looking to improve your skills, discover how ZAC can accelerate your business by seamlessly integrating voice, messaging, and video conferencing into a single, unified workspace.</p>",
+   "<p>0:01 – 0:33 – Meet ZAC</p>",
+   "<p>0:33 – 2:35 – Getting Started</p>",
+   "<p>2:35 – 4:53 – Different Screens of ZAC</p>",
+   "<p>4:53 – 6:31 – Agent Roles and Capabilities</p>",
+   "<p>6-31 – 9:51 – Buddy List</p>",
+   "<p>9:51 – 11:07 – Collaborating With a Group</p>",
+   "<p>11:07 – 13:06 – Collaborating With External Contacts</p>",
+   "<p>13:06 – 16:18 – ZAC Conference</p>"
+  ],
+  "download": "https://www.zultys.com/wp-content/uploads/2024/06/ZAC9_v4z.mp4",
+  "related": [
+   "mobile-zac-tutorial",
+   "zac-headsets-and-softphone",
+   "zac-notification-rules"
+  ]
+ },
+ "mobile-zac-tutorial": {
+  "title": "Mobile ZAC Tutorial",
+  "body": [
+   "<p>In this tutorial, we’ll guide you through our Mobile ZAC application for iOS and Android devices. Mobile ZAC brings the Zultys Unified Communications platform to mobile devices for phone, messaging, and conferencing on the go.</p>",
+   "<p>Wherever your job takes you, make your mobile device your business phone.</p>",
+   "<p>0:01 – 0:17 – Meet Mobile ZAC</p>",
+   "<p>0:18 – 1:17 – Getting Started</p>",
+   "<p>1:17 – 2:38 – Agent Roles and Capabilities</p>",
+   "<p>2:38 – 5:15 – Different Screens of Mobile ZAC</p>",
+   "<p>5:15 – 6:03 – Buddy List</p>",
+   "<p>6:03 – 8:11 – Collaborating With a Coworker</p>",
+   "<p>8:11 – 9:41 – Collaborating With a Group</p>",
+   "<p>9:41 – 11:02 – Collaborating With External Contacts</p>",
+   "<p>11:02 – 13:08 – ZAC Mobile Conference</p>"
+  ],
+  "download": "https://www.zultys.com/wp-content/uploads/2024/08/MobileZAC_5.mp4",
+  "related": [
+   "zac-headsets-and-softphone",
+   "zac-notification-rules",
+   "zac-call-handling-rules"
+  ]
+ },
+ "zultys-video-calling-user-to-user": {
+  "title": "Zultys Video Calling – User to User",
+  "body": [
+   "<p>Zultys Advanced Communicator (ZAC) users can now place video calls to other ZAC users. This feature now allows video between the users in addition to voice and chat capabilities.</p>",
+   "<p>8.1.1 Video Calling Requirements:</p>",
+   "<ul> <li>ZAC 7.2.16 (or greater) required</li> <li>ZAC MUST be bound to the Softphone</li> <li>ZAC MUST be in full screen mode</li> </ul>"
+  ],
+  "download": null,
+  "related": [
+   "mobile-zac-tutorial",
+   "zac-headsets-and-softphone",
+   "zac-notification-rules"
+  ]
+ },
+ "zac-call-handling-rules": {
+  "title": "ZAC Call Handling Rules",
+  "body": [
+   "<p>This video tutorial shows you how to set up ZAC call handling rules. Call handling rules manage incoming calls that you do not answer. They are a great way of controlling and managing how calls come into you and what you want to do with them.</p>"
+  ],
+  "download": null,
+  "related": [
+   "mobile-zac-tutorial",
+   "zac-headsets-and-softphone",
+   "zac-notification-rules"
+  ]
+ },
+ "zac-notification-rules": {
+  "title": "ZAC Notification Rules",
+  "body": [
+   "<p>This video tutorial shows you how to set up ZAC notification rules for voicemail and fax. You can set these rules yourself, or your system administrator can set them for you. When you receive a voicemail or a fax, ZAC can notify you and send you a copy.</p>"
+  ],
+  "download": null,
+  "related": [
+   "mobile-zac-tutorial",
+   "zac-headsets-and-softphone",
+   "zac-call-handling-rules"
+  ]
+ },
+ "zac-headsets-and-softphone": {
+  "title": "ZAC Headsets and Softphone",
+  "body": [
+   "<p>This video tutorial shows you how to use the softphone feature of ZAC. Through a process called binding, you don’t even have to have a physical phone at all. You can use your computer audio capabilities with the ZAC application.</p>"
+  ],
+  "download": null,
+  "related": [
+   "mobile-zac-tutorial",
+   "zac-notification-rules",
+   "zac-call-handling-rules"
+  ]
+ },
+ "zultys-zip-49ga-phone-tutorial": {
+  "title": "Zultys ZIP 49GA Phone Tutorial",
+  "body": [
+   "<p>The ZIP 49GA Smart Media Phone combines productivity-enhancing visual communications with the flexibility of the Android operating system, accessed via a 7” touch screen, to deliver an outstanding user experience for business professionals.</p>",
+   "<p>Functions and contacts may be accessed quickly via 27 programmable soft keys. Wired and wireless headsets including Electronic Hook Switch (EHS) function are supported via the integrated USB port. The optional ZIP 450M Color Sidecar Expansion Module supports additional programmable keys.</p>",
+   "<p>The ZIP 49GA is fully compatible with Zultys’ ZAC Unified Communications application, allowing users to manage calls and messages directly from their computer. Like all Zultys phones, the ZIP 49GA utilizes the Session Initiation Protocol (SIP) open standard and is managed from the Zultys MX Administrator application for rapid deployment and the industry’s lowest total cost of ownership.</p>"
+  ],
+  "download": null,
+  "related": [
+   "zultys-zip-45w-phone-tutorial",
+   "zultys-z-23w-phone-tutorial",
+   "custom-buttons-on-zip4-phones"
+  ]
+ },
+ "zultys-zip-47ge-phone-tutorial": {
+  "title": "Zultys ZIP 47GE Phone Tutorial",
+  "body": [
+   "<p>The ZIP 47G combines a hi-resolution color display and dual Gigabit Ethernet ports, in a feature-rich IP phone ideal for busy executives and heavy phone users.</p>",
+   "<p>Introduction to the 47G Zip phone starts @ 0:00</p>",
+   "<p>Better understand the layout of the phone starts @ 0:54</p>",
+   "<p>What custom features are available on a 47G starts @ 1:40</p>",
+   "<p>Handling incoming and outgoing calls starts @ 3:33</p>",
+   "<p>Viewing missed calls starts @ 4:16</p>",
+   "<p>Listening to voicemail messages starts @ 4:43</p>",
+   "<p>Placing calls on hold or Park starts @ 5:02</p>",
+   "<p>Transferring callers starts @ 5:40</p>",
+   "<p>Initiating a 3 way Conference call starts @ 7:37</p>",
+   "<p>Using the phone directory starts @ 8:21</p>",
+   "<p>Call Forwarding your extension starts @ 8:37</p>"
+  ],
+  "download": null,
+  "related": [
+   "zultys-zip-45w-phone-tutorial",
+   "zultys-z-23w-phone-tutorial",
+   "custom-buttons-on-zip4-phones"
+  ]
+ },
+ "zultys-zip-45w-phone-tutorial": {
+  "title": "Zultys ZIP 45W Phone Tutorial",
+  "body": [
+   "<p>The ZIP 45W incorporates a 2.8” 320×240 pixel color display, dual Gigabit Ethernet ports, Wi-Fi, and Bluetooth in a feature-rich IP phone suitable for the most demanding of users. Functions and contacts may be accessed quickly via 40 programmable soft keys. A dedicated headset port and Electronic Hook Switch support offer enhanced usability for wired and wireless headset users. The optional ZIP 460M Expansion Module supports additional programmable keys. The ZIP 45W is fully compatible with Zultys’ ZAC Unified Communications application, allowing users to manage calls and messages directly from their computer. Like all Zultys phones, the ZIP 45W utilizes the Session Initiation Protocol (SIP) open standard and is managed from the Zultys Web Administrator application for rapid deployment and dramatically lowered total cost of ownership.</p>"
+  ],
+  "download": null,
+  "related": [
+   "zultys-z-23w-phone-tutorial",
+   "custom-buttons-on-zip4-phones",
+   "zultys-z-21i-phone-tutorial"
+  ]
+ },
+ "zultys-z-23w-phone-tutorial": {
+  "title": "Zultys Z 23W Phone Tutorial",
+  "body": [
+   "<p>The Z 23W combines a color display, dual Gigabit Ethernet ports, integrated Wi-Fi and Bluetooth in a feature-rich IP phone ideal for busy phone users.</p>",
+   "<p>Functions and contacts may be accessed quickly via 21 programmable soft keys. A dedicated headset port, built-in Bluetooth functionality, and Electronic Hook Switch support offer enhanced usability for wired and wireless headset users.</p>",
+   "<p>The Z 23W is fully compatible with Zultys’ ZAC Unified Communications applications, allowing users to manage calls and messages directly from their computer. Like all Zultys phones, the Z 23W utilizes the Session Initiation Protocol (SIP) open standard and is managed from the Zultys MX Administrator application for rapid deployment and the industry’s lowest total cost of ownership.</p>"
+  ],
+  "download": null,
+  "related": [
+   "zultys-zip-45w-phone-tutorial",
+   "custom-buttons-on-zip4-phones",
+   "zultys-z-21i-phone-tutorial"
+  ]
+ },
+ "zultys-z-22g-phone-tutorial": {
+  "title": "Zultys Z 22G Phone Tutorial",
+  "body": [
+   "<p>The Z 22G is an easy-to-use, cost-effective, business IP phone with a color display, dedicated line keys, and dual Gigabit Ethernet ports with Power over Ethernet (PoE). A dedicated headset port and Electronic Hook Switch (EHS) support offer enhanced usability for wired and wireless headset users.</p>",
+   "<p>The Z 22G is fully compatible with Zultys’ ZAC Unified Communication applications, allowing users to manage calls and messages directly from their computer. Like all Zultys phones, the Z 22G utilizes the Session Initiation Protocol (SIP) open standard and is managed from the Zultys MX Administrator application for rapid deployment and the industry’s lowest total cost of ownership.</p>"
+  ],
+  "download": null,
+  "related": [
+   "zultys-zip-45w-phone-tutorial",
+   "zultys-z-23w-phone-tutorial",
+   "custom-buttons-on-zip4-phones"
+  ]
+ },
+ "custom-buttons-on-zip4-phones": {
+  "title": "Custom Buttons on ZIP4 Phones",
+  "body": [
+   "<p>The Zultys IP (ZIP) series of IP telephones are designed to be stylish, easy to install and operate and enhance productivity. With sleek and elegant designs, the carrier-class ZIP series IP phones are designed to take advantage of the feature-rich Zultys family of award-winning IP phone system platforms. Zultys phones can be mixed and matched to meet individual job functions or requirements, and interoperate with a number of other third party SIP Phones as well.</p>",
+   "<p>Introduction Starts @ 0:00</p>",
+   "<p>At default your phone will have the following buttons already assigned</p>",
+   "<p>What are Line Keys used for starts @ 0:39</p>",
+   "<p>Speed Dial – “The Help or support” button starts @ 1:37</p>",
+   "<p>What are Page group buttons used for starts @ 2:06</p>",
+   "<p>What is the Intercom button used for starts @ 2:53</p>",
+   "<p>What are Busy Lamp Field buttons used for starts @ 3:14</p>",
+   "<p>Why might you want to have a Log in button to a Call Group starts @ 4:13</p>",
+   "<p>How would you use a Call record button starts @ 5:50</p>",
+   "<p>What are Park button used for starts @ 6:05</p>",
+   "<p>How would you take advantage of using an MXconference button starts @ 6:36</p>",
+   "<p>What is a Prefix button used for starts @ 6:46</p>",
+   "<p>Why would you want to have a button we call “GRAB” as one of your button starts @ 8:17</p>"
+  ],
+  "download": null,
+  "related": [
+   "zultys-zip-45w-phone-tutorial",
+   "zultys-z-23w-phone-tutorial",
+   "zultys-z-21i-phone-tutorial"
+  ]
+ },
+ "zultys-sms-demo": {
+  "title": "Zultys SMS Demo",
+  "body": [
+   "<p>This video tutorial shows you how to use Zultys’ SMS feature. If your business needs a reliable and quick way to get in touch with your customers, sending them text messages can be a perfect solution. Keep all your corporate communication in one place by integrating SMS capabilities right into your business phone system. Zultys’ SMS feature is available from both ZAC and our mobile apps.</p>"
+  ],
+  "download": null,
+  "related": [
+   "microsoft-teams-integration",
+   "zultys-salesforce-integration",
+   "webchat"
+  ]
+ },
+ "zac-cad-tutorial": {
+  "title": "ZAC CAD Tutorial",
+  "body": [
+   "<p>This video tutorial shows you how to use the call attached data (CAD) feature of ZAC. This is a great way of taking notes on a call. When you transfer calls to another agent, that data goes along with the call. And you can run customized reports on CAD values anywhere on the system.</p>"
+  ],
+  "download": null,
+  "related": [
+   "microsoft-teams-integration",
+   "zultys-salesforce-integration",
+   "webchat"
+  ]
+ },
+ "on-demand-call-recording": {
+  "title": "On-Demand Call Recording",
+  "body": [
+   "<p>Zultys On-Demand call recording allows a user to selectively record a specific call. When the user selects to record a call, the call recording is saved from the beginning of the call. Automatic call recording allows for all calls for a particular user to be recorded.</p>"
+  ],
+  "download": null,
+  "related": [
+   "microsoft-teams-integration",
+   "zultys-salesforce-integration",
+   "webchat"
+  ]
+ },
+ "zultys-contact-center-demo": {
+  "title": "Zultys Contact Center Demo",
+  "body": [],
+  "download": null,
+  "related": [
+   "microsoft-teams-integration",
+   "zultys-salesforce-integration",
+   "webchat"
+  ]
+ },
+ "zultys-outbound-dialer-tutorial": {
+  "title": "Zultys Outbound Dialer Tutorial",
+  "body": [
+   "<p>This tutorial for the Zultys Outbound Dialer explains the powerful functionality of this add-on tool and its ability to automate mass calling campaigns. Easily handle appointment reminders, overdue notices, school event notifications, customer satisfaction surveys, and any situation where you want to send a large number of calls. It’s that easy!</p>"
+  ],
+  "download": null,
+  "related": [
+   "microsoft-teams-integration",
+   "zultys-salesforce-integration",
+   "webchat"
+  ]
+ },
+ "zultys-mxreport-intro-tutorial": {
+  "title": "Zultys MXreport Intro & Tutorial",
+  "body": [],
+  "download": null,
+  "related": [
+   "microsoft-teams-integration",
+   "zultys-salesforce-integration",
+   "webchat"
+  ]
+ },
+ "webchat": {
+  "title": "Webchat",
+  "body": [
+   "<p>ZAC now supports the MX system Web Chat feature. Web Chat allows ACD/ICC Groups to be configured such that Agents in the group may engage in a real-time chat with a website visitor. ZAC now provides an easy to use interface for Agents to communicate with customers via web chat.</p>"
+  ],
+  "download": null,
+  "related": [
+   "microsoft-teams-integration",
+   "zultys-salesforce-integration",
+   "zultys-mxreport-intro-tutorial"
+  ]
+ },
+ "zultys-salesforce-integration": {
+  "title": "Zultys Salesforce Integration",
+  "body": [],
+  "download": null,
+  "related": [
+   "microsoft-teams-integration",
+   "webchat",
+   "zultys-mxreport-intro-tutorial"
+  ]
+ },
+ "microsoft-teams-integration": {
+  "title": "Direct Routing for Microsoft Teams",
+  "body": [
+   "<p>With Zultys, Microsoft Teams users can make and receive customer calls within the Teams interface. Zultys allows you to add features such as complex routing plans, auto-attendant, call handling rules, and more to your Microsoft Teams experience. Our telephony solution also brings an additional redundancy level to your business communications, with our built-in security features for your peace of mind.</p>"
+  ],
+  "download": null,
+  "related": [
+   "zultys-salesforce-integration",
+   "webchat",
+   "zultys-mxreport-intro-tutorial"
+  ]
+ }
+}
