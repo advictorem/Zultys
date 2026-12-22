@@ -59,3 +59,7 @@ Redesigned video library: hero, two featured tutorials, three card grids, Work S
 ## Business Phone Systems (`/business-phone-systems/`)
 
 Z 23W design system and modules with the redesign Partner page's photo header. Build: `BPS_SRC=<folder> python3 tools/process_bps_images.py`, then `python3 tools/build_bps_page.py`; styles and script in `assets/business-phone-systems/`. Copy is the existing zultys.com page, unchanged. The HaaS options are native `details` elements: labels from the old page's graphic, explanations from zultys.com/hardware-as-a-service/. MX-E and MX-SE II pictures are the ones published on zultys.com; MXvirtual is software, so it has an icon. The supplied header photo is 1002 x 528; replace `hero-2004.webp` when a larger original is available.
+
+## Zultys Cloud Services and On-Premise and Virtual
+
+`/zultys-cloud-services/` follows the Z 23W page; `/on-premise-and-virtual/` uses the Business Phone Systems photo header and a comparison table styled like the User Bundles table. Build: `DEP_SRC=<folder> python3 tools/process_deployment_images.py`, then `python3 tools/build_deployment_pages.py`; styles in `assets/deployment/css/deployment.css` (both pages also load the Business Phone Systems stylesheet and script). Copy is the existing zultys.com pages; the on-premise hero paragraph is the edited version supplied. "See User Packages" goes to `/bundles/`.

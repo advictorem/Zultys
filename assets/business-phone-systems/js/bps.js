@@ -31,7 +31,7 @@
 	}
 
 	/* Same rules as on the Z 23W page: runs only on screen, has a pause button, still on phones */
-	var host = root.querySelector('[data-zbps-wave]');
+	var host = root.querySelector('[data-zbps-wave]'); /* first wave on the page */
 	var button = root.querySelector('[data-zbps-wave-toggle]');
 	if (!host || typeof window.z26CreateSpotlightWave !== 'function') return;
 	var wave;
