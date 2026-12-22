@@ -52,7 +52,7 @@ def main():
     header, footer = shell_parts()
     options = "\n".join(
         f'''				<details class="zbps-option" name="zbps-haas"{" open" if i == 0 else ""}>
-					<summary><span><strong>{esc(t)}</strong>{f"<em>{esc(k)}</em>" if k else ""}</span>{CHEV}</summary>
+					<summary><span><strong>{esc(t)}</strong>{f"<em>{esc(k)}</em>" if k else ""}</span><span class="zbps-plus" aria-hidden="true"></span></summary>
 					<p>{esc(d)}</p>
 				</details>''' for i, (t, k, d) in enumerate(OPTIONS))
     cards = "\n".join(
@@ -125,18 +125,21 @@ def main():
 	</div>
 </section>
 
-<!-- Module 3: Hardware as a Service -->
+<!-- Module 3: Hardware as a Service. Feature accordion beside a photo, as on the redesign's
+     ZAC and Mobile ZAC page (no icons). -->
 <section class="zbps-haas" aria-labelledby="zbps-haas-title">
-	<div class="z23w-container zbps-haas__inner">
-		<div class="zbps-haas__copy" data-zbps-reveal>
+	<div class="z23w-container z23w-container--wide">
+		<div class="z23w-section-head" data-zbps-reveal>
 			<h2 class="z23w-type-section" id="zbps-haas-title">Hardware as a Service</h2>
 			<p class="z23w-type-lead z23w-text-blue">A Full-Featured, True Hybrid Unified Communications Solution</p>
-			<p>Hardware as a Service (HaaS) is a premise-based deployment that can also be deployed as a true hybrid Unified Communications offering. It emulates the traditional UCaaS delivery model by including business telephone services and predictable per-user, per-month pricing, giving businesses a flexible alternative to large capital expenditures. Designed for flexibility, HaaS supports a variety of deployment options — from fully on-premise setups to hybrid configurations combining on-site and cloud-based systems.</p>
-			<p class="zbps-actions"><a class="z23w-btn z23w-btn--gradient" href="https://www.zultys.com/hardware-as-a-service/">Learn More About HaaS</a></p>
 		</div>
-		<div class="zbps-haas__panel" data-zbps-reveal style="--d:90ms">
-			<h3 class="zbps-haas__label">HaaS Deployment Options</h3>
+		<div class="zbps-haas__card" data-zbps-reveal>
+			<div class="zbps-haas__list">
+				<h3 class="zbps-haas__label">HaaS Deployment Options</h3>
 {options}
+				<p class="zbps-actions"><a class="z23w-btn z23w-btn--gradient" href="https://www.zultys.com/hardware-as-a-service/">Learn More About HaaS</a></p>
+			</div>
+			<div class="zbps-haas__photo"><img src="{A}/img/haas-1380.webp" srcset="{A}/img/haas-700.webp 700w, {A}/img/haas-1380.webp 1380w" sizes="(max-width: 899px) 88vw, 640px" width="1380" height="1030" alt="Professional reviewing dashboards on desktop monitors and a laptop" loading="lazy" decoding="async"></div>
 		</div>
 	</div>
 </section>

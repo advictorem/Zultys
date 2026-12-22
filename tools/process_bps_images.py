@@ -25,3 +25,11 @@ for name, f, widths in (("laptop", "laptop.png", (560, 975)), ("mx-e", "MX-E.png
         r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         r.save(os.path.join(OUT, f"{name}-{w}.webp"), quality=90, method=6)
         print(name, r.size)
+
+# Hardware as a Service module photo (supplied, 1966 x 1037), cropped towards the person and screens
+im = Image.open(os.path.join(SRC, "haas.jpg")).convert("RGB")
+im = im.crop((150, 0, 150 + round(im.height * 1.34), im.height))
+for w in (700, 1380):
+    r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    r.save(os.path.join(OUT, f"haas-{w}.webp"), quality=86, method=6)
+    print("haas", r.size)
