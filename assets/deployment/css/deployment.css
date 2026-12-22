@@ -5,16 +5,18 @@
 
 /* Cloud hero: laptop, desk phone and mobile, hanging below the gradient like the Z 23W phone */
 .zdep .zdep-cloud-hero .z23w-hero__copy { max-width: 470px; }
-.zdep .zdep-devices { position: relative; align-self: end; aspect-ratio: 100 / 70; margin: 0 -40px -110px 0; pointer-events: none; }
+.zdep .zdep-devices { position: relative; aspect-ratio: 100 / 70; pointer-events: none; }
 .zdep .zdep-devices img { position: absolute; height: auto; }
 .zdep .zdep-devices__laptop { top: 0; right: 0; width: 84%; filter: drop-shadow(0 26px 34px rgba(0, 6, 40, .36)); }
 .zdep .zdep-devices__desk { bottom: -6%; left: -4%; width: 55%; }
 .zdep .zdep-devices__mobile { right: 5%; bottom: 3%; width: 17.500%; filter: drop-shadow(0 18px 24px rgba(0, 6, 40, .4)); }
-@media (prefers-reduced-motion: no-preference) { .zdep .zdep-devices { animation: zdep-in 1100ms var(--z23w-ease) 100ms both; } }
+/* hero: about half as large again as the column, bleeding right and hanging below the gradient */
+.zdep .zdep-devices--hero { --bleed: clamp(0px, calc((100vw - var(--z23w-content)) / 2 - 24px), 150px); align-self: end; margin: 0 calc(var(--bleed) * -1) -170px -22%; }
+@media (prefers-reduced-motion: no-preference) { .zdep .zdep-devices--hero { animation: zdep-in 1100ms var(--z23w-ease) 100ms both; } }
 @keyframes zdep-in { from { opacity: 0; transform: translateY(40px) scale(.97); } }
 
 /* Why hosted: five highlights */
-.zdep .zdep-why { padding-top: calc(110px + var(--z23w-section-space)); }
+.zdep .zdep-why { padding-top: calc(170px + var(--z23w-section-space)); }
 .zdep .zdep-why__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
 .zdep .zdep-why .z23w-highlight p { margin-top: 8px; font-size: 16px; line-height: 22px; }
 .zdep .zdep-why .z23w-highlight:nth-child(5)::before { background: linear-gradient(67.42deg, var(--z26-color-sky), var(--z26-color-blue)); }
@@ -24,8 +26,12 @@
 .zdep .zdep-split__inner { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 72px; }
 .zdep .zdep-split--flip .zdep-split__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
 .zdep .zdep-split h2 + p { margin-top: 18px; }
-.zdep .zdep-portrait { justify-self: center; width: min(100%, 440px); padding: 14px; border-radius: 50%; background: var(--z23w-gradient-panel); }
-.zdep .zdep-portrait img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.zdep .zdep-portrait { position: relative; justify-self: center; width: min(100%, 440px); padding: 5%; }
+/* the ring is a clockwise arrow that turns slowly */
+.zdep .zdep-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) { .zdep .zdep-ring { animation: zdep-turn 16s linear infinite; } }
+@keyframes zdep-turn { to { transform: rotate(360deg); } }
+.zdep .zdep-portrait img { position: relative; display: block; width: 100%; height: auto; border-radius: 50%; }
 .zdep .zdep-reliability .z23w-type-lead { margin-top: 16px; }
 .zdep .zdep-reliability .zbps-wave { top: 0; bottom: 0; height: auto; }
 
@@ -35,11 +41,19 @@
 .zdep .zdep-packages__card p { max-width: 600px; margin-top: 12px; }
 .zdep .zdep-packages__card .z23w-btn { flex: none; }
 
-/* Strategy points */
+/* User packages card with the device group overlapping its top edge (Cloud Services) */
+.zdep .zdep-packages--devices { padding-top: 90px; }
+.zdep .zdep-packages--devices .zdep-packages__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); grid-template-rows: auto auto; align-items: start; gap: 22px 40px; }
+.zdep .zdep-packages--devices .zdep-packages__card > div:first-child { grid-column: 1; }
+.zdep .zdep-packages--devices .zdep-packages__card > .z23w-btn { grid-column: 1; justify-self: start; }
+.zdep .zdep-devices--card { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: -130px -16px -40px 0; }
+
+/* Strategy points: the Mobile ZAC Features boxes */
 .zdep .zdep-strategy { padding: var(--z23w-section-space) 0 0; }
-.zdep .zdep-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
-.zdep .zdep-point { padding: 26px 30px 28px; border: 1px solid var(--zd-line); border-radius: 20px; background: #fff; transition: transform 320ms var(--z23w-ease), box-shadow 320ms var(--z23w-ease); }
-.zdep .zdep-point h3 { margin: 0; font-size: 21px; font-weight: 800; line-height: 26px; letter-spacing: -.02em; }
+.zdep .zdep-points { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 44px; }
+.zdep .zdep-point { padding: 26px 22px 28px; border-radius: 14px; background: #fff; box-shadow: 0 4px 26px rgba(0, 6, 64, .1); transition: transform 320ms var(--z23w-ease), box-shadow 320ms var(--z23w-ease); }
+.zdep .zdep-point__icon { display: block; width: 46px; height: 46px; color: #3c6fd0; }
+.zdep .zdep-point h3 { margin: 16px 0 0; font-size: 22px; font-weight: 800; line-height: 26px; letter-spacing: -.03em; }
 .zdep .zdep-point p { margin-top: 8px; font-size: 16px; line-height: 23px; }
 @media (hover: hover) and (pointer: fine) { .zdep .zdep-point:hover { transform: translateY(-4px); box-shadow: 0 12px 34px rgba(0, 6, 64, .2); } }
 
@@ -93,13 +107,18 @@
 	.zdep .zdep-split__inner { gap: 44px; }
 	.zdep .zdep-packages__card { padding: 44px 40px; }
 	.zdep .zdep-fit__card { padding: 32px 28px 36px; }
-	.zdep .zdep-devices { margin-right: -20px; }
+	.zdep .zdep-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.zdep .zdep-devices--card { margin-top: -110px; }
 }
 @media (max-width: 899px) {
 	.zdep .zdep-cloud-hero .z23w-hero__inner { grid-template-columns: 1fr; min-height: 0; }
 	.zdep .zdep-cloud-hero .z23w-hero__copy { max-width: 600px; padding-bottom: 28px; }
-	.zdep .zdep-devices { width: min(100%, 560px); margin: 0 auto -80px; }
-	.zdep .zdep-why { padding-top: calc(80px + 56px); }
+	.zdep .zdep-devices--hero { width: min(108%, 620px); margin: 0 auto -100px; translate: -2% 0; }
+	.zdep .zdep-why { padding-top: calc(100px + 56px); }
+	.zdep .zdep-packages--devices { padding-top: 0; }
+	.zdep .zdep-packages--devices .zdep-packages__card { grid-template-columns: 1fr; }
+	.zdep .zdep-devices--card { grid-column: 1; grid-row: auto; width: min(100%, 460px); margin: 8px auto -10px; }
+	.zdep .zdep-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.zdep .zdep-split__inner, .zdep .zdep-split--flip .zdep-split__inner, .zdep .zdep-fit__grid { grid-template-columns: 1fr; }
 	.zdep .zdep-split--flip .zdep-portrait, .zdep .zdep-split--flip .zdep-models { order: 2; }
 	.zdep .zdep-portrait { width: min(78%, 380px); }
@@ -107,10 +126,10 @@
 }
 @media (max-width: 767px) {
 	.zdep .zdep-why__grid, .zdep .zdep-points { grid-template-columns: 1fr; }
+	.zdep .zdep-points { gap: 14px; }
 	.zdep .zdep-why__grid { gap: 32px; }
 	.zdep .zdep-packages__card { padding: 36px 24px; }
 	.zdep .zdep-packages__card h2 { font-size: 27px; line-height: 32px; }
-	.zdep .zdep-point { padding: 22px 22px 24px; }
 	.zdep .zdep-fit__card { padding: 28px 22px 30px; }
 	.zdep .zdep-quote { padding: 22px 20px; }
 	.zdep .zdep-quote blockquote p { font-size: 17px; line-height: 25px; }

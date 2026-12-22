@@ -43,6 +43,7 @@ STRATEGY = [
     ("Easy Set-up and Admin", "With ZCS, be up and running quickly. Administration is simple with an admin interface that enables user management, monitoring, and the ability to make changes at any time."),
     ("Reliability", "Zultys maintains multiple redundant data centers that are supervised and maintained 24/7/365, so your communications infrastructure is secure and always protected."),
 ]
+POINT_ICONS = {'Initial Cost Savings': '<circle cx="16" cy="16" r="11.500"/><path d="M19.600 12.300c-.700-1.200-2-1.900-3.600-1.900-2.100 0-3.600 1.100-3.600 2.700s1.400 2.400 3.600 2.900 3.800 1.300 3.800 3-1.600 2.800-3.800 2.800c-1.700 0-3.100-.800-3.900-2.200M16 8v2.400M16 21.800V24"/>', 'Ongoing Cost Savings': '<path d="M4.500 5v22.500H27"/><path d="M9 11l5.500 5.500 4-3.500 7 7.500"/><path d="M25.500 15v5.500H20"/>', 'Mobility': '<rect x="9.500" y="3.500" width="13" height="25" rx="3"/><path d="M14 24.500h4"/><path d="M13.500 8.500h5"/>', 'Work Anywhere': '<path d="M16 28.500s9-7.800 9-15a9 9 0 0 0-18 0c0 7.200 9 15 9 15z"/><circle cx="16" cy="13.500" r="3.500"/>', 'Presence and IM': '<path d="M5 7.500a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-9l-6 5.500v-5.500H8a3 3 0 0 1-3-3z"/><circle cx="16" cy="13" r="3"/>', 'Enterprise Capabilities': '<rect x="5" y="4" width="13" height="24" rx="2"/><path d="M18 12h7a2 2 0 0 1 2 2v14H18M9.500 10h4M9.500 15h4M9.500 20h4M22 18h1M22 23h1"/>', 'Scalability': '<path d="M5 27h22M9 27V19M16 27V13M23 27V7"/><path d="M19.500 7H23v3.500"/>', 'Multiple Location Connectivity': '<circle cx="16" cy="7" r="3.500"/><circle cx="6.500" cy="24" r="3.500"/><circle cx="25.500" cy="24" r="3.500"/><path d="M14.300 10l-6 11M17.700 10l6 11M10 24h12"/>', 'Easy Set-up and Admin': '<path d="M5 9h13M24 9h3M5 16h4M15 16h12M5 23h11M22 23h5"/><circle cx="21" cy="9" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="19" cy="23" r="3"/>', 'Reliability': '<path d="M16 3.500l10 3.800v7.900c0 6-4 10.600-10 13.300-6-2.700-10-7.300-10-13.300V7.300z"/><path d="M11.500 16l3.200 3.200 5.800-6.200"/>'}
 COLS = ["MX-E/MX-E+/MX-E++", "MX-SE II", "MX Virtual"]
 ROWS = [
     ("User Capacity", "300/1000/2000 Users", "50 Users", "40,000+ Users"),
@@ -74,16 +75,40 @@ ROWS = [
 ]
 
 
-def packages():
+def devices(cls, eager=False):
+    """Laptop, desk phone and mobile, composed from the clean product images already on the site."""
+    load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
+    lazy = "" if eager else ' loading="lazy" decoding="async"'
+    return f"""		<div class="zdep-devices {cls}" role="img" aria-label="ZAC on a laptop, a Zultys ZIP 49GA desk phone and Mobile ZAC on a phone">
+			<img class="zdep-devices__laptop" src="/assets/unified-communications/img/hero-laptop-1600.webp" srcset="/assets/unified-communications/img/hero-laptop-900.webp 900w, /assets/unified-communications/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 899px) 86vw, 760px" width="1600" height="938" alt=""{load}>
+			<img class="zdep-devices__desk" src="/assets/phones/img/zip-49ga-1060.webp" srcset="/assets/phones/img/zip-49ga-530.webp 530w, /assets/phones/img/zip-49ga-1060.webp 1060w" sizes="(max-width: 899px) 50vw, 480px" width="1060" height="890" alt=""{lazy}>
+			<img class="zdep-devices__mobile" src="/assets/unified-communications/img/hero-phone-379.webp" width="379" height="770" alt=""{lazy}>
+		</div>"""
+
+
+RING = ('<svg class="zdep-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true"><defs><linearGradient id="zdep-ring-g" x1="0" y1="1" x2="1" y2="0">'
+        '<stop offset="0" stop-color="#99c7eb"/><stop offset="1" stop-color="#9fdcab"/></linearGradient></defs>'
+        # clockwise arrow: a 318 degree arc that starts at about one o'clock and ends in an arrowhead
+        '<path d="M133.300 9.800A96 96 0 1 1 81.700 5.800" stroke="url(#zdep-ring-g)" stroke-width="6" stroke-linecap="round"/>'
+        '<path d="M70.500 -3.500L84.500 5.400 71.500 15.600" stroke="#99c7eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def packages(with_devices=False):
+    art = ("\n" + devices("zdep-devices--card")) if with_devices else ""
+    mod = " zdep-packages--devices" if with_devices else ""
+    return _packages().replace("{ART}", art).replace("{MOD}", mod)
+
+
+def _packages():
     return f"""<!-- User packages (the Z 23W blue card) -->
-<section class="zdep-packages" aria-labelledby="zdep-packages-title">
+<section class="zdep-packages{{MOD}}" aria-labelledby="zdep-packages-title">
 	<div class="z23w-container z23w-container--wide">
 		<div class="zdep-packages__card z23w-on-dark" data-zbps-reveal>
 			<div>
 				<h2 class="z23w-type-section" id="zdep-packages-title">Find The User Package That’s Right For Your Business</h2>
 				<p>We have multiple options to choose from depending on the features you want. Mix and match packages to deploy a system perfectly tailored for your needs.</p>
 			</div>
-			<a class="z23w-btn z23w-btn--gradient" href="/bundles/">See User Packages</a>
+			<a class="z23w-btn z23w-btn--gradient" href="/bundles/">See User Packages</a>{{ART}}
 		</div>
 	</div>
 </section>"""
@@ -154,7 +179,7 @@ def shell(title, desc, canonical, hero, main, preload=""):
 
 def cloud():
     why = "\n".join(f'\t\t\t<article class="z23w-highlight" data-zbps-reveal style="--d:{i * 70}ms">{icon(p)}<h3 class="z23w-type-card">{esc(t)}</h3><p>{esc(d)}</p></article>' for i, (t, d, p) in enumerate(WHY))
-    strategy = "\n".join(f'\t\t\t<li class="zdep-point" data-zbps-reveal><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for t, d in STRATEGY)
+    strategy = "\n".join(f'\t\t\t<li class="zdep-point" data-zbps-reveal style="--d:{(i % 5) * 60}ms"><svg class="zdep-point__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{POINT_ICONS[t]}</svg><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for i, (t, d) in enumerate(STRATEGY))
     hero = f"""<!-- Module 1: Z 23W gradient hero; the devices hang below it -->
 <div class="z23w-hero zdep-cloud-hero">
 	<!-- STAGING SHELL: header, dark variant (replace with the global Zultys header) -->
@@ -164,14 +189,10 @@ def cloud():
 		<div class="z23w-hero__copy">
 			<h1 class="z23w-type-hero">Zultys Cloud Services</h1>
 			<p class="z23w-type-card z23w-hero__subtitle">The power of cloud business communications in one seamless solution.</p>
-			<p class="z23w-hero__body">A secure, reliable, and scalable enterprise-class communication solution, without the enterprise-class cost. Your system lives in the Cloud, so there is far less for you to manage and maintain, giving you built in ease of use and peace of mind.</p>
+			<p class="z23w-hero__body">A secure, reliable, and scalable enterprise-class communication solution, without the enterprise-class cost.</p>
 			<div class="z23w-hero__actions"><a class="z23w-btn z23w-btn--gradient" href="{DEMO}">Request Demo</a></div>
 		</div>
-		<div class="zdep-devices" role="img" aria-label="ZAC on a laptop, a Zultys ZIP 49GA desk phone and Mobile ZAC on a phone">
-			<img class="zdep-devices__laptop" src="/assets/unified-communications/img/hero-laptop-1600.webp" srcset="/assets/unified-communications/img/hero-laptop-900.webp 900w, /assets/unified-communications/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 899px) 86vw, 600px" width="1600" height="938" alt="" fetchpriority="high">
-			<img class="zdep-devices__desk" src="/assets/phones/img/zip-49ga-1060.webp" srcset="/assets/phones/img/zip-49ga-530.webp 530w, /assets/phones/img/zip-49ga-1060.webp 1060w" sizes="(max-width: 899px) 50vw, 360px" width="1060" height="890" alt="">
-			<img class="zdep-devices__mobile" src="/assets/unified-communications/img/hero-phone-379.webp" width="379" height="770" alt="">
-		</div>
+{devices("zdep-devices--hero", eager=True)}
 	</div>
 </div>"""
     main = f"""<!-- Module 2: why hosted (Z 23W highlights) -->
@@ -192,11 +213,11 @@ def cloud():
 			<p>With a Zultys Cloud Service solution, your communications system resides in a server located in a remote, state-of-the-art data center, and you access it through the internet. Servers are fully redundant with failover protection, backed up by multiple data centers, and are supervised around the clock.</p>
 			<p>With Cloud Services, you can be up and running very quickly because there is no on-site installation or infrastructure needed. Ongoing administration is simple with the MX Admin interface that enables user management, monitoring, and the ability for you to make changes to your service at any time.</p>
 		</div>
-		<div class="zdep-portrait" data-zbps-reveal style="--d:90ms"><img src="{A}/img/connected.webp" width="524" height="524" alt="Person accessing data on laptop" loading="lazy" decoding="async"></div>
+		<div class="zdep-portrait" data-zbps-reveal style="--d:90ms">{RING}<img src="{A}/img/connected.webp" width="524" height="524" alt="Person accessing data on laptop" loading="lazy" decoding="async"></div>
 	</div>
 </section>
 
-{packages()}
+{packages(with_devices=True)}
 
 <!-- Module 5: unified communications strategy -->
 <section class="zdep-strategy" aria-labelledby="zdep-strategy-title">
@@ -216,7 +237,7 @@ def cloud():
 	<div class="zbps-wave" data-zbps-wave aria-hidden="true"></div>
 	<button class="z23w-wave-toggle" type="button" data-zbps-wave-toggle aria-label="Pause background animation" hidden></button>
 	<div class="z23w-container zdep-split__inner">
-		<div class="zdep-portrait" data-zbps-reveal><img src="{A}/img/reliability.webp" width="584" height="584" alt="Person looking at camera and smiling" loading="lazy" decoding="async"></div>
+		<div class="zdep-portrait" data-zbps-reveal>{RING}<img src="{A}/img/reliability.webp" width="584" height="584" alt="Person looking at camera and smiling" loading="lazy" decoding="async"></div>
 		<div data-zbps-reveal style="--d:90ms">
 			<h2 class="z23w-type-section" id="zdep-reliability-title">Delivering 99.999 Reliability</h2>
 			<p class="z23w-type-lead">We give you the peace of mind of knowing your communications system is reliable, secure, and fully operational whenever you need it.</p>
