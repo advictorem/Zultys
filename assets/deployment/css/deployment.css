@@ -8,12 +8,12 @@
 .zdep .zdep-devices { pointer-events: none; }
 .zdep .zdep-devices img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgba(0, 6, 40, .3)); }
 /* hero: about half as large again as the column, bleeding right and hanging below the gradient */
-.zdep .zdep-devices--hero { --bleed: clamp(0px, calc((100vw - var(--z23w-content)) / 2 - 24px), 150px); align-self: end; margin: 0 calc(var(--bleed) * -1) -150px -24%; }
+.zdep .zdep-devices--hero { --bleed: clamp(0px, calc((100vw - var(--z23w-content)) / 2 - 24px), 150px); align-self: end; margin: -40px calc(var(--bleed) * -1) -70px -24%; }
 @media (prefers-reduced-motion: no-preference) { .zdep .zdep-devices--hero { animation: zdep-in 1100ms var(--z23w-ease) 100ms both; } }
 @keyframes zdep-in { from { opacity: 0; transform: translateY(40px) scale(.97); } }
 
 /* Why hosted: five highlights */
-.zdep .zdep-why { padding-top: calc(150px + var(--z23w-section-space)); }
+.zdep .zdep-why { padding-top: calc(70px + var(--z23w-section-space)); }
 .zdep .zdep-why__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
 .zdep .zdep-why .z23w-highlight p { margin-top: 8px; font-size: 16px; line-height: 22px; }
 .zdep .zdep-why .z23w-highlight:nth-child(5)::before { background: linear-gradient(67.42deg, var(--z26-color-sky), var(--z26-color-blue)); }
@@ -41,10 +41,11 @@
 
 /* User packages card with the device group overlapping its top edge (Cloud Services) */
 .zdep .zdep-packages--devices { padding-top: 90px; }
+.zdep .zdep-manage + .zdep-packages.zdep-packages--devices { padding-top: calc(var(--z23w-section-space) + 90px); }
 .zdep .zdep-packages--devices .zdep-packages__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); grid-template-rows: auto auto; align-items: start; gap: 22px 40px; }
 .zdep .zdep-packages--devices .zdep-packages__card > div:first-child { grid-column: 1; }
 .zdep .zdep-packages--devices .zdep-packages__card > .z23w-btn { grid-column: 1; justify-self: start; }
-.zdep .zdep-devices--card { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: -120px -24px -30px -6%; }
+.zdep .zdep-devices--card { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: -90px -24px -40px -6%; }
 
 /* Strategy points: the Mobile ZAC Features boxes */
 .zdep .zdep-strategy { padding: var(--z23w-section-space) 0 0; }
@@ -81,6 +82,9 @@
 .zdep .zdep-manage { padding-bottom: 0; }
 .zdep .zdep-manage + .zdep-packages { padding-top: var(--z23w-section-space); }
 .zdep .zdep-models { justify-self: center; width: min(100%, 420px); }
+.zdep .zdep-models__ring { transform-box: view-box; transform-origin: 210px 200px; }
+@media (prefers-reduced-motion: no-preference) { .zdep .zdep-models__ring { animation: zdep-turn-back 24s linear infinite; } }
+@keyframes zdep-turn-back { to { transform: rotate(-360deg); } }
 .zdep .zdep-models svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
 
 /* Comparison chart: the User Bundles table styling */

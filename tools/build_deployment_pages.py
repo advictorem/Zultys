@@ -57,8 +57,9 @@ MODELS = ('<svg viewBox="0 0 420 440" fill="none" role="img" aria-label="The MX 
           '<defs><linearGradient id="zdep-m-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#99c7eb"/><stop offset="1" stop-color="#b3afe0"/></linearGradient>'
           '<linearGradient id="zdep-m-a" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a73cb"/><stop offset=".6" stop-color="#99c7eb"/><stop offset="1" stop-color="#a5d8b0"/></linearGradient>'
           '<filter id="zdep-m-s" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000640" flood-opacity=".16"/></filter></defs>'
-          '<path d="M80 200A130 130 0 1 0 165.500 77.800" stroke="url(#zdep-m-a)" stroke-width="15" stroke-linecap="round"/>'
-          '<path d="M157.300 55.300L134.500 88.500 174.300 96.200z" fill="#2a73cb" stroke="#2a73cb" stroke-width="6" stroke-linejoin="round"/>'
+          # the cycle arrow turns slowly counter-clockwise behind the three fixed nodes
+          '<g class="zdep-models__ring"><path d="M80 200A130 130 0 1 0 165.500 77.800" stroke="url(#zdep-m-a)" stroke-width="15" stroke-linecap="round"/>'
+          '<path d="M157.300 55.300L134.500 88.500 174.300 96.200z" fill="#2a73cb" stroke="#2a73cb" stroke-width="6" stroke-linejoin="round"/></g>'
           + _node(80, 200, '<rect x="3.500" y="4" width="17" height="6.500" rx="1.600"/><rect x="3.500" y="13.500" width="17" height="6.500" rx="1.600"/><path d="M7 7.250h.01M7 16.750h.01M10.500 7.250h6M10.500 16.750h6"/>', "On-Premise")
           + _node(340, 200, '<path d="M7.200 18.500a4.200 4.200 0 0 1-.600-8.360 5.600 5.600 0 0 1 10.900 1.100 3.650 3.650 0 0 1-.300 7.260z"/>', "Cloud")
           + _node(210, 330, '<path d="M6.600 11.500a3.300 3.300 0 0 1-.400-6.570 4.400 4.400 0 0 1 8.560.870 2.870 2.870 0 0 1-.240 5.700z"/><rect x="9" y="15" width="12" height="5.500" rx="1.400"/><path d="M12 17.750h.01M15 17.750h3.400M6 11.500v4.200a2 2 0 0 0 2 2h1"/>', "Hybrid")
@@ -267,20 +268,16 @@ def cloud():
 			<div class="zdep-fit__text">
 				<h2 class="z23w-type-card">The Infinite Possibilities of the Cloud, Designed to Fit You</h2>
 				<p class="zdep-fit__lead">One size doesn’t fit all. The right phone system lets you focus on running your business, not on your communications.</p>
-				<p>It gives you the tools to boost productivity, grow profitability, and improve customer support and engagement.</p>
-				<p>Zultys Cloud Solutions draw on more than a decade of delivering enterprise-class communications to organizations of every size across the United States.</p>
-				<p>Our fully redundant data centers are supervised around the clock, keeping you connected and your teams’ work moving.</p>
-				<p>We have the system and the experience to help you communicate smarter.</p>
+				<p>It gives you the tools to boost productivity, grow profitability, and improve customer support and engagement. Zultys Cloud Solutions draw on more than a decade of delivering enterprise-class communications to organizations of every size across the United States. Our fully redundant data centers are supervised around the clock, keeping you connected and your teams’ work moving. We have the system and the experience to help you communicate smarter.</p>
 			</div>
 		</article>
 		<div class="zdep-fit__side">
 			<article class="zdep-fit__text" data-zbps-reveal style="--d:90ms">
-				<h2 class="z23w-type-card">Local Support</h2>
+				<h2 class="z23w-type-card">Support That Makes A Lasting Impact</h2>
 				<p class="zdep-fit__lead">With Zultys, you are supported by your local certified Agent or Partner reseller, and not just some voice on the phone.</p>
 				<p>From system design to training your personnel, adding additional users, billing questions, and general ongoing support and maintenance, your local Zultys contact is there for you.</p>
 			</article>
 			<figure class="zdep-quote" data-zbps-reveal style="--d:140ms">
-				<figcaption class="zdep-quote__label">Support That Makes A Lasting Impact</figcaption>
 				<blockquote>
 					<svg class="zdep-quote__mark" viewBox="0 0 77.944 60.4428" fill="none" aria-hidden="true"><path d="M1.500 38.194C1.500 51.252 10.264 58.943 19.923 58.943C28.687 58.943 36.200 51.431 36.200 42.308C36.200 33.544 29.939 27.642 22.427 27.642C20.638 27.642 19.029 27.999 18.313 28.178C20.102 21.739 27.614 14.048 33.338 11.186L21.891 1.885C9.370 10.828 1.500 23.528 1.500 38.194ZM41.744 38.194C41.744 51.252 50.509 58.943 60.167 58.943C68.932 58.943 76.444 51.431 76.444 42.308C76.444 33.544 70.363 27.642 62.672 27.642C60.883 27.642 59.273 27.999 58.558 28.178C60.525 21.739 67.859 14.048 73.582 11.186L62.135 1.885C49.614 10.828 41.744 23.528 41.744 38.194Z" stroke="#fff" stroke-width="3"/></svg>
 					<p>For a number of years, I haven’t had a reseller that I could depend on. Zultys’ Cloud Help Desk Team takes time to listen and get a full understanding of any issue or question. They provide prompt assistance and never make me feel like I'm taking up their time. Kudos to all of you!! Keep doing what you are doing!!”</p>
@@ -353,7 +350,6 @@ def onprem():
 	<button class="z23w-wave-toggle" type="button" data-zbps-wave-toggle aria-label="Pause background animation" hidden></button>
 	<div class="z23w-container">
 		<h2 class="z23w-visually-hidden" id="zdep-compare-title">MX Series feature comparison</h2>
-		<ul class="zdep-legend"><li>{CHECK.replace('<span class="z23w-visually-hidden">Yes</span>', '')}Yes</li></ul>
 		<div class="zdep-table-wrap" tabindex="0" role="region" aria-labelledby="zdep-compare-title">
 			<table class="zdep-table">
 				<thead><tr><th scope="col" class="zdep-th-feature">Available Features</th>{"".join(f'<th scope="col">{esc(c)}</th>' for c in COLS)}</tr></thead>
