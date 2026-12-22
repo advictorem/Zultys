@@ -1,0 +1,105 @@
+{
+	"_note": "Titles, destinations, Vimeo players and descriptions are taken from https://www.zultys.com/video-tutorials/ and each video's own page. A description is the opening sentence of the video's page; an empty description means the page has none. 'chapters' is true only where the video page lists timestamps.",
+	"hero": {
+		"title": "Video Tutorials",
+		"sub": "Get Started with These ZAC and Mobile ZAC Tutorials to Help You Get the Most from Zultys"
+	},
+	"filters": [
+		{ "id": "all", "label": "All Tutorials" },
+		{ "id": "zac", "label": "ZAC" },
+		{ "id": "mobile-zac", "label": "Mobile ZAC" },
+		{ "id": "ip-phones", "label": "IP Phones" },
+		{ "id": "advanced", "label": "Advanced Features" }
+	],
+	"featured": {
+		"heading": "ZAC and Mobile ZAC Tutorials",
+		"label": "Zultys Video Tutorial",
+		"items": [
+			{ "title": "ZAC Training", "slug": "zac-training", "cat": "zac", "vimeo": "954133914", "h": "f93ad26ecc", "chapters": true, "art": "featured-zac", "kind": "laptop",
+			  "alt": "ZAC on a laptop: conference list beside a four-person video meeting",
+			  "desc": "In this tutorial, we’ll guide you through ZAC (Zultys Advanced Communicator), our all-in-one Unified Communications and Integrated Contact Center platform." },
+			{ "title": "Mobile ZAC Tutorial", "slug": "mobile-zac-tutorial", "cat": "mobile-zac", "vimeo": "1003703104", "chapters": true, "art": "featured-mobile", "kind": "phones",
+			  "alt": "Mobile ZAC screens on four phones: buddy groups, sign-in code, video preview and a call with attached data",
+			  "desc": "In this tutorial, we’ll guide you through our Mobile ZAC application for iOS and Android devices." }
+		]
+	},
+	"sections": [
+		{ "id": "zac", "heading": "ZAC Tutorials", "label": "ZAC Tutorial", "items": [
+			{ "title": "Zultys Video Calling – User to User", "slug": "zultys-video-calling-user-to-user", "vimeo": "898430093", "art": "ui-video-calling", "kind": "window",
+			  "alt": "ZAC window during a video call between two users",
+			  "desc": "Zultys Advanced Communicator (ZAC) users can now place video calls to other ZAC users." },
+			{ "title": "ZAC Call Handling Rules", "slug": "zac-call-handling-rules", "vimeo": "898632834", "art": "ui-call-handling", "kind": "bleed",
+			  "alt": "ZAC Settings window showing a call handling rule based on presence",
+			  "desc": "This video tutorial shows you how to set up ZAC call handling rules." },
+			{ "title": "ZAC Notification Rules", "slug": "zac-notification-rules", "vimeo": "898633940", "art": "ui-notification", "kind": "bleed",
+			  "alt": "ZAC Settings window showing a voicemail to email notification rule",
+			  "desc": "This video tutorial shows you how to set up ZAC notification rules for voicemail and fax." },
+			{ "title": "ZAC Headsets and Softphone", "slug": "zac-headsets-and-softphone", "vimeo": "898634571", "art": "ui-headsets", "kind": "window",
+			  "alt": "ZAC window with the Bind softphone option selected in the bind menu",
+			  "desc": "Walk through how to configure your headsets and softphone for ZAC." }
+		] },
+		{ "id": "ip-phones", "heading": "IP Phone Tutorials", "label": "IP Phone Tutorial", "items": [
+			{ "title": "Zultys ZIP 49GA Phone Tutorial", "slug": "zultys-zip-49ga-phone-tutorial", "vimeo": "898640193", "art": "phone-zip-49ga", "kind": "phone",
+			  "alt": "Zultys ZIP 49GA IP phone",
+			  "desc": "The ZIP 49GA Smart Media Phone combines productivity-enhancing visual communications with the flexibility of the Android operating system, accessed via a 7” touch screen, to deliver an outstanding user experience for business professionals." },
+			{ "title": "Zultys ZIP 47GE Phone Tutorial", "slug": "zultys-zip-47ge-phone-tutorial", "vimeo": "898640056", "chapters": true, "art": "phone-zip-47ge", "kind": "phone",
+			  "alt": "Zultys ZIP 47GE IP phone",
+			  "desc": "The ZIP 47G combines a hi-resolution color display and dual Gigabit Ethernet ports, in a feature-rich IP phone ideal for busy executives and heavy phone users." },
+			{ "title": "Zultys ZIP 45W Phone Tutorial", "slug": "zultys-zip-45w-phone-tutorial", "vimeo": "1239678923", "h": "c15b1156fa", "art": "phone-zip-45w", "kind": "phone",
+			  "alt": "Zultys ZIP 45W IP phone",
+			  "desc": "The ZIP 45W incorporates a 2.8” 320×240 pixel color display, dual Gigabit Ethernet ports, Wi-Fi, and Bluetooth in a feature-rich IP phone suitable for the most demanding of users." },
+			{ "title": "Zultys Z 23W Phone Tutorial", "slug": "zultys-z-23w-phone-tutorial", "vimeo": "1194152063", "h": "0bf7567299", "art": "phone-z-23w", "kind": "phone",
+			  "alt": "Zultys Z 23W IP phone",
+			  "desc": "The Z 23W combines a color display, dual Gigabit Ethernet ports, integrated Wi-Fi and Bluetooth in a feature-rich IP phone ideal for busy phone users." },
+			{ "title": "Zultys Z 22G Phone Tutorial", "slug": "zultys-z-22g-phone-tutorial", "vimeo": "898637906", "art": "phone-z-22g", "kind": "phone",
+			  "alt": "Zultys Z 22G IP phone",
+			  "desc": "The Z 22G is an easy-to-use, cost-effective, business IP phone with a color display, dedicated line keys, and dual Gigabit Ethernet ports with Power over Ethernet (PoE)." },
+			{ "title": "Custom Buttons on ZIP4 Phones", "slug": "custom-buttons-on-zip4-phones", "vimeo": "898640618", "chapters": true, "art": "ui-custom-buttons", "kind": "window",
+			  "alt": "The ZIP phone used in the tutorial, on a desk",
+			  "desc": "The Zultys IP (ZIP) series of IP telephones are designed to be stylish, easy to install and operate and enhance productivity." }
+		] },
+		{ "id": "advanced", "heading": "Advanced Features Video Highlights", "label": "Advanced Feature", "items": [
+			{ "title": "Zultys SMS Demo", "slug": "zultys-sms-demo", "vimeo": "898641313", "art": "ui-sms", "kind": "window",
+			  "alt": "ZAC conversation with the Send SMS option open",
+			  "desc": "This video tutorial shows you how to use Zultys’ SMS feature." },
+			{ "title": "ZAC CAD Tutorial", "slug": "zac-cad-tutorial", "vimeo": "898641380", "art": "ui-cad", "kind": "bleed-b",
+			  "alt": "ZAC on an active call with the call attached data form open",
+			  "desc": "This video tutorial shows you how to use the call attached data (CAD) feature of ZAC." },
+			{ "title": "On-Demand Call Recording", "slug": "on-demand-call-recording", "vimeo": "898641561", "art": "ui-call-recording", "kind": "window",
+			  "alt": "ZAC window on an active call",
+			  "desc": "Zultys On-Demand call recording allows a user to selectively record a specific call." },
+			{ "title": "Zultys Contact Center Demo", "slug": "zultys-contact-center-demo", "vimeo": "903877009", "art": "ui-contact-center", "kind": "window",
+			  "alt": "Contact center supervisor view listing agents and queued calls for two groups",
+			  "desc": "" },
+			{ "title": "Zultys Outbound Dialer Tutorial", "slug": "zultys-outbound-dialer-tutorial", "vimeo": "898641640", "art": "ui-outbound-dialer", "kind": "window",
+			  "alt": "Outbound Dialer campaign records in a browser",
+			  "desc": "This tutorial for the Zultys Outbound Dialer explains the powerful functionality of this add-on tool and its ability to automate mass calling campaigns." },
+			{ "title": "Zultys MXreport Intro & Tutorial", "slug": "zultys-mxreport-intro-tutorial", "vimeo": "903878216", "art": "ui-mxreport", "kind": "window",
+			  "alt": "MXreport showing a call center report by time interval",
+			  "desc": "" },
+			{ "title": "Webchat", "slug": "webchat", "vimeo": "898641753", "art": "ui-webchat", "kind": "window",
+			  "alt": "ZAC window with a web chat conversation between an agent and a website visitor",
+			  "desc": "ZAC now supports the MX system Web Chat feature." },
+			{ "title": "Zultys Salesforce Integration", "slug": "zultys-salesforce-integration", "vimeo": "903878193", "art": "ui-salesforce", "kind": "window",
+			  "alt": "Salesforce contact page with the Zultys call panel and click to dial",
+			  "desc": "" },
+			{ "title": "Direct Routing for Microsoft Teams", "slug": "microsoft-teams-integration", "vimeo": "898641857", "art": "ui-teams", "kind": "window",
+			  "alt": "ZAC beside the Microsoft Teams calls screen",
+			  "desc": "With Zultys, Microsoft Teams users can make and receive customer calls within the Teams interface." }
+		] }
+	],
+	"tips": {
+		"heading": "Zultys Work Smarter Tips",
+		"intro": "Zultys has put together some quick clips to help you and your team work smarter with our Unified Communications solutions. These tips will show you faster and easier ways to communicate and collaborate.",
+		"items": [
+			{ "n": "Tip #1", "title": "How to Convert Your Voicemails to Text", "url": "https://www.zultys.com/videos/how-to-convert-your-voicemails-to-text/" },
+			{ "n": "Tip #2", "title": "How to Quickly Delete Multiple Voicemails", "url": "https://www.zultys.com/videos/how-to-quickly-delete-multiple-voicemails/" },
+			{ "n": "Tip #3", "title": "How to Set Presence Alerts", "url": "https://www.zultys.com/videos/how-to-set-presence-alerts/" }
+		]
+	},
+	"cta": {
+		"heading": "See What Zultys’ AI-Enhanced Communications Can Do for Your Business",
+		"demo": { "label": "Request Demo", "url": "https://zultysredesdev.wpenginepowered.com/request-demo/" },
+		"expert": { "label": "Contact Sales", "url": "https://zultysredesdev.wpenginepowered.com/contact-us/" }
+	}
+}
