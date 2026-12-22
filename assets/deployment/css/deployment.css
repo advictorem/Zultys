@@ -5,18 +5,15 @@
 
 /* Cloud hero: laptop, desk phone and mobile, hanging below the gradient like the Z 23W phone */
 .zdep .zdep-cloud-hero .z23w-hero__copy { max-width: 470px; }
-.zdep .zdep-devices { position: relative; aspect-ratio: 100 / 70; pointer-events: none; }
-.zdep .zdep-devices img { position: absolute; height: auto; }
-.zdep .zdep-devices__laptop { top: 0; right: 0; width: 84%; filter: drop-shadow(0 26px 34px rgba(0, 6, 40, .36)); }
-.zdep .zdep-devices__desk { bottom: -6%; left: -4%; width: 55%; }
-.zdep .zdep-devices__mobile { right: 5%; bottom: 3%; width: 17.500%; filter: drop-shadow(0 18px 24px rgba(0, 6, 40, .4)); }
+.zdep .zdep-devices { pointer-events: none; }
+.zdep .zdep-devices img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgba(0, 6, 40, .3)); }
 /* hero: about half as large again as the column, bleeding right and hanging below the gradient */
-.zdep .zdep-devices--hero { --bleed: clamp(0px, calc((100vw - var(--z23w-content)) / 2 - 24px), 150px); align-self: end; margin: 0 calc(var(--bleed) * -1) -170px -22%; }
+.zdep .zdep-devices--hero { --bleed: clamp(0px, calc((100vw - var(--z23w-content)) / 2 - 24px), 150px); align-self: end; margin: 0 calc(var(--bleed) * -1) -150px -24%; }
 @media (prefers-reduced-motion: no-preference) { .zdep .zdep-devices--hero { animation: zdep-in 1100ms var(--z23w-ease) 100ms both; } }
 @keyframes zdep-in { from { opacity: 0; transform: translateY(40px) scale(.97); } }
 
 /* Why hosted: five highlights */
-.zdep .zdep-why { padding-top: calc(170px + var(--z23w-section-space)); }
+.zdep .zdep-why { padding-top: calc(150px + var(--z23w-section-space)); }
 .zdep .zdep-why__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
 .zdep .zdep-why .z23w-highlight p { margin-top: 8px; font-size: 16px; line-height: 22px; }
 .zdep .zdep-why .z23w-highlight:nth-child(5)::before { background: linear-gradient(67.42deg, var(--z26-color-sky), var(--z26-color-blue)); }
@@ -47,7 +44,7 @@
 .zdep .zdep-packages--devices .zdep-packages__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); grid-template-rows: auto auto; align-items: start; gap: 22px 40px; }
 .zdep .zdep-packages--devices .zdep-packages__card > div:first-child { grid-column: 1; }
 .zdep .zdep-packages--devices .zdep-packages__card > .z23w-btn { grid-column: 1; justify-self: start; }
-.zdep .zdep-devices--card { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: -130px -16px -40px 0; }
+.zdep .zdep-devices--card { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: -120px -24px -30px -6%; }
 
 /* Strategy points: the Mobile ZAC Features boxes */
 .zdep .zdep-strategy { padding: var(--z23w-section-space) 0 0; }
@@ -68,21 +65,23 @@
 .zdep .zdep-fit__lead { margin-top: 12px; font-weight: 700; }
 .zdep .zdep-fit__side { display: flex; flex-direction: column; gap: 32px; }
 .zdep .zdep-quote { display: flex; flex: 1; flex-direction: column; margin: 0; padding: 52px 56px 48px; border-radius: var(--z23w-radius-card); background: var(--z23w-gradient-lavender); }
-.zdep .zdep-quote__label { color: var(--z26-color-navy); font-size: 30px; font-weight: 800; line-height: 34px; letter-spacing: -.03em; text-wrap: balance; }
-.zdep .zdep-quote blockquote { margin: 18px 0 40px; }
-.zdep .zdep-quote blockquote p { font-size: 19px; line-height: 27px; letter-spacing: -.015em; }
+.zdep .zdep-quote__label { color: var(--z26-color-navy); font-size: 16px; font-weight: 700; line-height: 22px; letter-spacing: -.4px; }
+.zdep .zdep-quote blockquote { position: relative; isolation: isolate; margin: 0 0 36px; padding: 50px 0 0 30px; }
+.zdep .zdep-quote__mark { position: absolute; top: 18px; left: 0; z-index: -1; width: 62px; height: auto; }
+/* the case-study pull quote: italic semibold, tight tracking */
+.zdep .zdep-quote blockquote p { color: var(--z26-color-navy); font-size: 23px; font-style: italic; font-weight: 600; line-height: 28px; letter-spacing: -.6px; }
 .zdep .zdep-quote__by { display: flex; align-items: center; gap: 14px; margin-top: auto; color: #fff; font-size: 24px; font-weight: 700; line-height: 28px; letter-spacing: .01em; }
 .zdep .zdep-quote__by svg { flex: none; width: 52px; height: 52px; }
 
 /* On-premise */
 .zdep .zdep-prem-hero .zbps-hero__photo img { object-position: 38% 22%; }
 .zdep .zdep-prem-hero .zbps-hero__copy { max-width: 520px; }
-.zdep .zdep-hardware { display: grid; gap: 30px; padding: 48px 44px; border-radius: var(--z23w-radius-card); background: var(--z23w-gradient-lavender); }
-.zdep .zdep-hardware img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(0, 6, 64, .32)); }
+.zdep .zdep-hardware { display: grid; gap: 34px; margin-right: -3%; }
+.zdep .zdep-hardware img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 16px rgba(0, 6, 64, .22)); }
 .zdep .zdep-manage { padding-bottom: 0; }
 .zdep .zdep-manage + .zdep-packages { padding-top: var(--z23w-section-space); }
-.zdep .zdep-models { justify-self: center; width: min(100%, 400px); }
-.zdep .zdep-models img { display: block; width: 100%; height: auto; }
+.zdep .zdep-models { justify-self: center; width: min(100%, 420px); }
+.zdep .zdep-models svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
 
 /* Comparison chart: the User Bundles table styling */
 .zdep .zdep-compare { position: relative; isolation: isolate; padding: 0 0 var(--z23w-section-space); }
@@ -119,8 +118,8 @@
 @media (max-width: 899px) {
 	.zdep .zdep-cloud-hero .z23w-hero__inner { grid-template-columns: 1fr; min-height: 0; }
 	.zdep .zdep-cloud-hero .z23w-hero__copy { max-width: 600px; padding-bottom: 28px; }
-	.zdep .zdep-devices--hero { width: min(108%, 620px); margin: 0 auto -100px; translate: -2% 0; }
-	.zdep .zdep-why { padding-top: calc(100px + 56px); }
+	.zdep .zdep-devices--hero { width: min(112%, 640px); margin: 0 auto -90px; translate: -4% 0; }
+	.zdep .zdep-why { padding-top: calc(90px + 56px); }
 	.zdep .zdep-packages--devices { padding-top: 0; }
 	.zdep .zdep-packages--devices .zdep-packages__card { grid-template-columns: 1fr; }
 	.zdep .zdep-devices--card { grid-column: 1; grid-row: auto; width: min(100%, 460px); margin: 8px auto -10px; }
@@ -139,9 +138,10 @@
 	.zdep .zdep-fit__story .zdep-fit__text { padding: 24px 4px 0; }
 	.zdep .zdep-fit__text h2, .zdep .zdep-quote__label { font-size: 25px; line-height: 29px; }
 	.zdep .zdep-quote { padding: 32px 24px; }
-	.zdep .zdep-quote blockquote p { font-size: 17px; line-height: 25px; }
+	.zdep .zdep-quote blockquote { padding-left: 22px; }
+	.zdep .zdep-quote blockquote p { font-size: 21px; line-height: 25px; letter-spacing: -.5px; }
 	.zdep .zdep-quote__by { font-size: 20px; }
-	.zdep .zdep-hardware { padding: 32px 24px; gap: 22px; }
+	.zdep .zdep-hardware { margin-right: 0; gap: 22px; }
 	/* chart: scrolls sideways with the feature column pinned, as on the bundles page */
 	.zdep .zdep-table-wrap { overflow-x: auto; }
 	.zdep .zdep-table { width: max(470px, 100%); }

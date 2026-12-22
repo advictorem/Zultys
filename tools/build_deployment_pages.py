@@ -45,6 +45,24 @@ STRATEGY = [
     ('Reliability', 'Multiple redundant data centers, supervised and maintained 24/7/365.'),
 ]
 POINT_ICONS = {'Initial Cost Savings': '<circle cx="16" cy="16" r="11.500"/><path d="M19.600 12.300c-.700-1.200-2-1.900-3.600-1.900-2.100 0-3.600 1.100-3.600 2.700s1.400 2.400 3.600 2.900 3.800 1.300 3.800 3-1.600 2.800-3.800 2.800c-1.700 0-3.100-.800-3.900-2.200M16 8v2.400M16 21.800V24"/>', 'Ongoing Cost Savings': '<path d="M4.500 5v22.500H27"/><path d="M9 11l5.500 5.500 4-3.500 7 7.500"/><path d="M25.500 15v5.500H20"/>', 'Mobility': '<rect x="9.500" y="3.500" width="13" height="25" rx="3"/><path d="M14 24.500h4"/><path d="M13.500 8.500h5"/>', 'Work Anywhere': '<path d="M16 28.500s9-7.800 9-15a9 9 0 0 0-18 0c0 7.200 9 15 9 15z"/><circle cx="16" cy="13.500" r="3.500"/>', 'Presence and IM': '<path d="M5 7.500a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-9l-6 5.500v-5.500H8a3 3 0 0 1-3-3z"/><circle cx="16" cy="13" r="3"/>', 'Enterprise Capabilities': '<rect x="5" y="4" width="13" height="24" rx="2"/><path d="M18 12h7a2 2 0 0 1 2 2v14H18M9.500 10h4M9.500 15h4M9.500 20h4M22 18h1M22 23h1"/>', 'Scalability': '<path d="M5 27h22M9 27V19M16 27V13M23 27V7"/><path d="M19.500 7H23v3.500"/>', 'Multiple Location Connectivity': '<circle cx="16" cy="7" r="3.500"/><circle cx="6.500" cy="24" r="3.500"/><circle cx="25.500" cy="24" r="3.500"/><path d="M14.300 10l-6 11M17.700 10l6 11M10 24h12"/>', 'Easy Set-up and Admin': '<path d="M5 9h13M24 9h3M5 16h4M15 16h12M5 23h11M22 23h5"/><circle cx="21" cy="9" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="19" cy="23" r="3"/>', 'Reliability': '<path d="M16 3.500l10 3.800v7.900c0 6-4 10.600-10 13.300-6-2.700-10-7.300-10-13.300V7.300z"/><path d="M11.500 16l3.200 3.200 5.800-6.200"/>'}
+# Deployment models graphic, redrawn with the Unified Communications page's line icons and the
+# brand blues: on-premise, cloud and hybrid around one continuous cycle.
+def _node(x, y, icon, label):
+    return (f'<g transform="translate({x} {y})"><circle r="47" fill="#fff" filter="url(#zdep-m-s)"/><circle r="47" stroke="url(#zdep-m-g)" stroke-width="3"/>'
+            f'<g transform="translate(-24 -24) scale(2)" stroke="#2a73cb" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round">{icon}</g>'
+            f'<text y="78" text-anchor="middle" fill="#000640" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke" font-size="17" font-weight="700" letter-spacing="-.3">{label}</text></g>')
+
+
+MODELS = ('<svg viewBox="0 0 420 440" fill="none" role="img" aria-label="The MX Series deployment models: on-premise, cloud and hybrid">'
+          '<defs><linearGradient id="zdep-m-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#99c7eb"/><stop offset="1" stop-color="#b3afe0"/></linearGradient>'
+          '<linearGradient id="zdep-m-a" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a73cb"/><stop offset=".6" stop-color="#99c7eb"/><stop offset="1" stop-color="#a5d8b0"/></linearGradient>'
+          '<filter id="zdep-m-s" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000640" flood-opacity=".16"/></filter></defs>'
+          '<path d="M80 200A130 130 0 1 0 165.500 77.800" stroke="url(#zdep-m-a)" stroke-width="15" stroke-linecap="round"/>'
+          '<path d="M157.300 55.300L134.500 88.500 174.300 96.200z" fill="#2a73cb" stroke="#2a73cb" stroke-width="6" stroke-linejoin="round"/>'
+          + _node(80, 200, '<rect x="3.500" y="4" width="17" height="6.500" rx="1.600"/><rect x="3.500" y="13.500" width="17" height="6.500" rx="1.600"/><path d="M7 7.250h.01M7 16.750h.01M10.500 7.250h6M10.500 16.750h6"/>', "On-Premise")
+          + _node(340, 200, '<path d="M7.200 18.500a4.200 4.200 0 0 1-.600-8.360 5.600 5.600 0 0 1 10.900 1.100 3.650 3.650 0 0 1-.300 7.260z"/>', "Cloud")
+          + _node(210, 330, '<path d="M6.600 11.500a3.300 3.300 0 0 1-.400-6.570 4.400 4.400 0 0 1 8.560.870 2.870 2.870 0 0 1-.240 5.700z"/><rect x="9" y="15" width="12" height="5.500" rx="1.400"/><path d="M12 17.750h.01M15 17.750h3.400M6 11.500v4.200a2 2 0 0 0 2 2h1"/>', "Hybrid")
+          + '</svg>')
 COLS = ["MX-E/MX-E+/MX-E++", "MX-SE II", "MX Virtual"]
 ROWS = [
     ("User Capacity", "300/1000/2000 Users", "50 Users", "40,000+ Users"),
@@ -77,14 +95,9 @@ ROWS = [
 
 
 def devices(cls, eager=False):
-    """Laptop, desk phone and mobile, composed from the clean product images already on the site."""
+    """The supplied device trio (desk phone, ZAC on a laptop, Mobile ZAC)."""
     load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
-    lazy = "" if eager else ' loading="lazy" decoding="async"'
-    return f"""		<div class="zdep-devices {cls}" role="img" aria-label="ZAC on a laptop, a Zultys ZIP 49GA desk phone and Mobile ZAC on a phone">
-			<img class="zdep-devices__laptop" src="/assets/unified-communications/img/hero-laptop-1600.webp" srcset="/assets/unified-communications/img/hero-laptop-900.webp 900w, /assets/unified-communications/img/hero-laptop-1600.webp 1600w" sizes="(max-width: 899px) 86vw, 760px" width="1600" height="938" alt=""{load}>
-			<img class="zdep-devices__desk" src="/assets/phones/img/zip-49ga-1060.webp" srcset="/assets/phones/img/zip-49ga-530.webp 530w, /assets/phones/img/zip-49ga-1060.webp 1060w" sizes="(max-width: 899px) 50vw, 480px" width="1060" height="890" alt=""{lazy}>
-			<img class="zdep-devices__mobile" src="/assets/unified-communications/img/hero-phone-379.webp" width="379" height="770" alt=""{lazy}>
-		</div>"""
+    return f"""		<div class="zdep-devices {cls}"><img src="{A}/img/devices-1800.webp" srcset="{A}/img/devices-900.webp 900w, {A}/img/devices-1800.webp 1800w" sizes="(max-width: 899px) 92vw, 800px" width="1800" height="972" alt="Zultys ZIP 49GA desk phone, ZAC on a laptop and Mobile ZAC on a phone"{load}></div>"""
 
 
 RING = ('<svg class="zdep-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true"><defs><linearGradient id="zdep-ring-g" x1="0" y1="1" x2="1" y2="0">'
@@ -94,7 +107,7 @@ RING = ('<svg class="zdep-ring" viewBox="0 0 200 200" fill="none" aria-hidden="t
         '<path d="M70.500 -3.500L84.500 5.400 71.500 15.600" stroke="#99c7eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-def packages(with_devices=False):
+def packages(with_devices=True):
     art = ("\n" + devices("zdep-devices--card")) if with_devices else ""
     mod = " zdep-packages--devices" if with_devices else ""
     return _packages().replace("{ART}", art).replace("{MOD}", mod)
@@ -238,7 +251,7 @@ def cloud():
 	<div class="zbps-wave" data-zbps-wave aria-hidden="true"></div>
 	<button class="z23w-wave-toggle" type="button" data-zbps-wave-toggle aria-label="Pause background animation" hidden></button>
 	<div class="z23w-container zdep-split__inner">
-		<div class="zdep-portrait" data-zbps-reveal><img src="{A}/img/reliability.webp" width="584" height="584" alt="Person looking at camera and smiling" loading="lazy" decoding="async"></div>
+		<div class="zdep-portrait" data-zbps-reveal><img src="{A}/img/reliability.webp" width="584" height="584" alt="Smiling professional holding a laptop" loading="lazy" decoding="async"></div>
 		<div data-zbps-reveal style="--d:90ms">
 			<h2 class="z23w-type-section" id="zdep-reliability-title">Delivering 99.999 Reliability</h2>
 			<p class="z23w-type-lead">We give you the peace of mind of knowing your communications system is reliable, secure, and fully operational whenever you need it.</p>
@@ -253,10 +266,10 @@ def cloud():
 			<div class="zdep-fit__photo"><img src="{A}/img/data-center-1400.webp" srcset="{A}/img/data-center-800.webp 800w, {A}/img/data-center-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 600px" width="1400" height="910" alt="Rows of drives with green status lights in a data center rack" loading="lazy" decoding="async"></div>
 			<div class="zdep-fit__text">
 				<h2 class="z23w-type-card">The Infinite Possibilities of the Cloud, Designed to Fit You</h2>
-				<p class="zdep-fit__lead">When selecting a business phone system, one size doesn’t fit all. It’s about designing the right fit so you can focus on running your business, not worrying about your company’s communication needs.</p>
-				<p>The right fit is the one that gives you the tools you need to increase productivity and efficiency, helps you grow your business profitability, and improves your customers support and engagement.</p>
-				<p>Zultys Cloud Solutions are built upon over a decade of experience of delivering powerful enterprise-class communications capabilities for small, medium, and large organizations across the United States.</p>
-				<p>Servers installed in our state-of-the-art data centers are fully redundant with multiple levels of failure protection and are supervised around the clock. This ensures the uptime and reliability that your business demands. This service continuity protects the lifeline of your business by keeping you connected and your teams’ workflow moving.</p>
+				<p class="zdep-fit__lead">One size doesn’t fit all. The right phone system lets you focus on running your business, not on your communications.</p>
+				<p>It gives you the tools to boost productivity, grow profitability, and improve customer support and engagement.</p>
+				<p>Zultys Cloud Solutions draw on more than a decade of delivering enterprise-class communications to organizations of every size across the United States.</p>
+				<p>Our fully redundant data centers are supervised around the clock, keeping you connected and your teams’ work moving.</p>
 				<p>We have the system and the experience to help you communicate smarter.</p>
 			</div>
 		</article>
@@ -268,7 +281,10 @@ def cloud():
 			</article>
 			<figure class="zdep-quote" data-zbps-reveal style="--d:140ms">
 				<figcaption class="zdep-quote__label">Support That Makes A Lasting Impact</figcaption>
-				<blockquote><p>“For a number of years, I haven’t had a reseller that I could depend on. Zultys’ Cloud Help Desk Team takes time to listen and get a full understanding of any issue or question. They provide prompt assistance and never make me feel like I'm taking up their time. Kudos to all of you!! Keep doing what you are doing!!”</p></blockquote>
+				<blockquote>
+					<svg class="zdep-quote__mark" viewBox="0 0 77.944 60.4428" fill="none" aria-hidden="true"><path d="M1.500 38.194C1.500 51.252 10.264 58.943 19.923 58.943C28.687 58.943 36.200 51.431 36.200 42.308C36.200 33.544 29.939 27.642 22.427 27.642C20.638 27.642 19.029 27.999 18.313 28.178C20.102 21.739 27.614 14.048 33.338 11.186L21.891 1.885C9.370 10.828 1.500 23.528 1.500 38.194ZM41.744 38.194C41.744 51.252 50.509 58.943 60.167 58.943C68.932 58.943 76.444 51.431 76.444 42.308C76.444 33.544 70.363 27.642 62.672 27.642C60.883 27.642 59.273 27.999 58.558 28.178C60.525 21.739 67.859 14.048 73.582 11.186L62.135 1.885C49.614 10.828 41.744 23.528 41.744 38.194Z" stroke="#fff" stroke-width="3"/></svg>
+					<p>For a number of years, I haven’t had a reseller that I could depend on. Zultys’ Cloud Help Desk Team takes time to listen and get a full understanding of any issue or question. They provide prompt assistance and never make me feel like I'm taking up their time. Kudos to all of you!! Keep doing what you are doing!!”</p>
+				</blockquote>
 				<!-- generic medical mark (not the customer's own logo) -->
 				<p class="zdep-quote__by"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#fff" stroke-width="2.500"/><path d="M20 11.500h8v8.500h8.500v8H28v8.500h-8V28h-8.500v-8H20z" fill="#fff"/></svg><span>Private MD Labs</span></p>
 			</figure>
@@ -320,7 +336,7 @@ def onprem():
 <!-- Module 4: feature rich advanced IP phone system -->
 <section class="zdep-split zdep-split--flip zdep-rich" aria-labelledby="zdep-rich-title">
 	<div class="z23w-container zdep-split__inner">
-		<div class="zdep-models" data-zbps-reveal><img src="{A}/img/deployment-models.webp" width="887" height="900" alt="The three models of the MX Series of IP phone systems" loading="lazy" decoding="async"></div>
+		<div class="zdep-models" data-zbps-reveal>{MODELS}</div>
 		<div data-zbps-reveal style="--d:90ms">
 			<h2 class="z23w-type-section" id="zdep-rich-title">Feature Rich Advanced IP Phone System</h2>
 			<p>The MX Series of IP phone systems deliver enterprise class IP telephony services that support high quality VoIP and Unified Communications services. Each MX system comes with built-in SIP trunk support and a complete Unified Communications system.</p>

@@ -17,7 +17,7 @@ esc = bn.esc
 def phone_card(p, i):
     n = p["image"]
     if p.get("accessory"):
-        action = f'<p class="zpha-card__compat">ACCESSORY {esc(p["compatibility"])}</p>'
+        action = f'<p class="zpha-card__compat">Accessory {esc(p["compatibility"])}</p>'
         label = ""
     else:
         action = f'<a class="z23w-btn z23w-btn--gradient zpha-card__cta" href="{esc(p["url"])}">Learn More<span class="z23w-visually-hidden"> about the {esc(p["name"])}</span></a>'

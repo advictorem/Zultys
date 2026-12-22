@@ -16,7 +16,7 @@ hero.save(os.path.join(OUT, "onprem-hero-1200.webp"), quality=90, method=6)
 hero.resize((2400, 1266), Image.LANCZOS).save(os.path.join(OUT, "onprem-hero-2400.webp"), quality=80, method=6)
 
 # name: (file, circle centre x, y, radius)
-for name, (f, cx, cy, r) in {"connected": ("stay.png", 452, 395, 262), "reliability": ("sla.png", 436, 372, 292)}.items():
+for name, (f, cx, cy, r) in {"connected": ("stay.png", 452, 395, 262)}.items():
     im = Image.open(os.path.join(SRC, f)).convert("RGBA").crop((cx - r, cy - r, cx + r, cy + r))
     k = 4
     mask = Image.new("L", (2 * r * k, 2 * r * k), 0)
@@ -40,3 +40,14 @@ for w in (800, 1400):
     r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     r.save(os.path.join(OUT, f"data-center-{w}.webp"), quality=84, method=6)
     print("data-center", r.size)
+
+# Reliability portrait (supplied 22 Dec, already a circle on the brand gradient). Converted only.
+Image.open(os.path.join(SRC, "reliability-new.png")).convert("RGBA").save(os.path.join(OUT, "reliability.webp"), quality=92, method=6)
+
+# Device trio (supplied, 6000 x 3330). Trimmed to its content and resized.
+im = Image.open(os.path.join(SRC, "trio-devices.png")).convert("RGBA")
+im = im.crop(im.getbbox())
+for w in (900, 1800):
+    r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    r.save(os.path.join(OUT, f"devices-{w}.webp"), quality=88, method=6)
+    print("devices", r.size)
