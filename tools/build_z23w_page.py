@@ -60,7 +60,7 @@ for i,(title,items) in enumerate(hl):
 phones=[
 ("ZIP 49GA IP Phone","zip-49ga","https://www.zultys.com/phone/zip-49ga-ip-phone",1200,756,"Zultys ZIP 49GA IP phone with large touchscreen and camera"),
 ("ZIP 47GE IP Phone","zip-47ge","https://www.zultys.com/phone/zip-47ge-ip-phone",1200,735,"Zultys ZIP 47GE IP phone with wide color display"),
-("ZIP 45W IP Phone","zip-45w","https://www.zultys.com/phone/zip-45w-ip-phone",1200,1251,"Zultys ZIP 45W IP phone with color display"),
+("ZIP 45W IP Phone","zip-45w","https://www.zultys.com/phone/zip-45w-ip-phone",1200,1121,"Zultys ZIP 45W IP phone with color display"),
 ("Z 22G IP Phone","z-22g","https://www.zultys.com/phone/z-22g-ip-phone",1200,1024,"Zultys Z 22G IP phone with color display"),
 ("Z 21i IP Phone","z-21i","https://www.zultys.com/phone/z-21i-ip-phone",1200,1024,"Zultys Z 21i IP phone with monochrome display"),
 ]

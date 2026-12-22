@@ -18,7 +18,7 @@ PRODUCTS = {  # out name: (source file, widths)
     "z23w-hero": ("Module1-Z23-PhoneHero.png", [1800, 1200, 760]),
     "zip-49ga": ("Module_6_-_ZIP49GA.png", [1200, 720]),
     "zip-47ge": ("Module_6_-_ZIP_47GE.png", [1200, 720]),
-    "zip-45w": ("Module_6_-_ZIP_45W.png", [1200, 720]),
+    "zip-45w": ("ZIP-45W-2026-12.png", [1200, 720]),
     "z-22g": ("Module_6_-_Z22G.png", [1200, 720]),
     "z-21i": ("Module_6_-_Z21i.png", [1200, 720]),
 }
