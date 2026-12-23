@@ -346,3 +346,10 @@
 	.znews .znews-prose iframe { display: none; }
 	.znews .znews-print-source { display: block; margin-top: 18pt !important; padding-top: 8pt; border-top: 1px solid #999; color: #444; font-size: 9pt; }
 }
+
+/* App Store / Google Play badges in release notes: half size, side by side */
+.znews .znews-prose .zrel-stores { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin: 30px 0; }
+.znews .znews-prose .zrel-stores figure { margin: 0; }
+.znews .znews-prose .zrel-stores a { display: block; }
+.znews .znews-prose .zrel-stores img { width: auto; height: 84px; margin: 0; border-radius: 0; }
+@media (max-width: 767px) { .znews .znews-prose .zrel-stores { gap: 10px; } .znews .znews-prose .zrel-stores img { height: 50px; } }

@@ -369,7 +369,16 @@ def localize(body, items):
     for r in items:
         if not r["legacy"]:
             body = body.replace(f'href="{r["url"]}"', f'href="{r["href"]}"').replace(f'href="{r["url"].rstrip("/")}"', f'href="{r["href"]}"')
+    body = stores(body)
     return body.replace('href="https://www.zultys.com/archived-versions-of-zac/"', 'href="/archived-versions-of-zac/"').replace('href="https://www.zultys.com/release/"', 'href="/release/"')
+
+
+STORE = re.compile(r'(?:(?:<figure>)?\s*<a href="https://(?:apps\.apple\.com|play\.google\.com)[^>]*>\s*<img[^>]*>\s*</a>\s*(?:</figure>)?\s*)+', re.S)
+
+
+def stores(body):
+    """Put a run of App Store / Google Play badge images in one row (styled at half size)."""
+    return STORE.sub(lambda m: '<div class="zrel-stores">' + m.group(0).strip() + '</div>\n', body)
 
 
 def crumbs(title):

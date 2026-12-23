@@ -29,7 +29,10 @@
 			  "desc": "This video tutorial shows you how to set up ZAC notification rules for voicemail and fax." },
 			{ "title": "ZAC Headsets and Softphone", "slug": "zac-headsets-and-softphone", "vimeo": "898634571", "art": "ui-headsets", "kind": "window",
 			  "alt": "ZAC window with the Bind softphone option selected in the bind menu",
-			  "desc": "Walk through how to configure your headsets and softphone for ZAC." }
+			  "desc": "Walk through how to configure your headsets and softphone for ZAC." },
+			{ "title": "ZAC CAD Tutorial", "slug": "zac-cad-tutorial", "vimeo": "898641380", "art": "ui-cad", "kind": "bleed-b",
+			  "alt": "ZAC on an active call with the call attached data form open",
+			  "desc": "This video tutorial shows you how to use the call attached data (CAD) feature of ZAC." }
 		] },
 		{ "id": "ip-phones", "heading": "IP Phone Tutorials", "label": "IP Phone Tutorial", "items": [
 			{ "title": "Zultys ZIP 49GA Phone Tutorial", "slug": "zultys-zip-49ga-phone-tutorial", "vimeo": "898640193", "art": "phone-zip-49ga", "kind": "phone",
@@ -55,9 +58,6 @@
 			{ "title": "Zultys SMS Demo", "slug": "zultys-sms-demo", "vimeo": "898641313", "art": "ui-sms", "kind": "window",
 			  "alt": "ZAC conversation with the Send SMS option open",
 			  "desc": "This video tutorial shows you how to use Zultys’ SMS feature." },
-			{ "title": "ZAC CAD Tutorial", "slug": "zac-cad-tutorial", "vimeo": "898641380", "art": "ui-cad", "kind": "bleed-b",
-			  "alt": "ZAC on an active call with the call attached data form open",
-			  "desc": "This video tutorial shows you how to use the call attached data (CAD) feature of ZAC." },
 			{ "title": "On-Demand Call Recording", "slug": "on-demand-call-recording", "vimeo": "898641561", "art": "ui-call-recording", "kind": "window",
 			  "alt": "ZAC window on an active call",
 			  "desc": "Zultys On-Demand call recording allows a user to selectively record a specific call." },
