@@ -71,7 +71,7 @@
 .zdep .zdep-quote__mark { position: absolute; top: 18px; left: 0; z-index: -1; width: 62px; height: auto; }
 /* the case-study pull quote: italic semibold, tight tracking */
 .zdep .zdep-quote blockquote p { color: var(--z26-color-navy); font-size: 23px; font-style: italic; font-weight: 600; line-height: 28px; letter-spacing: -.6px; }
-.zdep .zdep-quote__by { display: flex; align-items: center; gap: 14px; margin-top: auto; color: #fff; font-size: 24px; font-weight: 700; line-height: 28px; letter-spacing: .01em; }
+.zdep .zdep-quote__by { display: flex; align-items: center; gap: 14px; margin-top: auto; color: #fff; font-size: 19px; font-weight: 700; line-height: 24px; letter-spacing: 0; text-wrap: balance; }
 .zdep .zdep-quote__by svg { flex: none; width: 52px; height: 52px; }
 
 /* On-premise */
@@ -144,7 +144,7 @@
 	.zdep .zdep-quote { padding: 32px 24px; }
 	.zdep .zdep-quote blockquote { padding-left: 22px; }
 	.zdep .zdep-quote blockquote p { font-size: 21px; line-height: 25px; letter-spacing: -.5px; }
-	.zdep .zdep-quote__by { font-size: 20px; }
+	.zdep .zdep-quote__by { font-size: 17px; line-height: 22px; }
 	.zdep .zdep-hardware { margin-right: 0; gap: 22px; }
 	/* chart: scrolls sideways with the feature column pinned, as on the bundles page */
 	.zdep .zdep-table-wrap { overflow-x: auto; }

@@ -24,7 +24,7 @@ def window(path):
     return im
 
 # ---- phone screen: measured inside the bezel
-mx0, my0, mx1, my1 = 4719, 1289, 5521, 3039
+mx0, my0, mx1, my1 = 4718, 1288, 5523, 3042
 print("mobile screen", mx0, my0, mx1, my1)
 # ---- laptop screen
 lx0, ly0, lx1, ly1 = 1950, 308, 5381, 2452
@@ -69,8 +69,24 @@ s = max(w / ui.width, h / ui.height)
 ui = ui.resize((round(ui.width * s), round(ui.height * s)), Image.LANCZOS)
 ox, oy = (ui.width - w) // 2, (ui.height - h) // 2
 ui = ui.crop((ox, oy, ox + w, oy + h)); ui.putalpha(255)
-mask = Image.new("L", (w * 2, h * 2), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), radius=250, fill=255)
-out.paste(ui, (mx0, my0), mask.resize((w, h), Image.LANCZOS))
+mask = Image.new("L", (w * 2, h * 2), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), radius=180, fill=255)
+mask = np.asarray(mask.resize((w, h), Image.LANCZOS)).copy()
+# the screen's own corners: wherever the original screen was lit, the new screen goes
+mask[lum[my0:my1, mx0:mx1] > 110] = 255
+out.paste(ui, (mx0, my0), Image.fromarray(mask))
+
+# the mobile, about 15% larger, standing on the same spot
+box = (4695, 1270, 5558, 3076)
+pm = Image.new("L", out.size, 0); ImageDraw.Draw(pm).rounded_rectangle(box, radius=150, fill=255)
+pm = Image.fromarray(np.minimum(np.asarray(pm), np.asarray(out)[..., 3])).filter(ImageFilter.GaussianBlur(1))
+phone = Image.composite(out, Image.new("RGBA", out.size, (0, 0, 0, 0)), pm).crop((box[0] - 6, box[1] - 6, box[2] + 6, box[3] + 6))
+k = 1.15
+big_phone = phone.resize((round(phone.width * k), round(phone.height * k)), Image.LANCZOS)
+cx = (box[0] + box[2]) // 2 + 30
+canvas = Image.new("RGBA", (out.width, out.height + 40), (0, 0, 0, 0)); canvas.paste(out, (0, 0))
+canvas.alpha_composite(big_phone, (cx - big_phone.width // 2, box[3] + 6 + 26 - big_phone.height))
+out = canvas
+out.save(os.path.join(SRC, "trio-cta-check.png"))
 out = out.crop(out.getbbox())
 for w in (900, 1800):
     r = out.resize((w, round(out.height * w / out.width)), Image.LANCZOS)

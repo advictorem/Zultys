@@ -281,10 +281,10 @@ def cloud():
 			<figure class="zdep-quote" data-zbps-reveal style="--d:140ms">
 				<blockquote>
 					<svg class="zdep-quote__mark" viewBox="0 0 77.944 60.4428" fill="none" aria-hidden="true"><path d="M1.500 38.194C1.500 51.252 10.264 58.943 19.923 58.943C28.687 58.943 36.200 51.431 36.200 42.308C36.200 33.544 29.939 27.642 22.427 27.642C20.638 27.642 19.029 27.999 18.313 28.178C20.102 21.739 27.614 14.048 33.338 11.186L21.891 1.885C9.370 10.828 1.500 23.528 1.500 38.194ZM41.744 38.194C41.744 51.252 50.509 58.943 60.167 58.943C68.932 58.943 76.444 51.431 76.444 42.308C76.444 33.544 70.363 27.642 62.672 27.642C60.883 27.642 59.273 27.999 58.558 28.178C60.525 21.739 67.859 14.048 73.582 11.186L62.135 1.885C49.614 10.828 41.744 23.528 41.744 38.194Z" stroke="#fff" stroke-width="3"/></svg>
-					<p>For a number of years, I haven’t had a reseller that I could depend on. Zultys’ Cloud Help Desk Team takes time to listen and get a full understanding of any issue or question. They provide prompt assistance and never make me feel like I'm taking up their time. Kudos to all of you!! Keep doing what you are doing!!”</p>
+					<p>I want to personally thank each one of you who has been helping with our customer's transition and all the other changes you have made on our behalf. Your hard work and willingness to help us have meant so much. I am literally in tears and want to say THANK YOU!”</p>
 				</blockquote>
-				<!-- generic medical mark (not the customer's own logo) -->
-				<p class="zdep-quote__by"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#fff" stroke-width="2.500"/><path d="M20 11.500h8v8.500h8.500v8H28v8.500h-8V28h-8.500v-8H20z" fill="#fff"/></svg><span>Private MD Labs</span></p>
+				<!-- generic telephone mark (not the partner's own logo) -->
+				<p class="zdep-quote__by"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#fff" stroke-width="2.500"/><path d="M19.300 13.200l2.400 5.400a1.600 1.600 0 0 1-.400 1.800l-2 1.800c1.500 3 3.800 5.300 6.800 6.800l1.800-2a1.600 1.600 0 0 1 1.800-.400l5.400 2.400a1.600 1.600 0 0 1 .900 1.800 6.200 6.200 0 0 1-6.100 4.900c-9.100 0-16.500-7.400-16.500-16.500a6.200 6.200 0 0 1 4.900-6.100 1.600 1.600 0 0 1 1.800.900z" fill="#fff"/></svg><span>Zultys Partner, Northeast Texas Business Telecommunications Provider</span></p>
 			</figure>
 		</div>
 	</div>
