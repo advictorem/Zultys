@@ -229,7 +229,7 @@ def cloud():
 			<p>With a Zultys Cloud Service solution, your communications system resides in a server located in a remote, state-of-the-art data center, and you access it through the internet. Servers are fully redundant with failover protection, backed up by multiple data centers, and are supervised around the clock.</p>
 			<p>With Cloud Services, you can be up and running very quickly because there is no on-site installation or infrastructure needed. Ongoing administration is simple with the MX Admin interface that enables user management, monitoring, and the ability for you to make changes to your service at any time.</p>
 		</div>
-		<div class="zdep-portrait" data-zbps-reveal style="--d:90ms"><img src="{A}/img/connected.webp" width="524" height="524" alt="Person accessing data on laptop" loading="lazy" decoding="async">{RING}</div>
+		<div class="zdep-portrait" data-zbps-reveal style="--d:90ms"><img src="{A}/img/connected.webp" width="1100" height="1100" alt="Hands typing on a laptop keyboard" loading="lazy" decoding="async">{RING}</div>
 	</div>
 </section>
 
@@ -253,7 +253,7 @@ def cloud():
 	<div class="zbps-wave" data-zbps-wave aria-hidden="true"></div>
 	<button class="z23w-wave-toggle" type="button" data-zbps-wave-toggle aria-label="Pause background animation" hidden></button>
 	<div class="z23w-container zdep-split__inner">
-		<div class="zdep-portrait" data-zbps-reveal><img src="{A}/img/reliability.webp" width="584" height="584" alt="Smiling professional holding a laptop" loading="lazy" decoding="async"></div>
+		<div class="zdep-portrait" data-zbps-reveal><img src="{A}/img/reliability.webp" width="1100" height="1100" alt="Smiling professional holding a phone and a laptop outside an office building" loading="lazy" decoding="async"></div>
 		<div data-zbps-reveal style="--d:90ms">
 			<h2 class="z23w-type-section" id="zdep-reliability-title">Delivering 99.999 Reliability</h2>
 			<p class="z23w-type-lead">We give you the peace of mind of knowing your communications system is reliable, secure, and fully operational whenever you need it.</p>
