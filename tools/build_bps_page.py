@@ -83,7 +83,7 @@ def main():
 <link rel="icon" href="/assets/z23w/icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/gid7nhu.css">
-<link rel="preload" as="image" href="{A}/img/hero-2004.webp">
+<link rel="preload" as="image" href="{A}/img/hero-car-2576.webp" imagesrcset="{A}/img/hero-car-1400.webp 1400w, {A}/img/hero-car-2576.webp 2576w" imagesizes="100vw">
 <!-- Shared design system and staging header/footer -->
 <link rel="stylesheet" href="/assets/z23w/css/z23w.css">
 <link rel="stylesheet" href="/assets/z23w/css/staging-shell.css">
@@ -95,8 +95,8 @@ def main():
 <a class="z23w-skip-link" href="#zbps-content">Skip to main content</a>
 
 <!-- Module 1: photo header, as on the redesign's Partner page -->
-<div class="zbps-hero z23w-on-dark">
-	<div class="zbps-hero__photo"><img src="{A}/img/hero-2004.webp" width="2004" height="1056" alt="Smiling professional using a mobile phone in a bright office" fetchpriority="high"></div>
+<div class="zbps-hero zbps-hero--car z23w-on-dark">
+	<div class="zbps-hero__photo"><img src="{A}/img/hero-car-2576.webp" srcset="{A}/img/hero-car-1400.webp 1400w, {A}/img/hero-car-2576.webp 2576w" sizes="100vw" width="2576" height="1717" alt="Professional smiling on a phone call in the back seat of a car" fetchpriority="high"></div>
 	<!-- STAGING SHELL: header, dark variant (replace with the global Zultys header) -->
 {header}
 	<!-- /STAGING SHELL -->
