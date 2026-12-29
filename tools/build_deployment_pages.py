@@ -95,10 +95,11 @@ ROWS = [
 ]
 
 
-def devices(cls, eager=False):
-    """The supplied device trio (desk phone, ZAC on a laptop, Mobile ZAC)."""
+def devices(cls, eager=False, name="devices"):
+    """The supplied device trio (desk phone, ZAC on a laptop, Mobile ZAC). name="devices-cta" is
+    the version for the blue card, with the Contact Center Log and call screens."""
     load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
-    return f"""		<div class="zdep-devices {cls}"><img src="{A}/img/devices-1800.webp" srcset="{A}/img/devices-900.webp 900w, {A}/img/devices-1800.webp 1800w" sizes="(max-width: 899px) 92vw, 800px" width="1800" height="972" alt="Zultys ZIP 49GA desk phone, ZAC on a laptop and Mobile ZAC on a phone"{load}></div>"""
+    return f"""		<div class="zdep-devices {cls}"><img src="{A}/img/{name}-1800.webp" srcset="{A}/img/{name}-900.webp 900w, {A}/img/{name}-1800.webp 1800w" sizes="(max-width: 899px) 92vw, 800px" width="1800" height="972" alt="Zultys ZIP 49GA desk phone, ZAC on a laptop and Mobile ZAC on a phone"{load}></div>"""
 
 
 RING = ('<svg class="zdep-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true"><defs><linearGradient id="zdep-ring-g" x1="0" y1="1" x2="1" y2="0">'
@@ -109,7 +110,7 @@ RING = ('<svg class="zdep-ring" viewBox="0 0 200 200" fill="none" aria-hidden="t
 
 
 def packages(with_devices=True):
-    art = ("\n" + devices("zdep-devices--card")) if with_devices else ""
+    art = ("\n" + devices("zdep-devices--card", name="devices-cta")) if with_devices else ""
     mod = " zdep-packages--devices" if with_devices else ""
     return _packages().replace("{ART}", art).replace("{MOD}", mod)
 
