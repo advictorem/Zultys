@@ -97,9 +97,10 @@ ROWS = [
 
 def devices(cls, eager=False, name="devices"):
     """The supplied device trio (desk phone, ZAC on a laptop, Mobile ZAC). name="devices-cta" is
-    the version for the blue card, with the Contact Center Log and call screens."""
+    the blue card's picture: laptop and mobile only, Contact Center Log and call screens."""
     load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
-    return f"""		<div class="zdep-devices {cls}"><img src="{A}/img/{name}-1800.webp" srcset="{A}/img/{name}-900.webp 900w, {A}/img/{name}-1800.webp 1800w" sizes="(max-width: 899px) 92vw, 800px" width="1800" height="972" alt="Zultys ZIP 49GA desk phone, ZAC on a laptop and Mobile ZAC on a phone"{load}></div>"""
+    h, alt = (1179, "ZAC Contact Center Log on a laptop and a Mobile ZAC call on a phone") if name == "devices-cta" else (972, "Zultys ZIP 49GA desk phone, ZAC on a laptop and Mobile ZAC on a phone")
+    return f"""		<div class="zdep-devices {cls}"><img src="{A}/img/{name}-1800.webp" srcset="{A}/img/{name}-900.webp 900w, {A}/img/{name}-1800.webp 1800w" sizes="(max-width: 899px) 92vw, 800px" width="1800" height="{h}" alt="{alt}"{load}></div>"""
 
 
 RING = ('<svg class="zdep-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true"><defs><linearGradient id="zdep-ring-g" x1="0" y1="1" x2="1" y2="0">'

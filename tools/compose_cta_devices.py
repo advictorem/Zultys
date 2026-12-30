@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Device trio for the blue "user package" card: the supplied trio with the supplied ZAC Contact
-Center Log screenshot on the laptop and the supplied Mobile ZAC call screenshot on the phone.
-The screenshots are placed as they are (scaled to the screens); the desk phone and the mobile
-keep their original pixels where they sit in front of the laptop.
+"""Laptop and mobile for the blue "user package" card, from the supplied device trio: the supplied
+ZAC Contact Center Log screenshot on the laptop and the Mobile ZAC call screenshot on the phone.
+The desk phone is left out (client, 29 Dec). The laptop parts it covered (lower left bezel and
+base) are continued from the visible parts of the same laptop, mirrored where needed.
+The laptop is 10% larger than in the trio; the mobile is 15% larger and stands in front.
 Sources in DEP_SRC: trio-devices.png, ui-laptop.png, ui-mobile.png.
 Usage: DEP_SRC=<folder> python3 tools/compose_cta_devices.py
 """
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from scipy import ndimage
 SRC = os.environ.get("DEP_SRC", "/tmp/cl")
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/deployment/img")
 trio = Image.open(f"{SRC}/trio-devices.png").convert("RGBA")
@@ -29,39 +29,39 @@ print("mobile screen", mx0, my0, mx1, my1)
 # ---- laptop screen
 lx0, ly0, lx1, ly1 = 1950, 308, 5381, 2452
 
-out = trio.copy()
-# laptop UI, fitted to the screen width, top-aligned
+# ---- the laptop on its own
+LID_L, LID_R, LID_B = 1864, 5472, 2582             # lid edges, and the row where the base starts
+MID = (LID_L + LID_R) / 2
+src = np.asarray(trio)
+L = np.zeros_like(src)
+L[:1230] = src[:1230]                               # upper lid: untouched
+L[1230:LID_B] = src[1180]                           # side bezels continue straight down
+prof = src[ly1:LID_B, 4300:4310].mean(axis=1)       # bezel below the screen
+L[ly1:LID_B, lx0 - 60:lx1 + 60] = prof[:, None].round()
+L[ly1:LID_B, :lx0 - 60] = src[1180, :lx0 - 60]
+L[ly1:LID_B, lx1 + 60:] = src[1180, lx1 + 60:]
+# base: visible middle part, then one steady section out to the tips, whose underside curves up
+B0, B1 = LID_B, 2680
+base = src[B0:B1, 4300:4310].mean(axis=1).round(); base[:, 3] = 255
+xs = np.arange(6000)
+off = np.abs(xs - MID)
+under = np.interp(off, [1820, 1932, 2032, 2132, 2202, 2214, 2216], [2680, 2669, 2657, 2636, 2611, 2600, 2560])
+rows = np.arange(B0, B1)[:, None]
+L[B0:B1] = np.where((rows < under[None])[..., None], base[:, None], 0)
+half = src[B0:B1, 3668:4150].astype(float); half[..., 3] = 255
+f = np.clip((np.arange(482) - 380) / 100, 0, 1)[None, :, None]     # ease into the steady section
+half = half * (1 - f) + base[:, None] * f
+L[B0:B1, 3668:4150] = half; L[B0:B1, 3186:3668] = half[:, ::-1]    # cut-out, left half mirrored
+laptop = Image.fromarray(L.astype(np.uint8))
 ui = window(f"{SRC}/ui-laptop.png")
 bg = Image.new("RGBA", ui.size, (255, 255, 255, 255)); bg.alpha_composite(ui); ui = bg
 w = lx1 - lx0; h = round(ui.height * w / ui.width)
 ui = ui.resize((w, h), Image.LANCZOS).crop((0, 0, w, ly1 - ly0))
-print("laptop ui", (w, h), "screen", (w, ly1 - ly0))
-layer = Image.new("RGBA", trio.size, (0, 0, 0, 0)); layer.paste(ui, (lx0, ly0))
-# things in front of the laptop screen keep their original pixels:
-#  1. the desk phone: the large non-light shape in the lower left of the screen
-zone = np.zeros(lum.shape, bool); zone[1100:, :3800] = True
-dark = (lum < 175) & zone
-dark = ndimage.binary_opening(dark, iterations=11)
-lab, n = ndimage.label(dark)
-sizes = ndimage.sum(dark, lab, range(1, n + 1)); big = lab == (1 + int(np.argmax(sizes)))
-core = ndimage.binary_fill_holes(big)
-ring = ndimage.binary_dilation(core, iterations=12) & ~core
-# in the ring just outside the opened shape keep only the phone's own near-black edge, so no
-# lettering from the old screen survives beside it
-big = (core | (ring & (lum < 62))) & zone
-big = ndimage.binary_opening(big, iterations=2) | core
-#  2. the mobile phone: its whole outline
-ph = Image.new("L", trio.size, 0)
-a = np.asarray(trio)[..., 3]
-ImageDraw.Draw(ph).rounded_rectangle((4695, 1270, 5558, 3076), radius=150, fill=255)
-front = np.maximum(np.where(big, 255, 0), np.asarray(ph)).astype(np.uint8)
-front = Image.fromarray(front).filter(ImageFilter.GaussianBlur(1.2))
-keep = Image.composite(trio, Image.new("RGBA", trio.size, (0, 0, 0, 0)), front)
-out.alpha_composite(layer); out.alpha_composite(keep)
-# the laptop screen's own outline (rounded corners, bezel) stays as it was
-m = np.asarray(out).copy(); m[..., 3] = np.asarray(trio)[..., 3]
+# the original rounded top corners of the screen stay
+m = Image.new("L", ui.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, ly1 - ly0 + 200), radius=44, fill=255)
+laptop.paste(ui, (lx0, ly0), m)
+out = trio.copy()
 
-out = Image.fromarray(m)
 # mobile UI
 ui = window(f"{SRC}/ui-mobile.png")
 w, h = mx1 - mx0, my1 - my0
@@ -82,9 +82,13 @@ pm = Image.fromarray(np.minimum(np.asarray(pm), np.asarray(out)[..., 3])).filter
 phone = Image.composite(out, Image.new("RGBA", out.size, (0, 0, 0, 0)), pm).crop((box[0] - 6, box[1] - 6, box[2] + 6, box[3] + 6))
 k = 1.15
 big_phone = phone.resize((round(phone.width * k), round(phone.height * k)), Image.LANCZOS)
-cx = (box[0] + box[2]) // 2 + 30
-canvas = Image.new("RGBA", (out.width, out.height + 40), (0, 0, 0, 0)); canvas.paste(out, (0, 0))
-canvas.alpha_composite(big_phone, (cx - big_phone.width // 2, box[3] + 6 + 26 - big_phone.height))
+K = 1.10                                            # laptop, about its bottom centre
+big = laptop.resize((round(laptop.width * K), round(laptop.height * K)), Image.LANCZOS)
+canvas = Image.new("RGBA", (6800, 3900), (0, 0, 0, 0))
+dy = 500
+canvas.alpha_composite(big, (0, dy - round(2680 * (K - 1)) ))
+cx = round(5186 * K)
+canvas.alpha_composite(big_phone, (cx - big_phone.width // 2, dy + box[3] + 32 - big_phone.height))
 out = canvas
 out.save(os.path.join(SRC, "trio-cta-check.png"))
 out = out.crop(out.getbbox())

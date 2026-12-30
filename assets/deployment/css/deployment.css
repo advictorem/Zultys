@@ -46,6 +46,8 @@
 .zdep .zdep-packages--devices .zdep-packages__card > div:first-child { grid-column: 1; }
 .zdep .zdep-packages--devices .zdep-packages__card > .z23w-btn { grid-column: 1; justify-self: start; }
 .zdep .zdep-devices--card { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: -90px -24px -40px -6%; }
+/* laptop and mobile only: sized so the mobile keeps its size and the laptop is 10% larger */
+.zdep .zdep-devices--card img { width: 86.5%; margin-left: auto; }
 
 /* Strategy points: the Mobile ZAC Features boxes */
 .zdep .zdep-strategy { padding: var(--z23w-section-space) 0 0; }
@@ -127,6 +129,7 @@
 	.zdep .zdep-packages--devices { padding-top: 0; }
 	.zdep .zdep-packages--devices .zdep-packages__card { grid-template-columns: 1fr; }
 	.zdep .zdep-devices--card { grid-column: 1; grid-row: auto; width: min(100%, 460px); margin: 8px auto -10px; }
+	.zdep .zdep-devices--card img { width: 100%; }
 	.zdep .zdep-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.zdep .zdep-split__inner, .zdep .zdep-split--flip .zdep-split__inner, .zdep .zdep-fit__grid { grid-template-columns: 1fr; }
 	.zdep .zdep-split--flip .zdep-portrait, .zdep .zdep-split--flip .zdep-models { order: 2; }
