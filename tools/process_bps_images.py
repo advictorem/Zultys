@@ -41,3 +41,10 @@ h = round(im.width * .56); top = round((im.height - h) * .42)
 im = im.crop((0, top, im.width, top + h))
 for w in (640, 1200):
     im.resize((w, round(h * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, f"mxvirtual-{w}.webp"), quality=82, method=6)
+
+# The cloud module's laptop in two parts, cut at the hinge, so the lid can open on scroll
+HINGE = 522
+lp = Image.open(os.path.join(OUT, "laptop-975.webp")).convert("RGBA")
+lid = lp.copy(); lid.paste((0, 0, 0, 0), (0, HINGE, lp.width, lp.height))
+lid.crop((90, 0, 886, HINGE)).save(os.path.join(OUT, "laptop-lid.webp"), quality=92, method=6)
+lp.crop((0, HINGE, lp.width, lp.height)).save(os.path.join(OUT, "laptop-base.webp"), quality=92, method=6)

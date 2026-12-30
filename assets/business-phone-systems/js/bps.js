@@ -30,6 +30,31 @@
 		Array.prototype.forEach.call(root.querySelectorAll('[data-zbps-reveal]'), function (el) { el.classList.add('is-waiting'); io.observe(el); });
 	}
 
+	/* The laptop lid follows the scroll: closed as it enters the screen, open by the middle.
+	   Reduced motion: stays open. */
+	var laptop = root.querySelector('[data-zbps-laptop]');
+	if (laptop && !rm.matches) {
+		var lidNow = -1, lidFrame = 0;
+		var lidTarget = function () {
+			var r = laptop.getBoundingClientRect(), vh = window.innerHeight;
+			var p = (vh * 0.9 - (r.top + r.height / 2)) / (vh * 0.4);
+			p = Math.max(0, Math.min(1, p));
+			return p * p * (3 - 2 * p);
+		};
+		var lidStep = function () {
+			lidFrame = 0;
+			var t = rm.matches ? 1 : lidTarget();
+			lidNow = lidNow < 0 || Math.abs(t - lidNow) < 0.002 ? t : lidNow + (t - lidNow) * 0.16;
+			laptop.style.setProperty('--lid', lidNow.toFixed(4));
+			laptop.classList.toggle('is-moving', lidNow !== t);
+			if (lidNow !== t) lidFrame = requestAnimationFrame(lidStep);
+		};
+		var lidQueue = function () { if (!lidFrame) lidFrame = requestAnimationFrame(lidStep); };
+		window.addEventListener('scroll', lidQueue, { passive: true });
+		window.addEventListener('resize', lidQueue);
+		lidStep();
+	}
+
 	/* Same rules as on the Z 23W page: runs only on screen, has a pause button, still on phones */
 	var host = root.querySelector('[data-zbps-wave]'); /* first wave on the page */
 	var button = root.querySelector('[data-zbps-wave-toggle]');

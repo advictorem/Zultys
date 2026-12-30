@@ -109,7 +109,13 @@ def main():
 				<p>For the ultimate in ease and convenience, you can choose a fully hosted and managed Zultys MX system with packages designed for standard business users, premium features for comprehensive Unified Communications capabilities, and Integrated Contact Center packages ideal for customer service, sales, and support organizations.</p>
 				<p class="zbps-actions"><a class="z23w-btn" href="https://www.zultys.com/zultys-cloud-services/">Learn More<span class="z23w-visually-hidden"> about Zultys Cloud Services</span></a></p>
 			</div>
-			<div class="zbps-split__art zbps-split__art--laptop"><img src="{A}/img/laptop-975.webp" srcset="{A}/img/laptop-560.webp 560w, {A}/img/laptop-975.webp 975w" sizes="(max-width: 899px) 88vw, 600px" width="975" height="561" alt="ZAC on a laptop during a video call" loading="lazy" decoding="async"></div>
+			<div class="zbps-split__art zbps-split__art--laptop">
+				<!-- one laptop in two parts; the lid opens with the scroll (bps.js), open without script -->
+				<div class="zbps-laptop" data-zbps-laptop>
+					<img class="zbps-laptop__base" src="{A}/img/laptop-base.webp" width="975" height="39" alt="" decoding="async">
+					<div class="zbps-laptop__lid"><img src="{A}/img/laptop-lid.webp" width="796" height="522" alt="ZAC on a laptop during a video call" decoding="async"></div>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>
