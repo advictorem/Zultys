@@ -19,9 +19,8 @@ TITLE = "Business Phone Systems | Zultys"
 DESC = "Zultys offers a comprehensive business phone solution through its MX series product line."
 CHEV = '<svg class="zbps-chev" viewBox="0 0 11.7271 6.70117" fill="none" aria-hidden="true"><path d="M1 1l4.86 4.7L10.73 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
-VIRTUAL = ('<svg class="zbps-virtual" viewBox="20 -12 200 160" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-           '<path d="M78 84H66a27 27 0 0 1-3-53.800A42 42 0 0 1 143 24a33 33 0 0 1 34 60h-15"/>'
-           '<rect x="84" y="62" width="72" height="24" rx="6"/><rect x="84" y="92" width="72" height="24" rx="6"/><path d="M98 74h.1M98 104h.1M116 74h26M116 104h26M120 116v18M84 138h72"/></svg>')
+VIRTUAL = (f'<img class="zbps-card__photo" src="{A}/img/mxvirtual-640.webp" srcset="{A}/img/mxvirtual-640.webp 640w, {A}/img/mxvirtual-1200.webp 1200w" '
+           'sizes="(max-width: 899px) 560px, 400px" width="1200" height="672" alt="" loading="lazy" decoding="async">')
 HARDWARE = [
     ("MXvirtual", VIRTUAL,
      "Zultys MXvirtual is a fully integrated Unified Communication solution and IP phone system in a VMware-Ready virtual appliance. Innovative, reliable, and scalable, MXvirtual integrates voice, video, data, and mobility to optimize collaboration and communications for businesses of all sizes."),

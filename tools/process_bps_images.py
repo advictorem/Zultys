@@ -34,3 +34,10 @@ g = Image.open(os.path.join(SRC, "haas-options.png")).convert("RGBA")
 g = g.crop(g.getbbox())
 g.save(os.path.join(OUT, f"haas-options-{g.width}.webp"), quality=90, method=6)
 g.resize((640, round(g.height * 640 / g.width)), Image.LANCZOS).save(os.path.join(OUT, "haas-options-640.webp"), quality=88, method=6)
+
+# MXvirtual card photo (supplied 29 Dec). Cropped to the card's image area only.
+im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, "mxvirtual.jpg"))).convert("RGB")
+h = round(im.width * .56); top = round((im.height - h) * .42)
+im = im.crop((0, top, im.width, top + h))
+for w in (640, 1200):
+    im.resize((w, round(h * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, f"mxvirtual-{w}.webp"), quality=82, method=6)

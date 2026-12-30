@@ -39,7 +39,8 @@
 .zbps .zbps-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--z23w-radius-card); background: #fff; box-shadow: var(--z23w-shadow-card); transition: transform 320ms var(--z23w-ease), box-shadow 320ms var(--z23w-ease); }
 .zbps .zbps-card__media { display: grid; place-items: center; height: 200px; padding: 24px 28px; background: var(--z23w-gradient-lavender); }
 .zbps .zbps-card__media img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 16px rgba(0, 6, 64, .3)); }
-.zbps .zbps-virtual { width: auto; height: 136px; }
+.zbps .zbps-card__media { position: relative; }
+.zbps .zbps-card__media .zbps-card__photo { position: absolute; inset: 0; height: 100%; object-fit: cover; filter: none; }
 .zbps .zbps-card__body { padding: 28px 30px 32px; }
 .zbps .zbps-card__body p { margin-top: 12px; }
 .zbps .zbps-hardware .zbps-actions { margin-top: 40px; }
